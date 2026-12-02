@@ -27,13 +27,16 @@
 <h2>核心概念</h2>
 
 <p><b>Point 1 : What is image segmentation?</b><br>
-Image Segmentation is a technology that separate an image into regions by giving a label to every pixel, which is easier for computers to analyze the images. At the same time, unlike Object Detection, which only draws a box around an object, segmentation shows the exact shape of each object.</p>
+  Image Segmentation is a technology that separate an image into regions by giving a label to every pixel, which is easier for computers to analyze the images. At the same time, unlike Object Detection, which only draws a box around an object, segmentation shows the exact shape of each object.</p>
 
-<p><b>Point 2 : Three types of image segmentation.</b> Semantic segmentation labels each pixel with a class, such as "car" or "road", but two cars next to each other become one "car" region. Instance segmentation gives each object its own mask (car 1, car 2), but usually ignores the background, such as sky and road. Panoptic segmentation combines both (Kirillov et al., 2019).</p>
+<p><b>Point 2 : Three types of image segmentation.</b><br>
+  Semantic segmentation labels each pixel with a class, such as "car" or "road", but two cars next to each other become one "car" region. Instance segmentation gives each object its own mask (car 1, car 2), but usually ignores the background, such as sky and road. Panoptic segmentation combines both (Kirillov et al., 2019).</p>
 
-<p><b>Point 3 : How U-Net works.</b> U-Net (Ronneberger et al., 2015) has a U-shaped structure. The left side makes the image smaller step by step, so the network learns <i>what</i> is in the image. The right side makes it bigger again to find <i>where</i> things are. Skip connections copy detailed information from the left side to the right side, so the boundaries in the result are sharp.</p>
+<p><b>Point 3 : How U-Net works.</b><br>
+  U-Net (Ronneberger et al., 2015) has a U-shaped structure. The left side makes the image smaller step by step, so the network learns <i>what</i> is in the image. The right side makes it bigger again to find <i>where</i> things are. Skip connections copy detailed information from the left side to the right side, so the boundaries in the result are sharp.</p>
 
-<p><b>Point 4 : A newer approach: SAM.</b> Models like U-Net only recognise the classes they were trained on. Segment Anything (SAM) is <i>promptable</i>: a user can click a point or draw a box, and SAM returns a mask of that object. SAM is trained on a dataset of more than 1 billion masks, which is very diverse and high-quality. As a result, the model can find new objects that were not in its training data (Meta AI, 2023). SAM 2 extends this idea to video and can follow an object across frames.</p>
+<p><b>Point 4 : A newer approach: SAM.</b><br>
+  Models like U-Net only recognise the classes they were trained on. Segment Anything (SAM) is <i>promptable</i>: a user can click a point or draw a box, and SAM returns a mask of that object. SAM is trained on a dataset of more than 1 billion masks, which is very diverse and high-quality. As a result, the model can find new objects that were not in its training data (Meta AI, 2023). SAM 2 extends this idea to video and can follow an object across frames.</p>
 
 <!-- ===== 3. 自製概念圖（之後換成你手繪的圖：把新圖放進 images 資料夾，改下面的檔名）===== -->
 <h2>自製概念圖</h2>
