@@ -1,1 +1,129 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 5 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 5 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第 5 章｜Generative AI for Multimedia｜多媒體學習站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1>第 5 章｜Generative AI for Multimedia</h1>
+    <nav>
+      <a href="index.html">首頁</a>
+      <a href="requirements.html">作業要求</a>
+      <a href="github-guide.html">GitHub 教學</a>
+      <a href="resources.html">資源庫</a>
+      <a href="contributions.html">分工紀錄</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>章節主題與負責人</h2>
+      <p>章節名稱：Generative AI for Multimedia｜姓名：張錦傳｜學號：1140321</p>
+
+      <h2>核心概念</h2>
+      <p>這部分將聚焦於 AI 的影像與視訊生成（Image/video generation），首先說明「文字條件生成（Text-conditioned generation）」的核心機制，解析 AI 如何讀取並理解我們輸入的文字指令，並以此作為條件引導影像或視訊的產出；接著透過「擴散模型（Diffusion）」的概念，介紹生成模型是如何一步步將畫面建構出來的。同時，我們也會比較「生成內容」與前面組員負責的分類、偵測、分割等「辨識」任務有何不同，以釐清兩者的技術差異。最後，則會介紹用來評估生成品質的 FID 與 CLIP score 等指標，並探討這項技術在實際應用上所面臨的版權爭議、深偽（deepfake）以及幻覺等風險與限制。</p>
+
+      <h2>自製概念圖</h2>
+      <!-- 請將圖片上傳至 repository 的 images/ 資料夾後，修改下方的檔名與圖說 -->
+      <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
+
+      <h2>比較或結構化摘要</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>方法 A（生成任務／擴散模型）</th>
+            <th>方法 B（辨識任務／對比與分類模型）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>核心目標</td>
+            <td>從隨機雜訊出發，透過學習資料分佈並迭代去噪，合成全新的高解析度影像。</td>
+            <td>將輸入影像對應到固定標籤或以自然語言描述的物件類別，完成分類或語意辨識。</td>
+          </tr>
+          <tr>
+            <td>輸入與輸出</td>
+            <td>輸入：隨機高斯雜訊（可搭配文字提示嵌入向量）。<br>輸出：全新生成的合成影像。</td>
+            <td>輸入：待辨識影像（CLIP 另輸入候選類別文字）。<br>輸出：類別標籤或圖文相似度機率分佈。</td>
+          </tr>
+          <tr>
+            <td>學習與訓練機制</td>
+            <td>透過固定前向加噪與學習反向去噪，最小化雜訊預測誤差（variational bound）。</td>
+            <td>傳統模型依賴人工標註的固定類別資料集；CLIP 則利用 4 億組圖文配對進行對比學習。</td>
+          </tr>
+          <tr>
+            <td>主要評估指標</td>
+            <td>FID（衡量生成影像與真實影像之特徵分佈距離）；CLIPScore（無須參考文本，直接計算圖文語意一致性）。</td>
+            <td>Accuracy（準確率）等分類指標（例如 CLIP 在 ImageNet 上的零樣本分類準確率）。</td>
+          </tr>
+          <tr>
+            <td>主要限制與風險</td>
+            <td>模型可能記憶並重現訓練集中的人像、商標與受版權保護圖片，隱私外洩風險高於 GANs。</td>
+            <td>零樣本辨識在計數、衛星影像、醫療腫瘤或模糊數字辨識等專業複雜任務上表現仍較弱。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>表格資料來源：Ho et al. (2020)、Radford et al. (2021)、Heusel et al. (2017)、Hessel et al. (2021)，以及 Carlini et al. (2023)。</p>
+
+      <h2>實際應用</h2>
+      <ol>
+        <li>
+          <strong>案例一：文字條件高畫質影像生成與「訓練資料記憶／版權侵權」實證（Stable Diffusion 與 Imagen）</strong><br>
+          應用情境說明：大型文字條件擴散模型（如 8.9 億參數的 Stable Diffusion 與 20 億參數的 Imagen）能依據自然語言指令快速生成高解析度逼真影像，已廣泛用於各類視覺創作。然而，研究顯示當模型規模擴大或訓練資料存在重複樣本時，生成結果可能直接「背誦」並重現訓練集中的原始照片。在 Carlini 等人從 Stable Diffusion 提取出的記憶樣本中，58% 為可辨識人像、17% 為商品照、14% 為商標與海報，且其中多數圖片受明確的非寬容性版權或網站版權保護，使生成式 AI 在實務部署上面臨隱私外洩與「數位偽造／版權爭議」的風險。<br>
+          來源與支持的主張：Carlini, N. et al. (2023), <em>Extracting Training Data from Diffusion Models</em> (32nd USENIX Security Symposium) — 支持「擴散模型雖具備強大生成品質，但會記憶並重現訓練集中的人像與受版權保護圖像，資料外洩風險高於 GANs」之主張。
+        </li>
+        <li>
+          <strong>案例二：大規模圖文對比學習於跨領域零樣本辨識與無參考圖文評估（CLIP 與 CLIPScore）</strong><br>
+          應用情境說明：OpenAI 的 CLIP 透過網路蒐集的 4 億組（影像、文字）配對進行對比學習，無須針對特定下游資料集重新訓練，即可「零樣本（zero-shot）」遷移至超過 30 種電腦視覺任務（包含光學字元辨識 OCR、影片動作辨識、地理定位與細粒度物件分類），在 ImageNet 上更不需使用原本 128 萬張訓練樣本即可達到與 ResNet-50 相當的準確率。此外，CLIPScore 進一步將此跨模態語意對齊能力應用於自動評估，無須人工撰寫標準參考句，即可直接評估影像描述與社群媒體替代文字（alt-text）的語意符合程度，同時也揭露模型可能繼承網路預訓練資料中的社會偏見。<br>
+          來源與支持的主張：Radford, A. et al. (2021), <em>Learning Transferable Visual Models From Natural Language Supervision</em> (ICML 2021) 與 Hessel, J. et al. (2021), <em>CLIPScore: A Reference-free Evaluation Metric for Image Captioning</em> (EMNLP 2021) — 支持「自然語言監督能讓視覺模型具備強大跨任務遷移能力，並成為無須參考文本的圖文生成語意評估基礎」之主張。
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>延伸閱讀：至少五項附註資源</h2>
+      <ol>
+        <li>
+          <strong>Denoising diffusion probabilistic models</strong>｜Jonathan Ho, Ajay Jain, Pieter Abbeel（UC Berkeley）｜學術論文（2020）｜<a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">https://arxiv.org/abs/2006.11239</a>｜支持概念：擴散模型（Diffusion）前向加噪與反向去噪原理、漸進式影像生成與壓縮｜閱讀理由：建立擴散模型的理論基礎，並在 CIFAR-10 取得 FID 3.17 的優異生成品質，是理解現代多媒體生成式 AI 的奠基文獻。
+        </li>
+        <li>
+          <strong>Learning transferable visual models from natural language supervision</strong>｜Alec Radford, Jong Wook Kim, Chris Hallacy 等（OpenAI）｜學術論文（2021）｜<a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">https://arxiv.org/abs/2103.00020</a>｜支持概念：自然語言監督學習、圖文對比學習與零樣本遷移（Zero-shot transfer）｜閱讀理由：透過 4 億組網路圖文配對訓練出能連結自然語言與視覺概念的模型，說明 AI 如何讀取文字指令並作為文字條件生成與評估的核心基礎。
+        </li>
+        <li>
+          <strong>GANs trained by a two time-scale update rule converge to a local Nash equilibrium</strong>｜Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, Sepp Hochreiter（LIT AI Lab, Johannes Kepler University Linz）｜學術論文（2017）｜<a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener">https://arxiv.org/abs/1706.08500</a>｜支持概念：生成模型專屬評估指標 FID（Fréchet Inception Distance）與雙時間尺度更新收斂穩定性｜閱讀理由：正式提出比 Inception Score 更符合人類視覺判斷與雜訊擾動一致性的 FID 指標，是目前評估多媒體生成影像品質的標準量化依據。
+        </li>
+        <li>
+          <strong>CLIPScore: A reference-free evaluation metric for image captioning</strong>｜Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras, Yejin Choi（Allen Institute for AI、University of Washington）｜學術論文（2021）｜<a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener">https://arxiv.org/abs/2104.08718</a>｜支持概念：無參考文本評估指標 CLIPScore、跨模態圖文語意一致性與預訓練偏見風險｜閱讀理由：示範如何運用預訓練 CLIP 模型在無須人工參考答案的情況下直接衡量影像與文字的語意契合度，並同時點出模型可能繼承網路資料社會偏見的限制。
+        </li>
+        <li>
+          <strong>Extracting training data from diffusion models</strong>｜Nicholas Carlini, Jamie Hayes, Milad Nasr 等（Google、DeepMind、ETHZ、Princeton、UC Berkeley）｜學術論文（2023）｜<a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener">https://arxiv.org/abs/2301.13188</a>｜支持概念：擴散模型訓練資料記憶化（Memorization）、隱私外洩與版權／商標重現風險｜閱讀理由：實證擴散模型比傳統 GAN 更常記憶並重現訓練集中的人像與企業商標，是探討生成式 AI 版權與隱私限制的關鍵實證研究。
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>與其他章節的關係</h2>
+      <ul>
+        <li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li>
+        <li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li>
+      </ul>
+
+      <h2>學習反思</h2>
+      <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+
+      <h2>AI and Source Use</h2>
+      <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
+    </section>
+  </main>
+
+  <footer>
+    第 5 章｜Generative AI for Multimedia · 多媒體期末專題
+  </footer>
+</body>
+</html>
