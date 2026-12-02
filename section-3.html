@@ -1,1 +1,105 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 3 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 3 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 3 章｜Image Segmentation and Visual Understanding｜多媒體學習站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+<h1>第 3 章｜Image Segmentation and Visual Understanding</h1>
+<nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav>
+</header>
+<main>
+
+<!-- 草稿標示：定稿時刪掉這一段 -->
+<section class="notice"><b>Draft (Week 2)</b> — content is being verified and will be revised.</section>
+
+<section>
+
+<!-- ===== 1. 章節主題與負責人 ===== -->
+<h2>章節主題與負責人</h2>
+<p>Section: Image Segmentation and Visual Understanding｜Name: YOUR NAME｜Student ID: YOUR ID</p>
+
+<!-- ===== 2. 核心概念（原創說明）===== -->
+<h2>核心概念</h2>
+
+<p><b>What is image segmentation?</b> Image classification tells us <i>what</i> is in an image, and object detection draws a box to show <i>roughly where</i> it is. Image segmentation goes further: it gives a label to <b>every pixel</b>, so we know exactly which pixels belong to each object.</p>
+
+<p><b>Three types.</b> Semantic segmentation labels each pixel with a class, such as "car" or "road", but two cars next to each other become one "car" region. Instance segmentation gives each object its own mask (car 1, car 2), but usually ignores the background, such as sky and road. Panoptic segmentation combines both (Kirillov et al., 2019).</p>
+
+<p><b>How U-Net works.</b> U-Net (Ronneberger et al., 2015) has a U-shaped structure. The left side makes the image smaller step by step, so the network learns <i>what</i> is in the image. The right side makes it bigger again to find <i>where</i> things are. Skip connections copy detailed information from the left side to the right side, so the boundaries in the result are sharp.</p>
+
+<p><b>A newer approach: SAM.</b> Models like U-Net only recognise the classes they were trained on. Segment Anything (SAM) is <i>promptable</i>: a user can click a point or draw a box, and SAM returns a mask of that object. SAM is trained on a dataset of more than 1 billion masks, which is very diverse and high-quality. As a result, the model can find new objects that were not in its training data (Meta AI, 2023). SAM 2 extends this idea to video and can follow an object across frames.</p>
+
+<!-- ===== 3. 自製概念圖（之後換成你手繪的圖：把新圖放進 images 資料夾，改下面的檔名）===== -->
+<h2>自製概念圖</h2>
+<img src="images/segmentation_diagram.png" alt="Diagram comparing semantic, instance and panoptic segmentation of the same street scene, plus the encoder-decoder idea" style="max-width:100%">
+<p>Figure 1 (draft). Semantic vs. instance vs. panoptic segmentation, and the encoder–decoder idea. Created with AI assistance; concepts from Kirillov et al. (2019) and Ronneberger et al. (2015). A hand-drawn version will replace this figure.</p>
+
+<!-- ===== 4. 比較表（第 3 週再填）===== -->
+<h2>比較或結構化摘要</h2>
+<table>
+<tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr>
+<tr><td>待填（Week 3）</td><td>待填</td><td>待填</td></tr>
+</table>
+<p>表格資料來源：待填。</p>
+
+<!-- ===== 5. 實際應用（第 3 週再填）===== -->
+<h2>實際應用</h2>
+<ol>
+<li>案例一：待填（Week 3）；來源與支持的主張：待填。</li>
+<li>案例二：待填（Week 3）；來源與支持的主張：待填。</li>
+</ol>
+</section>
+
+<!-- ===== 6. 延伸閱讀：五項附註資源 ===== -->
+<section>
+<h2>延伸閱讀：至少五項附註資源</h2>
+<ol>
+
+<li><b>U-Net: Convolutional Networks for Biomedical Image Segmentation</b>｜O. Ronneberger, P. Fischer, T. Brox｜Conference paper, MICCAI 2015｜DOI: <a href="https://doi.org/10.1007/978-3-319-24574-4_28">10.1007/978-3-319-24574-4_28</a> (free version: <a href="https://arxiv.org/abs/1505.04597">arXiv:1505.04597</a>)<br>
+<b>Supports:</b> the U-shaped encoder–decoder with skip connections; training with few labelled images.<br>
+<b>Why open it:</b> Figure 1 on page 2 is the most famous diagram in segmentation, and the abstract explains the whole idea in one paragraph.</li>
+
+<li><b>Introducing Segment Anything: Working toward the first foundation model for image segmentation</b>｜Meta AI｜Blog post, April 2023｜<a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">ai.meta.com/blog/segment-anything-foundation-model-image-segmentation</a> (demo: <a href="https://segment-anything.com">segment-anything.com</a>)<br>
+<b>Supports:</b> promptable segmentation: click or draw a box, get a mask.<br>
+<b>Why open it:</b> It is much easier to read than the paper, and the demo lets you try SAM yourself.</li>
+
+<li><b>Models and pre-trained weights (torchvision documentation)</b>｜PyTorch｜Official documentation, v0.29 (accessed December 2026)｜<a href="https://docs.pytorch.org/vision/stable/models.html">docs.pytorch.org/vision/stable/models.html</a><br>
+<b>Supports:</b> real segmentation models (FCN, DeepLabV3, Mask R-CNN), and that higher accuracy needs more computation.<br>
+<b>Why open it:</b> Its tables show accuracy and computing cost side by side.</li>
+
+<li><b>SAM 2 video predictor example</b>｜Meta FAIR, GitHub repository facebookresearch/sam2｜Code notebook, 2024｜<a href="https://github.com/facebookresearch/sam2/blob/main/notebooks/video_predictor_example.ipynb">github.com/facebookresearch/sam2 (video_predictor_example.ipynb)</a><br>
+<b>Supports:</b> segmentation in video: click once, then the object is tracked through the frames.<br>
+<b>Why open it:</b> No need to run code. Just scroll and look at the output images.</li>
+
+<li><b>Architectures and Applications of U-net in Medical Image Segmentation: A Review</b>｜J. Wang, L. Han, D. Ran｜Conference paper, IEEE ISSSR 2023｜DOI: <a href="https://doi.org/10.1109/ISSSR58837.2023.00022">10.1109/ISSSR58837.2023.00022</a><br>
+<b>Supports:</b> how U-Net is improved and used in medical imaging (retina, lungs, brain, abdomen).<br>
+<b>Why open it:</b> Table 1 summarises U-Net improvements from 2018 to 2023.</li>
+
+</ol>
+<p>Also cited: A. Kirillov et al., "Panoptic Segmentation," CVPR 2019, <a href="https://arxiv.org/abs/1801.00868">arXiv:1801.00868</a>.</p>
+</section>
+
+<!-- ===== 7–9. 章節連結、反思（第 3 週再填）、AI 聲明 ===== -->
+<section>
+<h2>與其他章節的關係</h2>
+<ul>
+<li><a href="section-2.html">第 2 章</a>：待填（Week 3）兩者之間的具體概念關係。</li>
+<li><a href="section-6.html">第 6 章</a>：待填（Week 3）兩者之間的具體概念關係。</li>
+</ul>
+
+<h2>學習反思</h2>
+<p>待填（Week 3）：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+
+<h2>AI and Source Use</h2>
+<p>Draft prepared with help from Claude (Anthropic), which I used to understand the sources, draft wording and create the first diagram. I am checking all content against the sources listed above and will rewrite the explanations in my own words.</p>
+</section>
+
+</main>
+<footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
+</body>
+</html>
