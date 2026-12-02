@@ -26,7 +26,7 @@
 <!-- ===== 2. 核心概念（原創說明）===== -->
 <h2>核心概念</h2>
 
-<p><b>What is image segmentation?</b> Image classification tells us <i>what</i> is in an image, and object detection draws a box to show <i>roughly where</i> it is. Image segmentation goes further: it gives a label to <b>every pixel</b>, so we know exactly which pixels belong to each object.</p>
+<p><b>Point 1 : What is image segmentation?</b> Image Segmentation is a technology that separate an image into regions by giving a label to every pixel, which is easier for computers to analyze the images. At the same time, unlike Object Detection, which only draws a box around an object, segmentation shows the exact shape of each object.</p>
 
 <p><b>Three types.</b> Semantic segmentation labels each pixel with a class, such as "car" or "road", but two cars next to each other become one "car" region. Instance segmentation gives each object its own mask (car 1, car 2), but usually ignores the background, such as sky and road. Panoptic segmentation combines both (Kirillov et al., 2019).</p>
 
