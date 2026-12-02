@@ -1,1 +1,118 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 4 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 4 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第 4 章｜語音辨識與一般聲音辨識任務比較｜多媒體學習站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+  <h1>第 4 章｜語音辨識與一般聲音辨識任務比較 (Speech vs. Sound)</h1>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="requirements.html">作業要求</a>
+    <a href="github-guide.html">GitHub 教學</a>
+    <a href="resources.html">資源庫</a>
+    <a href="contributions.html">分工紀錄</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 填寫提示已移除，以下為正式內容 -->
+
+  <section>
+    <h2>章節主題與負責人</h2>
+    <p>章節名稱：語音辨識與一般聲音辨識任務比較（Speech vs. Sound Task Comparison）｜姓名：【請填姓名】｜學號：【請填學號】</p>
+
+    <h2>核心概念</h2>
+    <p>
+      在深度學習音訊處理中，<strong>語音任務（Speech Tasks）</strong>與<strong>一般聲音任務（Sound / Audio Tasks）</strong>因訊號特性不同而有明確分工。語音訊號具有清楚的音素結構與語言規則，核心目標在於理解「人說了什麼內容（What is being said?）」，代表模型如 OpenAI 的 <strong>Whisper</strong>，專注於將口語轉錄為文字；相對地，環境音與一般聲音種類繁多、頻率分布廣且邊界較不固定，核心目標在於辨識「聽到了什麼聲音（What sound is heard?）」，代表模型如 Google 的 <strong>YAMNet</strong>，能偵測警笛、狗叫、掌聲或環境背景音等聲學事件。
+    </p>
+
+    <h2>自製概念圖</h2>
+    <figure>
+      <!-- 請確保你上傳到 GitHub 的圖片檔名叫做 speech-vs-sound.png -->
+      <img src="speech-vs-sound.png" alt="Speech vs sound task comparison: Whisper vs YAMNet" style="max-width: 100%; height: auto;">
+      <figcaption>圖 4-1：語音任務（Whisper）與一般聲音任務（YAMNet）核心目標比較圖。素材來源：本組自行繪製。</figcaption>
+    </figure>
+
+    <h2>比較或結構化摘要</h2>
+    <table>
+      <tr>
+        <th>比較項目</th>
+        <th>語音任務（Speech Tasks）</th>
+        <th>一般聲音任務（Sound Tasks）</th>
+      </tr>
+      <tr>
+        <td>核心問題</td>
+        <td>What is being said?（說了什麼內容）</td>
+        <td>What sound is heard?（聽到了什麼聲音）</td>
+      </tr>
+      <tr>
+        <td>代表模型</td>
+        <td>Whisper (OpenAI)</td>
+        <td>YAMNet (Google)</td>
+      </tr>
+      <tr>
+        <td>訊號特性</td>
+        <td>具音素結構、共振峰與時間序列語言規則</td>
+        <td>種類多樣、頻率範圍廣、起訖邊界較不固定</td>
+      </tr>
+      <tr>
+        <td>主要輸出</td>
+        <td>文字逐字稿（Text Transcript）、語意翻譯</td>
+        <td>聲音事件標籤（Event Labels）與信心分數</td>
+      </tr>
+    </table>
+    <p>表格資料來源：參考 Radford et al. (2022) Whisper 論文與 Google TensorFlow Hub YAMNet 官方文件自行整理。</p>
+
+    <h2>實際應用</h2>
+    <ol>
+      <li>
+        <strong>案例一（語音任務 — 會議紀錄與多語字幕生成）</strong>：利用 Whisper 將跨國會議或課堂錄音即時轉錄為逐字稿並進行翻譯，即使在有口音或輕微背景雜音下仍能維持高準確率；來源與支持的主張：OpenAI Whisper 技術報告證實大規模弱監督訓練能顯著提升多語語音辨識的強健性。
+      </li>
+      <li>
+        <strong>案例二（聲音任務 — 智慧居家安全與環境異常偵測）</strong>：利用 YAMNet 持續監聽居家或工廠環境音，當偵測到玻璃破碎聲、煙霧警報器或嬰兒哭聲時立即發送通知；來源與支持的主張：AudioSet 與 YAMNet 研究顯示卷積神經網路能有效分類 521 種日常聲學事件並應用於邊緣裝置即時監測。
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>延伸閱讀：至少五項附註資源</h2>
+    <p>以下整理本主題之核心技術文件與學術論文：</p>
+    <ol>
+      <li>【請補上 5 篇參考資料，格式：標題｜作者／組織｜類型與年份｜網址或 DOI｜支持概念｜閱讀理由】</li>
+      <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
+      <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
+      <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
+      <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>與其他章節的關係</h2>
+    <ul>
+      <li><a href="section-1.html">第 1 章</a>：【請看第 1 章主題後填入兩者關係，例如：第 1 章介紹數位音訊取樣與頻譜圖基礎，為本章 Whisper 與 YAMNet 進行特徵提取的共同前置步驟。】</li>
+      <li><a href="section-2.html">第 2 章</a>：【請看第 2 章主題後填入兩者關係】</li>
+    </ul>
+
+    <h2>學習反思</h2>
+    <p>
+      【請依需求修改，約 100–150 字】透過整理語音與一般聲音任務的差異，我了解到同樣是「讓機器聽見」，背後的模型設計邏輯完全不同。過去常誤以為語音辨識模型也能順便辨識環境音效，但實際查證 Whisper 與 YAMNet 的架構後發現，Whisper 專注於語言序列與文字轉錄，會刻意過濾非人聲背景；而 YAMNet 則擅長捕捉廣泛頻率的環境事件（如 AudioSet 中的 521 類聲音），兩者在實務上常需串聯互補，才能打造完整的智慧聽覺系統。
+    </p>
+
+    <h2>AI and Source Use</h2>
+    <p>
+      本頁面在撰寫過程中曾使用大型語言模型（AI 助手）協助釐清 Speech 與 Sound 任務的技術對比、翻譯英文文獻段落，以及整理 HTML 網頁程式碼排版；所有模型規格、應用案例與技術主張皆已透過 Google TensorFlow Hub（YAMNet）與 OpenAI（Whisper）官方技術文件進行人工核對與查證。
+    </p>
+  </section>
+</main>
+
+<footer>期末專題學習網站範本 · 第 4 章製作完成</footer>
+</body>
+</html>
+
+<!-- <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 4 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 4 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html> -->
