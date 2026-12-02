@@ -78,6 +78,13 @@
     <p>
       In this experiment, a clean speech recording saying <em>"One, two, three."</em> is analyzed. First, MATLAB visualizes the 1D waveform and 2D Mel-Spectrogram. Next, Whisper (<code>tiny</code>) transcribes the 16 kHz resampled audio into <code>"1, 2, 3."</code>—demonstrating why Text Normalization is essential to avoid false 100% raw WER from strict string matching (<code>"One"</code> vs. <code>"1"</code>), revealing a true WER of 0%.
     </p>
+    <p>
+      <strong>Audio Sample 1 (Clean Speech):</strong><br>
+      <audio controls style="width: 100%; max-width: 400px; margin-top: 6px;">
+        <source src="counting_5s.wav" type="audio/wav">
+        Your browser does not support the audio element.
+      </audio>
+    </p>
     <figure>
       <img src="demo0 YAMNet.png" alt="MATLAB Waveform and Mel-Spectrogram for pure speech" style="max-width: 100%; height: auto;">
       <figcaption>Figure 4-2a (Top): MATLAB audio visualization of the clean speech recording ("One, two, three.").</figcaption>
