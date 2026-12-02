@@ -1,137 +1,156 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>第 4 章｜AI 音訊處理與任務比較｜多媒體學習站</title>
+  <title>Chapter 4 | AI Audio Processing &amp; Task Comparison | Multimedia Learning Hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-  <h1>第 4 章｜AI 音訊處理流程、任務比較與實作示範</h1>
+  <h1>Chapter 4 | AI Audio Processing Pipeline, Task Comparison &amp; Demonstrations</h1>
   <nav>
-    <a href="index.html">首頁</a>
-    <a href="requirements.html">作業要求</a>
-    <a href="github-guide.html">GitHub 教學</a>
-    <a href="resources.html">資源庫</a>
-    <a href="contributions.html">分工紀錄</a>
+    <a href="index.html">Home</a>
+    <a href="requirements.html">Requirements</a>
+    <a href="github-guide.html">GitHub Guide</a>
+    <a href="resources.html">Resources</a>
+    <a href="contributions.html">Contributions</a>
   </nav>
 </header>
 
 <main>
   <section>
-    <h2>章節主題與負責人</h2>
+    <h2>Chapter Topic &amp; Author</h2>
     <p>
-      章節名稱：Speech and Audio Intelligence｜負責人：莊景聿｜學號：1130314
+      Topic: Speech and Audio Intelligence | Author: 莊景聿 | Student ID: 1130314
     </p>
 
-    <h2>核心概念</h2>
-    <p>
-      <strong>1. AI 音訊處理流程（Audio AI Processing Pipeline）：</strong><br>
-      原始聲音是一維的連續類比聲波，AI 模型無法直接理解。標準的音訊處理流程包含四個階段：(1) <strong>音訊擷取與前處理</strong>（將聲波取樣轉換為數位波形，統一採樣率如 16kHz 並切分音框 Frame）；(2) <strong>聲學特徵提取</strong>（透過短時距傅立葉轉換 STFT 或梅爾頻譜 Mel-Spectrogram，將時域波形轉換為二維時頻圖，讓模型能看見頻率隨時間的變化）；(3) <strong>深度學習模型推論</strong>（依任務需求輸入至 CNN 或 Transformer 架構進行運算）；(4) <strong>後處理與輸出</strong>（將模型機率分布解碼為文字逐字稿或聲音事件分類標籤）。
-    </p>
-    <p>
-      <strong>2. 語音辨識與一般聲音辨識任務比較（Speech vs. Sound Task Comparison）：</strong><br>
-      雖然兩者共用相似的前端特徵處理，但因訊號本質不同而有明確分工。<strong>語音任務（Speech Tasks）</strong>聚焦於人類語言與語意，訊號具有清楚的音素結構與文法規則，核心目標是回答「人說了什麼內容（What is being said?）」，代表模型為 OpenAI 的 <strong>Whisper</strong>；相對地，<strong>一般聲音任務（Sound Tasks）</strong>涵蓋環境音、機械聲與突發事件，種類多樣、頻率分布廣且起訖邊界較不固定，核心目標是回答「聽到了什麼聲音（What sound is heard?）」，代表模型為 Google 的 <strong>YAMNet</strong>。
-    </p>
-
-    <h2>自製概念圖</h2>
-    <figure>
-      <img src="speech-vs-sound.png" alt="Speech vs sound task comparison: Whisper vs YAMNet" style="max-width: 100%; height: auto;">
-      <figcaption>圖 4-1：語音辨識任務（Whisper）與一般聲音辨識任務（YAMNet）核心目標比較圖。素材來源：本組自行繪製。</figcaption>
-    </figure>
-
-    <h2>比較或結構化摘要</h2>
-    <table>
-      <tr>
-        <th>比較維度</th>
-        <th>語音辨識任務（Speech Tasks）</th>
-        <th>一般聲音辨識任務（Sound Tasks）</th>
-      </tr>
-      <tr>
-        <td>核心問題</td>
-        <td>What is being said?（人說了什麼內容）</td>
-        <td>What sound is heard?（聽到了什麼聲音）</td>
-      </tr>
-      <tr>
-        <td>代表模型與架構</td>
-        <td>Whisper（Encoder-Decoder Transformer）</td>
-        <td>YAMNet（MobileNetV1 CNN 卷積神經網路）</td>
-      </tr>
-      <tr>
-        <td>訊號特性</td>
-        <td>具清楚共振峰、音素結構與時間序列語言規則</td>
-        <td>類別多樣、頻率範圍廣、起訖邊界較不固定</td>
-      </tr>
-      <tr>
-        <td>輸入特徵</td>
-        <td>Log-Mel 頻譜圖（16kHz 採樣率）</td>
-        <td>Log-Mel 頻譜圖（16kHz 採樣率，0.96 秒音框）</td>
-      </tr>
-      <tr>
-        <td>最終輸出</td>
-        <td>文字逐字稿（Text Transcript）與多語翻譯</td>
-        <td>521 類聲音事件標籤（Event Labels）與信心分數</td>
-      </tr>
-    </table>
-    <p>表格資料來源：整理自 OpenAI Whisper 技術論文（Radford et al., 2022）與 Google TensorFlow Hub YAMNet 官方文件。</p>
-
-    <h2>實際應用與操作示範（Demonstrations）</h2>
-    <ol>
-      <li>
-        <strong>示範與應用一：Whisper 語音轉文字與多語翻譯實作</strong><br>
-        在實際操作示範中，我們輸入一段包含口語對話的音訊至 Whisper 模型，模型經過前端 Mel 頻譜轉換與 Transformer 解碼後，能精準輸出對應的文字逐字稿並自動過濾背景雜音。此技術廣泛應用於會議自動紀錄、跨語言即時字幕生成；<strong>來源與支持的主張：</strong>Radford 等人（2022）證實透過 68 萬小時大規模弱監督語音資料訓練，Whisper 在零樣本（Zero-shot）跨領域語音辨識上具備高度強健性。
-      </li>
-      <li>
-        <strong>示範與應用二：YAMNet 環境聲學事件即時偵測與雙模型串聯</strong><br>
-        在另一組操作示範中，我們將混合了環境聲響（如警笛聲、掌聲或動物叫聲）的音訊輸入 YAMNet，模型會針對每個時間片段輸出 Top-N 的聲音類別與信心分數。在實務系統設計中，常將兩者串聯（Pipeline）：先以輕量化的 YAMNet 偵測環境中是否出現「Speech（人聲）」，確認有人說話後再啟動 Whisper 進行語意轉錄，兼顧邊緣運算效率與環境感知能力；<strong>來源與支持的主張：</strong>Gemmeke 等人（2017）與 TensorFlow 官方文件指出，基於 AudioSet 訓練的卷積神經網路能有效分類 521 種日常聲學事件。
-      </li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>延伸閱讀：至少五項附註資源</h2>
-    <p>以下列舉支持本章音訊處理流程、Speech 與 Sound 模型架構之核心技術文件與學術論文：</p>
-    <ol>
-      <li>
-        <strong>Robust Speech Recognition via Large-Scale Weak Supervision</strong>｜Alec Radford et al. (OpenAI)｜會議論文（ICML / arXiv），2022｜網址：<a href="https://arxiv.org" target="_blank">https://arxiv.org</a>｜<strong>支持概念：</strong>Whisper 模型架構與語音任務（ASR）之大規模弱監督訓練原理｜<strong>閱讀理由：</strong>此為 Whisper 的原始技術論文，詳細說明語音訊號如何透過 Log-Mel 頻譜與 Transformer 轉化為高精度文字逐字稿。
-      </li>
-      <li>
-        <strong>Sound classification with YAMNet (TensorFlow Hub Official Documentation)</strong>｜Google TensorFlow Team｜官方權威技術文件，2024｜網址：<a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank">https://www.tensorflow.org/hub/tutorials/yamnet</a>｜<strong>支持概念：</strong>YAMNet 模型運作流程、音訊預處理規格（16kHz 波形轉 Mel 頻譜）與 Python 實作示範｜<strong>閱讀理由：</strong>提供最直接的程式碼操作範例與輸入輸出規格說明，是理解一般聲音事件分類實作的最佳官方指南。
-      </li>
-      <li>
-        <strong>Audio Set: An ontology and human-labeled dataset for audio events</strong>｜Jort F. Gemmeke et al. (Google Research)｜IEEE ICASSP 會議論文，2017（DOI: 10.1109/ICASSP.2017.7952261）｜網址：<a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank">https://ieeexplore.ieee.org/document/7952261/</a>｜<strong>支持概念：</strong>一般環境聲音（Environmental Sounds）的多樣性、本體論分類架構與資料集建構｜<strong>閱讀理由：</strong>YAMNet 即是基於此資料集訓練而成，文中清楚闡述環境聲音與人類語音在分類定義上的差異。
-      </li>
-      <li>
-        <strong>CNN Architectures for Large-Scale Audio Classification</strong>｜Shawn Hershey et al. (Google)｜IEEE ICASSP 會議論文，2017（DOI: 10.1109/ICASSP.2017.7952132）｜網址：<a href="https://arxiv.org/abs/1609.09430" target="_blank">https://arxiv.org/abs/1609.09430</a>｜<strong>支持概念：</strong>AI 音訊處理流程中將一維聲波轉為二維時頻圖並使用 CNN 進行分類之技術基礎｜<strong>閱讀理由：</strong>驗證了影像領域的卷積神經網路（如 MobileNet、ResNet）如何成功遷移至聲音頻譜圖識別。
-      </li>
-      <li>
-        <strong>AI 也會聽音樂？深度學習在音訊處理的概念</strong>｜台灣人工智慧學校（AIF）｜技術專欄文章，2022｜網址：<a href="https://edge.aif.tw/aicafe-audio-signal-processing-0928/" target="_blank">https://edge.aif.tw/aicafe-audio-signal-processing-0928/</a>｜<strong>支持概念：</strong>聲音數位化、音框切分（Framing）、STFT 與頻譜圖特徵提取流程｜<strong>閱讀理由：</strong>以淺顯易懂的中文圖解說明麥克風收音到模型特徵輸入的完整管線，適合初學者快速建立音訊前處理概念。
-      </li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>與其他章節的關係</h2>
+    <h2>Covered Domains</h2>
     <ul>
-      <li><a href="section-1.html">第 1 章</a>：第 1 章建立的多媒體數位化與訊號基礎概念，是本章「AI 音訊處理流程」中將類比聲波取樣為數位波形與頻譜圖的先備知識。</li>
-      <li><a href="section-2.html">第 2 章</a>：第 2 章探討的媒體特徵提取與深度學習模型基礎，延伸至本章針對不同音訊特性（語音 vs. 環境音）選擇 Transformer 或 CNN 架構的實務比較與操作示範。</li>
+      <li>
+        <strong>Speech Recognition:</strong> Converts spoken language into written text for transcription, voice assistants, and real-time subtitling.
+      </li>
+      <li>
+        <strong>Sound Classification:</strong> Identifies non-speech environmental sounds, music, and acoustic events for scene awareness and monitoring.
+      </li>
+      <li>
+        <strong>Speaker Recognition:</strong> Verifies or identifies a person's identity based on unique vocal characteristics for biometric security and speaker diarization.
+      </li>
+      <li>
+        <strong>Spectrograms:</strong> Transforms 1D audio waveforms into 2D time-frequency visual representations so deep learning models can analyze acoustic patterns.
+      </li>
+      <li>
+        <strong>Pretrained Audio Models:</strong> Leverages large-scale trained architectures (such as Whisper and YAMNet) to perform high-accuracy audio tasks with minimal fine-tuning.
+      </li>
     </ul>
 
-    <h2>學習反思</h2>
+    <h2>Core Concepts</h2>
     <p>
-      透過整理 AI 音訊處理流程與實際操作 Whisper 與 YAMNet，我深刻體會到「讓機器聽見」並非單一模型就能解決。過去常誤以為語音辨識模型也能順便辨識環境音效，但實際查證 OpenAI Whisper 論文與 Google YAMNet 官方文件後發現，Whisper 專注於語言序列與文字轉錄，會刻意過濾非人聲背景；而 YAMNet 則擅長捕捉廣泛頻率的環境事件（涵蓋 AudioSet 中的 521 類聲音），但無法聽懂語意。兩者在實務系統中常需透過管線（Pipeline）串聯互補，先偵測聲音事件再進行語音轉錄，才能兼顧效率與準確度。
+      <strong>1. Audio AI Processing Pipeline:</strong><br>
+      Raw sound exists as a continuous one-dimensional analog acoustic wave that AI models cannot directly interpret. A standard audio AI pipeline consists of four stages: (1) <strong>Audio Acquisition &amp; Preprocessing</strong> (sampling sound waves into digital waveforms, standardizing sampling rates such as 16 kHz, and segmenting into frames); (2) <strong>Acoustic Feature Extraction</strong> (applying Short-Time Fourier Transform (STFT) or Mel-Spectrogram conversion to transform time-domain waveforms into 2D time-frequency representations); (3) <strong>Deep Learning Model Inference</strong> (feeding spectral features into CNN or Transformer architectures depending on the target task); and (4) <strong>Post-processing &amp; Output</strong> (decoding model probability distributions into text transcripts or sound event classification labels).
+    </p>
+    <p>
+      <strong>2. Speech vs. Sound Task Comparison:</strong><br>
+      Although both tasks share similar front-end spectral feature extraction, they serve distinct objectives due to fundamental signal differences. <strong>Speech Tasks</strong> focus on human language and semantics, where signals exhibit clear formant structures, phonemes, and grammatical rules. Their core goal is to answer <em>"What is being said?"</em>, represented by OpenAI's <strong>Whisper</strong>. Conversely, <strong>Sound Tasks</strong> encompass environmental sounds, mechanical noises, and sudden acoustic events characterized by diverse classes, broad frequency distributions, and irregular temporal boundaries. Their core goal is to answer <em>"What sound is heard?"</em>, represented by Google's <strong>YAMNet</strong>.
+    </p>
+
+    <h2>Custom Conceptual Diagram</h2>
+    <figure>
+      <img src="speech-vs-sound.png" alt="Speech vs sound task comparison: Whisper vs YAMNet" style="max-width: 100%; height: auto;">
+      <figcaption>Figure 4-1: Comparison of core objectives between Speech Recognition (Whisper) and General Sound Classification (YAMNet). Source: Custom diagram created by our group.</figcaption>
+    </figure>
+
+    <h2>Structured Comparison Summary</h2>
+    <table>
+      <tr>
+        <th>Comparison Dimension</th>
+        <th>Speech Recognition Tasks (Speech Tasks)</th>
+        <th>General Sound Classification Tasks (Sound Tasks)</th>
+      </tr>
+      <tr>
+        <td>Core Question</td>
+        <td>What is being said? (Spoken content &amp; semantics)</td>
+        <td>What sound is heard? (Acoustic events &amp; scenes)</td>
+      </tr>
+      <tr>
+        <td>Representative Model &amp; Architecture</td>
+        <td>Whisper (Encoder-Decoder Transformer)</td>
+        <td>YAMNet (MobileNetV1 Convolutional Neural Network)</td>
+      </tr>
+      <tr>
+        <td>Signal Characteristics</td>
+        <td>Clear vocal formants, phoneme structures, and sequential linguistic rules</td>
+        <td>Diverse categories, wide frequency range, and non-fixed onset/offset boundaries</td>
+      </tr>
+      <tr>
+        <td>Input Features</td>
+        <td>Log-Mel Spectrogram (16 kHz sampling rate)</td>
+        <td>Log-Mel Spectrogram (16 kHz sampling rate, 0.96 s frame window)</td>
+      </tr>
+      <tr>
+        <td>Final Output</td>
+        <td>Text transcripts and multilingual translations</td>
+        <td>521 audio event class labels and confidence scores</td>
+      </tr>
+    </table>
+    <p>Table Source: Summarized from the OpenAI Whisper technical paper (Radford et al., 2022) and official Google TensorFlow Hub YAMNet documentation.</p>
+
+    <h2>Practical Applications &amp; Demonstrations</h2>
+    <ol>
+      <li>
+        <strong>Demonstration 1: Speech-to-Text Transcription &amp; Multilingual Translation with Whisper</strong><br>
+        In our practical demonstration, spoken audio is resampled to 16 kHz and processed through Whisper's Mel-spectrogram front end and Transformer decoder to generate text transcripts while handling background interference. This technology is widely deployed in automated meeting minutes and real-time multilingual captioning. <strong>Supporting Source &amp; Claim:</strong> Radford et al. (2022) demonstrated that training on 680,000 hours of weakly supervised multilingual data enables strong zero-shot robustness across diverse acoustic environments.
+      </li>
+      <li>
+        <strong>Demonstration 2: Environmental Acoustic Event Detection &amp; Dual-Model Pipeline with YAMNet</strong><br>
+        In our second demonstration, audio containing mixed environmental sounds (such as background music, alarms, or speech) is passed through YAMNet to output Top-5 sound classes and confidence scores across time frames. In real-world edge systems, both models are often cascaded in a pipeline: lightweight YAMNet first detects whether human <em>"Speech"</em> is present before triggering Whisper for full transcription, balancing computational efficiency with environmental awareness. <strong>Supporting Source &amp; Claim:</strong> Gemmeke et al. (2017) and TensorFlow documentation show that CNN architectures trained on AudioSet effectively classify 521 everyday acoustic events.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Further Reading: Five Annotated Resources</h2>
+    <p>The following technical documentation and peer-reviewed papers support the audio processing pipeline, speech recognition, and sound classification architectures covered in this chapter:</p>
+    <ol>
+      <li>
+        <strong>Robust Speech Recognition via Large-Scale Weak Supervision</strong> | Alec Radford et al. (OpenAI) | Conference Paper (ICML / arXiv), 2022 | URL: <a href="https://arxiv.org/abs/2212.04356" target="_blank">https://arxiv.org/abs/2212.04356</a> | <strong>Supported Concept:</strong> Whisper architecture and large-scale weakly supervised training for Automatic Speech Recognition (ASR) | <strong>Why Read:</strong> This foundational paper details how speech signals are mapped via Log-Mel spectrograms and Transformers into high-accuracy text transcripts.
+      </li>
+      <li>
+        <strong>Sound classification with YAMNet (TensorFlow Hub Official Documentation)</strong> | Google TensorFlow Team | Official Technical Guide, 2024 | URL: <a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank">https://www.tensorflow.org/hub/tutorials/yamnet</a> | <strong>Supported Concept:</strong> YAMNet workflow, 16 kHz waveform preprocessing into Mel spectrograms, and implementation details | <strong>Why Read:</strong> Provides clear code examples and input/output specifications, serving as the primary reference for implementing general sound event classification.
+      </li>
+      <li>
+        <strong>Audio Set: An ontology and human-labeled dataset for audio events</strong> | Jort F. Gemmeke et al. (Google Research) | IEEE ICASSP, 2017 (DOI: 10.1109/ICASSP.2017.7952261) | URL: <a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank">https://ieeexplore.ieee.org/document/7952261/</a> | <strong>Supported Concept:</strong> Environmental sound diversity, hierarchical audio ontology, and dataset construction | <strong>Why Read:</strong> YAMNet is trained directly on AudioSet; this paper defines the taxonomic boundaries separating environmental audio events from human speech.
+      </li>
+      <li>
+        <strong>CNN Architectures for Large-Scale Audio Classification</strong> | Shawn Hershey et al. (Google) | IEEE ICASSP, 2017 (DOI: 10.1109/ICASSP.2017.7952132) | URL: <a href="https://arxiv.org/abs/1609.09430" target="_blank">https://arxiv.org/abs/1609.09430</a> | <strong>Supported Concept:</strong> Converting 1D audio waveforms into 2D time-frequency spectrograms for image-based CNN classification | <strong>Why Read:</strong> Validates how computer vision architectures (such as MobileNet and ResNet) transfer effectively to spectrogram-based audio recognition.
+      </li>
+      <li>
+        <strong>Can AI Listen to Music? Deep Learning Concepts in Audio Processing</strong> | Taiwan AI Academy (AIF) | Technical Article, 2022 | URL: <a href="https://edge.aif.tw/aicafe-audio-signal-processing-0928/" target="_blank">https://edge.aif.tw/aicafe-audio-signal-processing-0928/</a> | <strong>Supported Concept:</strong> Audio digitization, framing, STFT, and spectrogram feature extraction workflows | <strong>Why Read:</strong> Offers an accessible visual walkthrough from microphone capture to spectral feature extraction for building foundational intuition.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Connections to Other Chapters</h2>
+    <ul>
+      <li><a href="section-1.html">Chapter 1</a>: Digital media fundamentals and signal sampling introduced in Chapter 1 serve as the prerequisite knowledge for digitizing analog sound waves into waveforms and spectrograms in this chapter's AI audio pipeline.</li>
+      <li><a href="section-2.html">Chapter 2</a>: Feature extraction and deep learning basics explored in Chapter 2 extend directly into selecting Transformer versus CNN architectures based on acoustic signal characteristics (speech vs. environmental sound).</li>
+    </ul>
+
+    <h2>Learning Reflection</h2>
+    <p>
+      Through structuring the Audio AI processing pipeline and experimenting with both Whisper and YAMNet, I gained a much clearer understanding that "machine listening" cannot be solved by a single universal model. Initially, I assumed a speech recognition model could also classify background audio events. However, reviewing the OpenAI Whisper paper and Google YAMNet documentation—alongside our hands-on normalization and resampling experiments—revealed that Whisper is specialized for sequential linguistic decoding and suppresses non-speech background sounds, whereas YAMNet excels at broad spectral event detection across 521 AudioSet categories without understanding spoken semantics. Cascading both models in a pipeline allows real-world systems to balance computational efficiency with rich acoustic awareness.
     </p>
 
     <h2>AI and Source Use</h2>
     <p>
-      本頁面製作過程中曾使用大型語言模型（AI 助手）協助梳理「AI 音訊處理流程」架構、釐清 Whisper 與 YAMNet 的技術對比、翻譯英文文獻段落，以及整理 HTML 網頁程式碼排版；所有學術引用、DOI 編號、模型規格與技術主張，皆已透過 arXiv、IEEE Xplore 與 Google TensorFlow Hub 官方技術文件進行人工核對與查證。
+      During the creation of this webpage, a large language model (AI assistant) was used to help organize the Audio AI processing pipeline structure, refine technical comparisons between Whisper and YAMNet, translate and polish English documentation, and format the HTML layout. All academic citations, DOI numbers, model specifications, and technical claims were manually verified against primary sources on arXiv, IEEE Xplore, and official Google TensorFlow Hub documentation.
     </p>
   </section>
 </main>
 
-<footer>期末專題學習網站 · 第 4 章（莊景聿 1130314）</footer>
+<footer>Final Project Learning Website · Chapter 4 (Jing-Yu Zhuang, 1130314)</footer>
 </body>
 </html>
