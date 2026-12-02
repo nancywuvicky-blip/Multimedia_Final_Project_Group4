@@ -99,20 +99,39 @@
       In this experiment, spoken English mixed with soft background music is evaluated across both models. For <strong>YAMNet</strong> (top pair), amplitude normalization (0.13 &rarr; 0.85) recovers vocal formants from the noise floor, correcting the prediction from <em>"Speech synthesizer"</em> (1.00) to human <em>"Conversation"</em> (0.99), while spectral masking suppresses the soft background music. For <strong>Whisper</strong> (bottom), the <code>tiny</code> model accurately transcribes core domain terms (<code>"classification"</code>) but yields a 50.00% WER due to background music masking low-energy consonants (<code>"with"</code> &rarr; <code>"we"</code>, <code>"sound"</code> &rarr; <code>"some"</code>).
     </p>
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <figure style="flex: 1; min-width: 280px; margin: 0;">
-        <img src="demo1 Unnormalized Y.png" alt="YAMNet Unnormalized Result" style="width: 100%; height: auto;">
-        <figcaption>Figure 4-3a (Top Left): Unnormalized YAMNet pipeline (peak 0.13), misclassified as "Speech synthesizer" (1.00).</figcaption>
-      </figure>
-      <figure style="flex: 1; min-width: 280px; margin: 0;">
-        <img src="demo1 Normalized reY.png" alt="YAMNet Normalized Result" style="width: 100%; height: auto;">
-        <figcaption>Figure 4-3b (Top Right): Normalized YAMNet pipeline (peak 0.85), accurately classified as "Conversation" (0.99).</figcaption>
-      </figure>
+      <div style="flex: 1; min-width: 280px;">
+        <p style="margin-bottom: 6px;">
+          <strong>Audio Sample 2a (Unnormalized, Peak 0.13):</strong><br>
+          <audio controls style="width: 100%; margin-top: 4px;">
+            <source src="demo_re1.wav" type="audio/wav">
+            Your browser does not support the audio element.
+          </audio>
+        </p>
+        <figure style="margin: 0;">
+          <img src="demo1 Unnormalized Y.png" alt="YAMNet Unnormalized Result" style="width: 100%; height: auto;">
+          <figcaption>Figure 4-3a (Top Left): Unnormalized YAMNet pipeline (peak 0.13), misclassified as "Speech synthesizer" (1.00).</figcaption>
+        </figure>
+      </div>
+
+      <div style="flex: 1; min-width: 280px;">
+        <p style="margin-bottom: 6px;">
+          <strong>Audio Sample 2b (Normalized, Peak 0.85):</strong><br>
+          <audio controls style="width: 100%; margin-top: 4px;">
+            <source src="demo_1_1.wav" type="audio/wav">
+            Your browser does not support the audio element.
+          </audio>
+        </p>
+        <figure style="margin: 0;">
+          <img src="demo1 Normalized reY.png" alt="YAMNet Normalized Result" style="width: 100%; height: auto;">
+          <figcaption>Figure 4-3b (Top Right): Normalized YAMNet pipeline (peak 0.85), accurately classified as "Conversation" (0.99).</figcaption>
+        </figure>
+      </div>
     </div>
+
     <figure style="margin-top: 16px;">
       <img src="demo1 whisper.png" alt="Whisper WER on Speech with Background Music" style="max-width: 100%; height: auto;">
       <figcaption>Figure 4-3c (Bottom): Whisper transcription and WER result (50.00%) on the normalized speech-with-music recording.</figcaption>
     </figure>
-
     <h2>Structured Comparison Summary</h2>
     <table>
       <tr>
