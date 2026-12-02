@@ -47,10 +47,25 @@
     </ul>
 
     <h2>Core Concepts</h2>
-    <p>
-      <strong>1. Audio AI Processing Pipeline:</strong><br>
-      Raw sound exists as a continuous one-dimensional analog acoustic wave that AI models cannot directly interpret. A standard audio AI pipeline consists of four stages: (1) <strong>Audio Acquisition &amp; Preprocessing</strong> (sampling sound waves into digital waveforms, standardizing sampling rates such as 16 kHz, and segmenting into frames); (2) <strong>Acoustic Feature Extraction</strong> (applying Short-Time Fourier Transform (STFT) or Mel-Spectrogram conversion to transform time-domain waveforms into 2D time-frequency representations); (3) <strong>Deep Learning Model Inference</strong> (feeding spectral features into CNN or Transformer architectures depending on the target task); and (4) <strong>Post-processing &amp; Output</strong> (decoding model probability distributions into text transcripts or sound event classification labels).
-    </p>
+    <p><strong>1. Audio AI Processing Pipeline:</strong></p>
+    <ul>
+      <li>
+        <strong>Audio Pre-processing:</strong> Standardizes audio format (e.g., 16 kHz mono) and cleans up raw signals for downstream models.<br>
+        <small style="color: #666;">Techniques: VAD, noise suppression, AEC, amplitude/loudness normalization</small>
+      </li>
+      <li>
+        <strong>Feature Extraction:</strong> Converts 1D time-domain waveforms into 2D time-frequency representations that models can easily learn.<br>
+        <small style="color: #666;">Techniques: Mel / Log-Mel Spectrogram, MFCC, raw waveform/spectral frames</small>
+      </li>
+      <li>
+        <strong>Model Inference:</strong> Feeds extracted acoustic features into task-specific deep learning architectures to compute predictions.<br>
+        <small style="color: #666;">Architectures: CNNs (e.g., YAMNet), Transformers (e.g., Whisper)</small>
+      </li>
+      <li>
+        <strong>Post-processing &amp; Output:</strong> Refines raw model probabilities into structured, human-readable, or playable final outputs.<br>
+        <small style="color: #666;">Techniques: Smoothing, threshold filtering, text formatting, speech synthesis (TTS)</small>
+      </li>
+    </ul>
     <p>
       <strong>2. Speech vs. Sound Task Comparison:</strong><br>
       Although both tasks share similar front-end spectral feature extraction, they serve distinct objectives due to fundamental signal differences. <strong>Speech Tasks</strong> focus on human language and semantics, where signals exhibit clear formant structures, phonemes, and grammatical rules. Their core goal is to answer <em>"What is being said?"</em>, represented by OpenAI's <strong>Whisper</strong>. Conversely, <strong>Sound Tasks</strong> encompass environmental sounds, mechanical noises, and sudden acoustic events characterized by diverse classes, broad frequency distributions, and irregular temporal boundaries. Their core goal is to answer <em>"What sound is heard?"</em>, represented by Google's <strong>YAMNet</strong>.
