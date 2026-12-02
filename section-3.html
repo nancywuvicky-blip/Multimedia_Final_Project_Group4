@@ -36,7 +36,12 @@
   U-Net (Ronneberger et al., 2015) has a U-shaped structure. The left side makes the image smaller step by step, so the network learns <i>what</i> is in the image. The right side makes it bigger again to find <i>where</i> things are. Skip connections copy detailed information from the left side to the right side, so the boundaries in the result are sharp.</p>
 
 <p><b>Point 4 : A newer approach: SAM.</b><br>
-  Models like U-Net only recognise the classes they were trained on. Segment Anything (SAM) is <i>promptable</i>: a user can click a point or draw a box, and SAM returns a mask of that object. SAM is trained on a dataset of more than 1 billion masks, which is very diverse and high-quality. As a result, the model can find new objects that were not in its training data (Meta AI, 2023). SAM 2 extends this idea to video and can follow an object across frames.</p>
+  <b>The advantages of SAM :</b><br>
+  Combine with two advantages from interactive segmentation and automatic segmentation, in other words, the model can segment anything without training at first. At the same time, the model can also train by an automatic approach way, which means that no need to have a technical expertise during the process.<br>
+  <b>Why SAM can find new objects?</b><br>
+  SAM is trained on a dataset of  more than 1 billion masks, which is a very diverse and high-quality dataset. As a result, the model can find new objects that were not in tis training data(META AI, 2023).<br>
+  <b>How SAM works?</b><br>
+  SAM is a promptable model that user can click a point or draw a circle on the image, and SAM can returns a mask of that object.(META AL, 2023)</p>
 
 <!-- ===== 3. 自製概念圖（之後換成你手繪的圖：把新圖放進 images 資料夾，改下面的檔名）===== -->
 <h2>自製概念圖</h2>
