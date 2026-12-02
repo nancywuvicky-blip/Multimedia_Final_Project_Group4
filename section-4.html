@@ -73,9 +73,37 @@
     </figure>
 
     <h2>Demonstrations</h2>
+
+    <h3>Demonstration 1: Pure Speech Recognition &amp; Text Normalization ("One, two, three.")</h3>
+    <p>
+      In this experiment, a clean speech recording saying <em>"One, two, three."</em> is analyzed. First, MATLAB visualizes the 1D waveform and 2D Mel-Spectrogram. Next, Whisper (<code>tiny</code>) transcribes the 16 kHz resampled audio into <code>"1, 2, 3."</code>—demonstrating why Text Normalization is essential to avoid false 100% raw WER from strict string matching (<code>"One"</code> vs. <code>"1"</code>), revealing a true WER of 0%.
+    </p>
     <figure>
-      <img src="speech-vs-sound.png" alt="Speech vs sound task comparison: Whisper vs YAMNet" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-1: Comparison of core objectives between Speech Recognition (Whisper) and General Sound Classification (YAMNet). Source: Custom diagram created by our group.</figcaption>
+      <img src="demo1_matlab.png" alt="MATLAB Waveform and Mel-Spectrogram for pure speech" style="max-width: 100%; height: auto;">
+      <figcaption>Figure 4-2a (Top): MATLAB audio visualization of the clean speech recording ("One, two, three.").</figcaption>
+    </figure>
+    <figure>
+      <img src="demo1_whisper_wer.png" alt="Whisper WER evaluation with Text Normalization" style="max-width: 100%; height: auto;">
+      <figcaption>Figure 4-2b (Bottom): Whisper transcription and WER evaluation comparing raw string matching (100% WER) vs. Text Normalization (0% True WER).</figcaption>
+    </figure>
+
+    <h3>Demonstration 2: Mixed Speech &amp; Background Music (YAMNet Normalization vs. Whisper)</h3>
+    <p>
+      In this experiment, spoken English mixed with soft background music is evaluated across both models. For <strong>YAMNet</strong> (top pair), amplitude normalization (0.13 &rarr; 0.85) recovers vocal formants from the noise floor, correcting the prediction from <em>"Speech synthesizer"</em> (1.00) to human <em>"Conversation"</em> (0.99), while spectral masking suppresses the soft background music. For <strong>Whisper</strong> (bottom), the <code>tiny</code> model accurately transcribes core domain terms (<code>"classification"</code>) but yields a 50.00% WER due to background music masking low-energy consonants (<code>"with"</code> &rarr; <code>"we"</code>, <code>"sound"</code> &rarr; <code>"some"</code>).
+    </p>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+      <figure style="flex: 1; min-width: 280px; margin: 0;">
+        <img src="demo2_yamnet_unnorm.png" alt="YAMNet Unnormalized Result" style="width: 100%; height: auto;">
+        <figcaption>Figure 4-3a (Top Left): Unnormalized YAMNet pipeline (peak 0.13), misclassified as "Speech synthesizer" (1.00).</figcaption>
+      </figure>
+      <figure style="flex: 1; min-width: 280px; margin: 0;">
+        <img src="demo2_yamnet_norm.png" alt="YAMNet Normalized Result" style="width: 100%; height: auto;">
+        <figcaption>Figure 4-3b (Top Right): Normalized YAMNet pipeline (peak 0.85), accurately classified as "Conversation" (0.99).</figcaption>
+      </figure>
+    </div>
+    <figure style="margin-top: 16px;">
+      <img src="demo2_whisper_wer.png" alt="Whisper WER on Speech with Background Music" style="max-width: 100%; height: auto;">
+      <figcaption>Figure 4-3c (Bottom): Whisper transcription and WER result (50.00%) on the normalized speech-with-music recording.</figcaption>
     </figure>
 
     <h2>Structured Comparison Summary</h2>
