@@ -184,18 +184,45 @@
     
     
 
-    <h2>Practical Applications &amp; Demonstrations</h2>
-    <ol>
+    <h2>Practical Applications</h2>
+    <p>
+      Beyond experimental benchmarks, combining speech recognition (Whisper) and environmental sound classification (YAMNet) powers a wide range of real-world multimedia and edge-AI systems:
+    </p>
+    <ul>
       <li>
-        <strong>Demonstration 1: Speech-to-Text Transcription &amp; Multilingual Translation with Whisper</strong><br>
-        In our practical demonstration, spoken audio is resampled to 16 kHz and processed through Whisper's Mel-spectrogram front end and Transformer decoder to generate text transcripts while handling background interference. This technology is widely deployed in automated meeting minutes and real-time multilingual captioning. <strong>Supporting Source &amp; Claim:</strong> Radford et al. (2022) demonstrated that training on 680,000 hours of weakly supervised multilingual data enables strong zero-shot robustness across diverse acoustic environments.
+        <strong>1. Automated Meeting Transcription &amp; Multilingual Subtitling (Whisper):</strong><br>
+        Used in video conferencing platforms, lecture recording systems, and media localization to transcribe spoken dialogue into searchable text and translate across languages in real time—even when speakers have regional accents or mild background noise.<br>
+        <small style="color: #555;">
+          <strong>Reference:</strong> Radford et al. (2022), <em>Robust Speech Recognition via Large-Scale Weak Supervision</em> (OpenAI) —
+          <a href="https://arxiv.org/abs/2212.04356" target="_blank">https://arxiv.org/abs/2212.04356</a>
+        </small>
       </li>
       <li>
-        <strong>Demonstration 2: Environmental Acoustic Event Detection &amp; Dual-Model Pipeline with YAMNet</strong><br>
-        In our second demonstration, audio containing mixed environmental sounds (such as background music, alarms, or speech) is passed through YAMNet to output Top-5 sound classes and confidence scores across time frames. In real-world edge systems, both models are often cascaded in a pipeline: lightweight YAMNet first detects whether human <em>"Speech"</em> is present before triggering Whisper for full transcription, balancing computational efficiency with environmental awareness. <strong>Supporting Source &amp; Claim:</strong> Gemmeke et al. (2017) and TensorFlow documentation show that CNN architectures trained on AudioSet effectively classify 521 everyday acoustic events.
+        <strong>2. Smart Home Security &amp; Assistive Acoustic Monitoring (YAMNet):</strong><br>
+        Deployed in IoT security cameras, smart speakers, and assistive devices for the hearing-impaired to detect critical non-speech audio events—such as glass breaking, smoke alarms, baby crying, or sirens—across 521 everyday sound classes.<br>
+        <small style="color: #555;">
+          <strong>Reference:</strong> Google TensorFlow Hub Official Guide, <em>Sound classification with YAMNet</em> (trained on AudioSet by Gemmeke et al., 2017) —
+          <a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank">https://www.tensorflow.org/hub/tutorials/yamnet</a> |
+          <a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank">https://ieeexplore.ieee.org/document/7952261/</a>
+        </small>
       </li>
-    </ol>
-  </section>
+      <li>
+        <strong>3. Energy-Efficient Edge Voice Wake-Up via Cascaded Pipeline (YAMNet &rarr; Whisper):</strong><br>
+        Running large Transformer models continuously on battery-powered edge devices consumes high compute and power. Practical systems cascade a lightweight CNN sound classifier (like YAMNet) as an always-on front-end gatekeeper to detect whether human <em>"Speech"</em> is present, triggering heavy ASR models (like Whisper) only when needed.<br>
+        <small style="color: #555;">
+          <strong>Reference:</strong> Hershey et al. (2017), <em>CNN Architectures for Large-Scale Audio Classification</em> (Google, IEEE ICASSP) —
+          <a href="https://arxiv.org/abs/1609.09430" target="_blank">https://arxiv.org/abs/1609.09430</a>
+        </small>
+      </li>
+      <li>
+        <strong>4. Content-Based Multimedia Indexing &amp; Audio Retrieval (Spectrograms &amp; Embeddings):</strong><br>
+        Streaming platforms and video archives convert audio tracks into Mel-spectrograms and deep acoustic embeddings to automatically tag scenes (e.g., applause, music, conversation) for fast search, highlight detection, and content moderation.<br>
+        <small style="color: #555;">
+          <strong>Reference:</strong> Zilliz Learn Technical Guide, <em>Getting Started with Audio Data Processing: Techniques and Key Challenges</em> —
+          <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank">https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163</a>
+        </small>
+      </li>
+    </ul>
 
   <section>
     <h2>Further Reading: Five Annotated Resources</h2>
