@@ -91,10 +91,20 @@ SAM column from Meta AI (5 April 2023),
 <a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>.
 Video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
 <a href="https://github.com/facebookresearch/sam2/blob/main/notebooks/video_predictor_example.ipynb">github.com/facebookresearch/sam2</a>.</p>
-<h2>實際應用</h2>
+<h2>Applications</h2>
 <ol>
-<li>案例一：待填（Week 3）；來源與支持的主張：待填。</li>
-<li>案例二：待填（Week 3）；來源與支持的主張：待填。</li>
+  <li><b>Medical image segmentation (U-Net).</b>
+  Doctors need to outline organs, vessels or tumours in scans. U-Net is widely used for this,
+  and many later models are improved versions of it, for example [write one organ you read about, e.g. retinal vessels].
+  <br><span style="font-size: 14px;">Source: Architectures and Applications of U-net in Medical Image Segmentation: A Review
+  (<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10214812">IEEE Xplore</a>).</span></li>
+
+  <li><b>Faster data labelling (SAM).</b>
+  Training a segmentation model needs many hand-drawn masks, which is slow work.
+  When Meta built its SA-1B dataset, annotators used SAM interactively: they clicked on an object,
+  SAM drew the mask, and they only fixed the mistakes.
+  <br><span style="font-size: 14px;">Source: Meta AI (2023), section "Segmenting 1 billion masks: How we built SA-1B",
+  <a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>.</span></li>
 </ol>
 </section>
 
