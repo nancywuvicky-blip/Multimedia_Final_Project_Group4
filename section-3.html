@@ -33,7 +33,10 @@
   Semantic segmentation labels each pixel with a class, such as "car" or "road", but two cars next to each other become one "car" region. Instance segmentation gives each object its own mask (car 1, car 2), but usually ignores the background, such as sky and road. Panoptic segmentation combines both (Kirillov et al., 2019).</p>
 
 <p><b>Point 3 : How U-Net works.</b><br>
-  U-Net (Ronneberger et al., 2015) has a U-shaped structure. The left side makes the image smaller step by step, so the network learns <i>what</i> is in the image. The right side makes it bigger again to find <i>where</i> things are. Skip connections copy detailed information from the left side to the right side, so the boundaries in the result are sharp.</p>
+  U-Net (Ronneberger et al., 2015) is built in three parts: a left side, a right side, and skip connections that link the two sides.
+The left side (the <i>contracting path</i>) shrinks the image step by step. It loses small details, but the network understands <i>what</i> is in the image as a whole.
+The right side (the <i>expansive path</i>) enlarges the image again, so the network can find the exact position of each object, pixel by pixel.
+At the same time, skip connections (the grey "copy and crop" arrows in Fig. 1 of the paper) carry fine details from the left side to the right side, so the boundaries in the result are sharp.</p>
 
 <p><b>Point 4 : A newer approach: SAM.</b><br>
   <b>The advantages of SAM :</b><br>
