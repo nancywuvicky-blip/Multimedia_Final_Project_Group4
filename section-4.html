@@ -10,7 +10,7 @@
 
 <header>
   <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-  <h1>Chapter 4 | AI Audio Processing Pipeline, Task Comparison &amp; Demonstrations</h1>
+  <h1>Chapter 4 | Speech and Audio Intelligence</h1>
   <nav>
     <a href="index.html">Home</a>
     <a href="requirements.html">Requirements</a>
@@ -22,7 +22,7 @@
 
 <main>
   <section>
-    <h2>Chapter Topic &amp; Author</h2>
+    <h2>Chapter 4 Speech and Audio Intelligence &amp; 莊景聿</h2>
     <p>
       Topic: Speech and Audio Intelligence | Author: 莊景聿 | Student ID: 1130314
     </p>
@@ -69,8 +69,16 @@
     <p><strong>2. Speech vs. Sound Task Comparison:</strong></p>
     <figure>
       <img src="Speech vs sound task comparison.jpg" alt="Speech vs. Sound Task Comparison" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-1 :Comparison between Speech Recognition (Whisper) and General Sound Classification (YAMNet).</figcaption>
+      <figcaption>Figure 4-1: Comparison between Speech Recognition (Whisper) and General Sound Classification (YAMNet).</figcaption>
     </figure>
+    <ul>
+      <li>
+        <strong>Whisper (OpenAI):</strong> A multilingual, multitask speech model trained on 680,000 hours of speech data. It excels at automatic speech recognition (ASR) and translation, demonstrating strong generalization even in zero-shot settings without dataset-specific fine-tuning.
+      </li>
+      <li>
+        <strong>YAMNet (Google):</strong> A pre-trained deep convolutional neural network based on the MobileNetV1 architecture and trained on the large-scale AudioSet dataset to classify 521 audio events. It is commonly utilized as an audio feature extractor to capture robust acoustic representations from complex environments.
+      </li>
+    </ul>
 
     <h2>Demonstrations</h2>
 
@@ -132,6 +140,7 @@
       <img src="demo1 whisper.png" alt="Whisper WER on Speech with Background Music" style="max-width: 100%; height: auto;">
       <figcaption>Figure 4-3c (Bottom): Whisper transcription and WER result (50.00%) on the normalized speech-with-music recording.</figcaption>
     </figure>
+    
     <h2>Structured Comparison Summary</h2>
     <table>
       <tr>
