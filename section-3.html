@@ -34,9 +34,18 @@
 
 <p><b>Point 3 : How U-Net works.</b><br>
   U-Net (Ronneberger et al., 2015) is built in three parts: a left side, a right side, and skip connections that link the two sides.
-The left side (the <i>contracting path</i>) shrinks the image step by step. It loses small details, but the network understands <i>what</i> is in the image as a whole.
-The right side (the <i>expansive path</i>) enlarges the image again, so the network can find the exact position of each object, pixel by pixel.
-At the same time, skip connections (the grey "copy and crop" arrows in Fig. 1 of the paper) carry fine details from the left side to the right side, so the boundaries in the result are sharp.</p>
+The left side (the contracting path) shrinks the image step by step. It loses small details, but the network understands what is in the image as a whole.
+The right side (the expansive path) enlarges the image again, so the network can find the exact position of each object, pixel by pixel.
+At the same time, skip connections (the grey "copy and crop" arrows in the figure below) carry fine details from the left side to the right side, so the boundaries in the result are sharp.</p>
+
+<figure>
+  <img src="images/unet-architecture.png" alt="U-Net architecture: the left side goes down, the right side goes up, and grey arrows connect the two sides" style="max-width: 100%;">
+  <figcaption style="font-size: 14px;">
+    U-Net architecture. Red arrows (max pool) shrink the image on the left side; green arrows (up-conv) enlarge it on the right side; grey arrows are the skip connections.
+    Figure reproduced from Ronneberger et al. (2015), Fig. 1,
+    <a href="https://arxiv.org/pdf/1505.04597#page=2" target="_blank">arXiv:1505.04597, p.2</a>.
+  </figcaption>
+</figure>
 
 <p><b>Point 4 : A newer approach: SAM.</b><br>
   <b>The advantages of SAM :</b><br>
