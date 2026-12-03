@@ -140,6 +140,15 @@
       <img src="demo1 whisper.png" alt="Whisper WER on Speech with Background Music" style="max-width: 100%; height: auto;">
       <figcaption>Figure 4-3c (Bottom): Whisper transcription and WER result (50.00%) on the normalized speech-with-music recording.</figcaption>
     </figure>
+    <p style="margin-top: 8px;"><strong>Additional Failure Modes (Decoder-Level Error Analysis):</strong></p>
+    <ul>
+      <li>
+        <strong>Segmentation Mismatch (<code>"background"</code> &rarr; <code>"back on"</code>):</strong> Blurred consonant transitions across syllable boundaries cause the tokenizer to split compound words into shorter, higher-frequency tokens.
+      </li>
+      <li>
+        <strong>Autoregressive Drift (<code>"playing"</code> &rarr; <code>"plane"</code>):</strong> Because Whisper uses an autoregressive Transformer decoder, early misrecognitions shift the conditional probability distribution, cascading into subsequent words as the model forces local grammatical coherence.
+      </li>
+    </ul>
     
     <h2>Structured Comparison Summary</h2>
     <table>
