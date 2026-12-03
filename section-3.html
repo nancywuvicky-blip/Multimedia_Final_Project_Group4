@@ -30,7 +30,11 @@
   Image Segmentation is a technology that separate an image into regions by giving a label to every pixel, which is easier for computers to analyze the images. At the same time, unlike Object Detection, which only draws a box around an object, segmentation shows the exact shape of each object.</p>
 
 <p><b>Point 2 : Three types of image segmentation.</b><br>
-  Semantic segmentation labels each pixel with a class, such as "car" or "road", but two cars next to each other become one "car" region. Instance segmentation gives each object its own mask (car 1, car 2), but usually ignores the background, such as sky and road. Panoptic segmentation combines both (Kirillov et al., 2019).</p>
+  <ul>
+  <li><b>Semantic segmentation:</b> Sorts every pixel into a category, for example people, car or tree. However, it does not separate different objects of the same category, so two people standing together become one "people" region.</li>
+  <li><b>Instance segmentation:</b> Also separates objects of the same category, for example human 1 and human 2. However, it usually ignores background areas such as sky and road.</li>
+  <li><b>Panoptic segmentation:</b> Combines semantic segmentation and instance segmentation, so every pixel has a category and every object has its own label.</li>
+</ul>
 
 <p><b>Point 3 : How U-Net works.</b><br>
   U-Net (Ronneberger et al., 2015) is built in three parts: a left side, a right side, and skip connections that link the two sides.
