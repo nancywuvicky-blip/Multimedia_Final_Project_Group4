@@ -93,10 +93,13 @@
         Your browser does not support the audio element.
       </audio>
     </p>
-    <figure>
+   <figure>
       <img src="demo0 YAMNet.png" alt="MATLAB Waveform and Mel-Spectrogram for pure speech" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-2a (Top): MATLAB audio visualization of the clean speech recording ("One, two, three.").</figcaption>
+      <figcaption>Figure 4-2a (Top): MATLAB audio visualization and YAMNet prediction on slow, clean speech ("One, two, three.").</figcaption>
     </figure>
+    <p style="margin-top: 8px;">
+      <strong>Why did YAMNet predict "Sneeze"?</strong> YAMNet analyzes audio in isolated <strong>0.96-second chunks</strong> without sentence-level context. Because the pauses between "1, 2, 3" are longer than that window, each slow word gets isolated into a sharp, sudden burst of energy—looking just like a sneeze on the spectrogram.
+    </p>
     <figure>
       <img src="demo0 Whisper.png" alt="Whisper WER evaluation with Text Normalization" style="max-width: 100%; height: auto;">
       <figcaption>Figure 4-2b (Bottom): Whisper transcription and WER evaluation comparing raw string matching (100% WER) vs. Text Normalization (0% True WER).</figcaption>
