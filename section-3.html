@@ -63,36 +63,34 @@
     <td>Trained for one task on labelled images</td>
     <td>Used directly; the user clicks or draws a box</td>
   </tr>
-  <tr>
+    <tr>
     <td>Output</td>
-    <td>Mask with a class label (e.g. "lung")</td>
-    <td>Mask only, with no class name</td>
+    <td>A class label for every pixel (e.g. "cell" or "membrane")</td>
+    <td>A mask for whatever object the user points to</td>
   </tr>
   <tr>
     <td>Strength</td>
-    <td>Precise in a narrow field, e.g. medical images</td>
-    <td>Works on almost any object, even unseen ones</td>
+    <td>Precise localization; built for biomedical images</td>
+    <td>Works on objects and images it has never seen (zero-shot)</td>
   </tr>
   <tr>
     <td>Training data needed</td>
-    <td>Few labelled images, thanks to data augmentation</td>
-    <td>None from the user; it is already pre-trained</td>
+    <td>Very few labelled images (e.g. 30), thanks to data augmentation</td>
+    <td>None from the user; no extra training or fine-tuning</td>
   </tr>
   <tr>
-    <td>Video</td>
-    <td>Not designed for video</td>
-    <td>SAM 2 tracks the object across frames</td>
+    <td>Images vs. video</td>
+    <td>Processes one 2D image at a time</td>
+    <td>SAM 2 adds clicks on one frame and spreads the mask through the video</td>
   </tr>
 </table>
 
-<p><b>Sources:</b> U-Net column from Ronneberger et al. (2015), abstract and Fig. 1
-(<a href="https://doi.org/10.1007/978-3-319-24574-4_28">DOI: 10.1007/978-3-319-24574-4_28</a>);
-SAM column from Meta AI (2023),
-<a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>;
-video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
+<p><b>Sources:</b> U-Net column from Ronneberger et al. (2015): abstract, Fig. 1, Sec. 3 and Sec. 4
+(<a href="https://doi.org/10.1007/978-3-319-24574-4_28">DOI: 10.1007/978-3-319-24574-4_28</a>).
+SAM column from Meta AI (5 April 2023),
+<a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>.
+Video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
 <a href="https://github.com/facebookresearch/sam2/blob/main/notebooks/video_predictor_example.ipynb">github.com/facebookresearch/sam2</a>.</p>
-
-<!-- ===== 5. 實際應用（第 3 週再填）===== -->
 <h2>實際應用</h2>
 <ol>
 <li>案例一：待填（Week 3）；來源與支持的主張：待填。</li>
