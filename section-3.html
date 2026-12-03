@@ -35,6 +35,13 @@
   <li><b>Instance segmentation:</b> Also separates objects of the same category, for example human 1 and human 2. However, it usually ignores background areas such as sky and road.</li>
   <li><b>Panoptic segmentation:</b> Combines semantic segmentation and instance segmentation, so every pixel has a category and every object has its own label.</li>
 </ul>
+  <figure>
+  <img src="segmentation-types.jpg" alt="My drawing: the same dessert photo shown as the original, semantic, instance and panoptic segmentation" style="max-width: 100%;">
+  <figcaption style="font-size: 14px;">
+    My own drawing, based on my own photo. In semantic segmentation, both desserts share one colour, and so do both plates. In instance segmentation, each dessert and plate has its own colour, but the table is not labelled. Panoptic segmentation labels both: every object and the table.
+    The napkin and the fork are not target classes, so they are labelled as background.
+  </figcaption>
+</figure>
 
 <p><b>Point 3 : How U-Net works.</b><br>
   U-Net (Ronneberger et al., 2015) is built in three parts: a left side, a right side, and skip connections that link the two sides.
