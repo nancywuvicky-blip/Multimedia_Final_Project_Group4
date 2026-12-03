@@ -67,9 +67,25 @@
       </li>
     </ul>
     
-    <p style="margin-top: 12px;">
-      <strong>Visualizing the Pipeline (3-Stage Diagnostic Plot Breakdown):</strong><br>
-      In MATLAB and YAMNet experiments below, each diagnostic figure visualizes how raw audio moves through this pipeline across three vertical subplots:
+    <p><strong>2. Speech vs. Sound Task Comparison:</strong></p>
+    <figure>
+      <img src="Speech vs sound task comparison.jpg" alt="Speech vs. Sound Task Comparison" style="max-width: 100%; height: auto;">
+      <figcaption>Figure 4-1: Comparison between Speech Recognition (Whisper) and General Sound Classification (YAMNet).</figcaption>
+    </figure>
+    <ul>
+      <li>
+        <strong>Whisper (OpenAI):</strong> A multilingual, multitask speech model trained on 680,000 hours of speech data. It excels at automatic speech recognition (ASR) and translation, demonstrating strong generalization even in zero-shot settings without dataset-specific fine-tuning.
+      </li>
+      <li>
+        <strong>YAMNet (Google):</strong> A pre-trained deep convolutional neural network based on the MobileNetV1 architecture and trained on the large-scale AudioSet dataset to classify 521 audio events. It is commonly utilized as an audio feature extractor to capture robust acoustic representations from complex environments.
+      </li>
+    </ul>
+
+    <h2>Demonstrations</h2>
+
+    <p>
+      <strong>How to Read the 3-Stage Diagnostic Plots:</strong><br>
+      Each MATLAB/YAMNet figure in the following demonstrations is organized into three vertical stages showing how raw audio is transformed and classified:
     </p>
     <table>
       <tr>
@@ -94,21 +110,6 @@
       </tr>
     </table>
     
-    <p><strong>2. Speech vs. Sound Task Comparison:</strong></p>
-    <figure>
-      <img src="Speech vs sound task comparison.jpg" alt="Speech vs. Sound Task Comparison" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-1: Comparison between Speech Recognition (Whisper) and General Sound Classification (YAMNet).</figcaption>
-    </figure>
-    <ul>
-      <li>
-        <strong>Whisper (OpenAI):</strong> A multilingual, multitask speech model trained on 680,000 hours of speech data. It excels at automatic speech recognition (ASR) and translation, demonstrating strong generalization even in zero-shot settings without dataset-specific fine-tuning.
-      </li>
-      <li>
-        <strong>YAMNet (Google):</strong> A pre-trained deep convolutional neural network based on the MobileNetV1 architecture and trained on the large-scale AudioSet dataset to classify 521 audio events. It is commonly utilized as an audio feature extractor to capture robust acoustic representations from complex environments.
-      </li>
-    </ul>
-
-    <h2>Demonstrations</h2>
 
     <h3>Demonstration 1: Pure Speech Recognition &amp; Text Normalization ("One, two, three.")</h3>
     <p>
