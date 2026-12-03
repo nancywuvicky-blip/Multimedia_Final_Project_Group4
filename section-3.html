@@ -48,13 +48,49 @@
 <img src="images/segmentation_diagram.png" alt="Diagram comparing semantic, instance and panoptic segmentation of the same street scene, plus the encoder-decoder idea" style="max-width:100%">
 <p>Figure 1 (draft). Semantic vs. instance vs. panoptic segmentation, and the encoder–decoder idea. Created with AI assistance; concepts from Kirillov et al. (2019) and Ronneberger et al. (2015). A hand-drawn version will replace this figure.</p>
 
-<!-- ===== 4. 比較表（第 3 週再填）===== -->
+<!-- ===== 4. 比較表 ===== -->
 <h2>比較或結構化摘要</h2>
+<p>U-Net and SAM both produce pixel-level masks, but they are designed for different situations. The table compares them.</p>
+
 <table>
-<tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr>
-<tr><td>待填（Week 3）</td><td>待填</td><td>待填</td></tr>
+  <tr>
+    <th>Aspect</th>
+    <th>U-Net (2015)</th>
+    <th>SAM (2023)</th>
+  </tr>
+  <tr>
+    <td>How it is used</td>
+    <td>Trained for one task on labelled images</td>
+    <td>Used directly; the user clicks or draws a box</td>
+  </tr>
+  <tr>
+    <td>Output</td>
+    <td>Mask with a class label (e.g. "lung")</td>
+    <td>Mask only, with no class name</td>
+  </tr>
+  <tr>
+    <td>Strength</td>
+    <td>Precise in a narrow field, e.g. medical images</td>
+    <td>Works on almost any object, even unseen ones</td>
+  </tr>
+  <tr>
+    <td>Training data needed</td>
+    <td>Few labelled images, thanks to data augmentation</td>
+    <td>None from the user; it is already pre-trained</td>
+  </tr>
+  <tr>
+    <td>Video</td>
+    <td>Not designed for video</td>
+    <td>SAM 2 tracks the object across frames</td>
+  </tr>
 </table>
-<p>表格資料來源：待填。</p>
+
+<p><b>Sources:</b> U-Net column from Ronneberger et al. (2015), abstract and Fig. 1
+(<a href="https://doi.org/10.1007/978-3-319-24574-4_28">DOI: 10.1007/978-3-319-24574-4_28</a>);
+SAM column from Meta AI (2023),
+<a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>;
+video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
+<a href="https://github.com/facebookresearch/sam2/blob/main/notebooks/video_predictor_example.ipynb">github.com/facebookresearch/sam2</a>.</p>
 
 <!-- ===== 5. 實際應用（第 3 週再填）===== -->
 <h2>實際應用</h2>
