@@ -182,40 +182,7 @@
       </li>
     </ul>
     
-    <h2>Structured Comparison Summary</h2>
-    <table>
-      <tr>
-        <th>Comparison Dimension</th>
-        <th>Speech Recognition Tasks (Speech Tasks)</th>
-        <th>General Sound Classification Tasks (Sound Tasks)</th>
-      </tr>
-      <tr>
-        <td>Core Question</td>
-        <td>What is being said? (Spoken content &amp; semantics)</td>
-        <td>What sound is heard? (Acoustic events &amp; scenes)</td>
-      </tr>
-      <tr>
-        <td>Representative Model &amp; Architecture</td>
-        <td>Whisper (Encoder-Decoder Transformer)</td>
-        <td>YAMNet (MobileNetV1 Convolutional Neural Network)</td>
-      </tr>
-      <tr>
-        <td>Signal Characteristics</td>
-        <td>Clear vocal formants, phoneme structures, and sequential linguistic rules</td>
-        <td>Diverse categories, wide frequency range, and non-fixed onset/offset boundaries</td>
-      </tr>
-      <tr>
-        <td>Input Features</td>
-        <td>Log-Mel Spectrogram (16 kHz sampling rate)</td>
-        <td>Log-Mel Spectrogram (16 kHz sampling rate, 0.96 s frame window)</td>
-      </tr>
-      <tr>
-        <td>Final Output</td>
-        <td>Text transcripts and multilingual translations</td>
-        <td>521 audio event class labels and confidence scores</td>
-      </tr>
-    </table>
-    <p>Table Source: Summarized from the OpenAI Whisper technical paper (Radford et al., 2022) and official Google TensorFlow Hub YAMNet documentation.</p>
+    
 
     <h2>Practical Applications &amp; Demonstrations</h2>
     <ol>
