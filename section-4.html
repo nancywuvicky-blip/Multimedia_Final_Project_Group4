@@ -247,7 +247,7 @@
 
     <h2>Learning Reflection</h2>
     <p>
-      Through structuring the Audio AI processing pipeline and experimenting with both Whisper and YAMNet, I gained a much clearer understanding that "machine listening" cannot be solved by a single universal model. Initially, I assumed a speech recognition model could also classify background audio events. However, reviewing the OpenAI Whisper paper and Google YAMNet documentation—alongside our hands-on normalization and resampling experiments—revealed that Whisper is specialized for sequential linguistic decoding and suppresses non-speech background sounds, whereas YAMNet excels at broad spectral event detection across 521 AudioSet categories without understanding spoken semantics. Cascading both models in a pipeline allows real-world systems to balance computational efficiency with rich acoustic awareness.
+      Working on this chapter gave me a clearer, hands-on understanding of how Audio AI works behind the scenes. I used Audacity to record my voice, mix in background music, and apply amplitude normalization. On the modeling side, I connected concepts from my Signals and Systems course by using MATLAB to visualize waveforms and Mel-spectrograms and run YAMNet, while using Python to evaluate Whisper. Along the way, I ran into practical workflow challenges—such as balancing the volume ratio between speech and background music in Audacity, keeping sampling rates (16 kHz mono) consistent across MATLAB and Python, and setting up the Python environment for Whisper. Bridging Audacity, MATLAB, and Python showed me that careful audio preparation and cross-tool workflow management are just as important as the AI models themselves.
     </p>
 
     <h2>AI and Source Use</h2>
