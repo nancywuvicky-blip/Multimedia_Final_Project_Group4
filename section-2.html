@@ -24,7 +24,7 @@
 </p>
 </section>
 
-<!-- ===== 區塊 2：核心概念（詳細介紹 + Note 白話整理框）===== -->
+<!-- ===== 區塊 2：核心概念（詳細介紹 + Key Takeaways 整理框 + 比較表）===== -->
 <section>
 <h2>Key Concepts</h2>
 
@@ -37,7 +37,7 @@
 </p>
 
 <div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
-  <b>Note 1 (In my own words)</b>
+  <b>Note 1: Key Takeaways</b>
   <ul style="margin-top: 6px; margin-bottom: 0;">
     <li><b>Image Classification:</b> Looks at the whole photo and gives one label (e.g., finding photos containing a "car"), without knowing where the car is located.</li>
     <li style="margin-top: 6px;"><b>Object Detection:</b> Identifies every object in the photo, draws a <b>bounding box</b> around each object's exact location, and outputs a confidence score.</li>
@@ -54,68 +54,9 @@
   </figcaption>
 </figure>
 
-<hr>
-
-<!-- Point 2 -->
-<p><b>Point 2 : Object Detection Approaches: Two-stage vs. One-stage (YOLO).</b></p>
-<p>
-  To predict bounding boxes and categories, object detectors follow two main approaches. Traditional <b>two-stage detectors</b> (such as R-CNN and Faster R-CNN) first generate thousands of candidate region proposals and then classify each region separately, yielding high accuracy but slow inference speed.<br><br>
-  To solve this speed bottleneck, Redmon et al. (2016) introduced the <b>one-stage</b> architecture <b>YOLO (You Only Look Once)</b>, explaining that:<br>
-  <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"We reframe object detection as a single regression problem, straight from image pixels to bounding box coordinates and class probabilities."</mark><br>
-  Because a single neural network processes the full image in one pass, YOLO achieves real-time detection speed.<br>
-  <span style="font-size: 14px;">Source: Redmon et al. (2016), CVPR 2016, <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a> (free version: <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>).</span>
-</p>
-
-<div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
-  <b>Note 2 (In my own words)</b>
-  <ul style="margin-top: 6px; margin-bottom: 0;">
-    <li><b>Two-stage detectors (e.g., Faster R-CNN):</b> First propose thousands of possible boxes, then check each box one by one—accurate, but slow.</li>
-    <li style="margin-top: 6px;"><b>One-stage detectors (e.g., YOLO):</b> Look at the whole image just once to predict all bounding boxes and categories simultaneously, enabling real-time video detection.</li>
-  </ul>
-</div>
-
-<hr>
-
-<!-- Point 3 -->
-<p><b>Point 3 : Backbone Architectures &amp; Representative Models.</b></p>
-<p>
-  Both classification and detection rely on feature-extraction backbones. Historically, <b>Convolutional Neural Networks (CNNs)</b> dominated computer vision by scanning local image textures with sliding filters; notably, He et al. (2016) proposed <b>ResNet</b>, introducing <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a residual learning framework to ease the training of networks that are substantially deeper than those used previously."</mark><br><br>
-  More recently, Dosovitskiy et al. (2021) introduced the <b>Vision Transformer (ViT)</b>, removing convolutions by splitting images into fixed-size patches and proving that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks."</mark><br>
-  <span style="font-size: 14px;">Sources: He et al. (2016), <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">DOI: 10.1109/CVPR.2016.90</a> (<a href="https://arxiv.org/abs/1512.03385" target="_blank">arXiv:1512.03385</a>); Dosovitskiy et al. (2021), <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a>.</span>
-</p>
-
-<div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
-  <b>Note 3 (In my own words)</b>
-  <ul style="margin-top: 6px; margin-bottom: 0;">
-    <li><b>CNN vs. ViT:</b> CNNs scan local details step by step, while ViT splits the image into patches to capture global relationships across the whole picture.</li>
-    <li style="margin-top: 6px;"><b>Representative models:</b> Classification uses <b>VGG</b>, <b>ResNet</b>, and <b>ViT</b>; object detection uses two-stage <b>Faster R-CNN</b>, one-stage <b>YOLO</b> series, and transformer-based <b>RT-DETR</b>.</li>
-  </ul>
-</div>
-
-<hr>
-
-<!-- Point 4 -->
-<p><b>Point 4 : Evaluation Metrics &amp; Common Failure Cases (Section 6 Focus).</b></p>
-<p>
-  Model performance is measured differently across tasks. Image classification uses <b>Accuracy</b> and <b>Precision/Recall</b>, whereas object detection computes <b>IoU (Intersection over Union)</b>—the overlap ratio between predicted and ground-truth bounding boxes (typically IoU &gt; 0.5)—averaged across categories as <b>mAP (mean Average Precision)</b>.<br><br>
-  To diagnose why detectors fail, Bolya et al. (2020) developed the TIDE toolbox, isolating <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"six error types: classification error, localization error, both cls and loc error, duplicate detection error, background error, and missed ground truth error."</mark><br>
-  <span style="font-size: 14px;">Sources: <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO Detection Evaluation</a>; Bolya et al. (2020), <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">DOI: 10.1007/978-3-030-58580-8_33</a> (<a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>).</span>
-</p>
-
-<div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
-  <b>Note 4 (In my own words)</b>
-  <ul style="margin-top: 6px; margin-bottom: 0;">
-    <li><b>Scoring metrics:</b> Classification checks overall Accuracy; detection checks box overlap (<b>IoU</b>) and overall average precision (<b>mAP</b>).</li>
-    <li style="margin-top: 6px;"><b>Top 3 failure situations:</b> (1) <b>overlapping objects</b> (like the pedestrian and car above), (2) <b>tiny distant objects</b> whose details vanish, and (3) <b>low light or messy backgrounds</b> causing shifted boxes or false alarms.</li>
-  </ul>
-</div>
-</section>
-
-<!-- ===== 區塊 3：比較表 ===== -->
-<section>
-<h2>Comparison Table</h2>
-<p>Both tasks analyze visual content, but they differ in output granularity and localization capability.<br>
-The table below compares them.</p>
+<!-- 比較表緊接在 Point 1 之下 -->
+<h3 style="margin-top: 20px;">Comparison Table: Image Classification vs. Object Detection</h3>
+<p>Both tasks analyze visual content, but they differ in output granularity and localization capability. The table below summarizes their key differences.</p>
 
 <table>
   <tr>
@@ -155,9 +96,65 @@ The table below compares them.</p>
   Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.<br>
   Metric definitions from <a href="https://cocodataset.org/#detection-eval" target="_blank">Microsoft COCO</a> (<a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">Lin et al., ECCV 2014</a>).
 </p>
+
+<hr>
+
+<!-- Point 2 -->
+<p><b>Point 2 : Object Detection Approaches: Two-stage vs. One-stage (YOLO).</b></p>
+<p>
+  To predict bounding boxes and categories, object detectors follow two main approaches. Traditional <b>two-stage detectors</b> (such as R-CNN and Faster R-CNN) first generate thousands of candidate region proposals and then classify each region separately, yielding high accuracy but slow inference speed.<br><br>
+  To solve this speed bottleneck, Redmon et al. (2016) introduced the <b>one-stage</b> architecture <b>YOLO (You Only Look Once)</b>, explaining that:<br>
+  <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"We reframe object detection as a single regression problem, straight from image pixels to bounding box coordinates and class probabilities."</mark><br>
+  Because a single neural network processes the full image in one pass, YOLO achieves real-time detection speed.<br>
+  <span style="font-size: 14px;">Source: Redmon et al. (2016), CVPR 2016, <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a> (free version: <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>).</span>
+</p>
+
+<div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
+  <b>Note 2: Key Takeaways</b>
+  <ul style="margin-top: 6px; margin-bottom: 0;">
+    <li><b>Two-stage detectors (e.g., Faster R-CNN):</b> First propose thousands of possible boxes, then check each box one by one—accurate, but slow.</li>
+    <li style="margin-top: 6px;"><b>One-stage detectors (e.g., YOLO):</b> Look at the whole image just once to predict all bounding boxes and categories simultaneously, enabling real-time video detection.</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- Point 3 -->
+<p><b>Point 3 : Backbone Architectures &amp; Representative Models.</b></p>
+<p>
+  Both classification and detection rely on feature-extraction backbones. Historically, <b>Convolutional Neural Networks (CNNs)</b> dominated computer vision by scanning local image textures with sliding filters; notably, He et al. (2016) proposed <b>ResNet</b>, introducing <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a residual learning framework to ease the training of networks that are substantially deeper than those used previously."</mark><br><br>
+  More recently, Dosovitskiy et al. (2021) introduced the <b>Vision Transformer (ViT)</b>, removing convolutions by splitting images into fixed-size patches and proving that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks."</mark><br>
+  <span style="font-size: 14px;">Sources: He et al. (2016), <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">DOI: 10.1109/CVPR.2016.90</a> (<a href="https://arxiv.org/abs/1512.03385" target="_blank">arXiv:1512.03385</a>); Dosovitskiy et al. (2021), <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a>.</span>
+</p>
+
+<div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
+  <b>Note 3: Key Takeaways</b>
+  <ul style="margin-top: 6px; margin-bottom: 0;">
+    <li><b>CNN vs. ViT:</b> CNNs scan local details step by step, while ViT splits the image into patches to capture global relationships across the whole picture.</li>
+    <li style="margin-top: 6px;"><b>Representative models:</b> Classification uses <b>VGG</b>, <b>ResNet</b>, and <b>ViT</b>; object detection uses two-stage <b>Faster R-CNN</b>, one-stage <b>YOLO</b> series, and transformer-based <b>RT-DETR</b>.</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- Point 4 -->
+<p><b>Point 4 : Evaluation Metrics &amp; Common Failure Cases (Section 6 Focus).</b></p>
+<p>
+  Model performance is measured differently across tasks. Image classification uses <b>Accuracy</b> and <b>Precision/Recall</b>, whereas object detection computes <b>IoU (Intersection over Union)</b>—the overlap ratio between predicted and ground-truth bounding boxes (typically IoU &gt; 0.5)—averaged across categories as <b>mAP (mean Average Precision)</b>.<br><br>
+  To diagnose why detectors fail, Bolya et al. (2020) developed the TIDE toolbox, isolating <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"six error types: classification error, localization error, both cls and loc error, duplicate detection error, background error, and missed ground truth error."</mark><br>
+  <span style="font-size: 14px;">Sources: <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO Detection Evaluation</a>; Bolya et al. (2020), <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">DOI: 10.1007/978-3-030-58580-8_33</a> (<a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>).</span>
+</p>
+
+<div style="background-color: #f4f7fa; border-left: 4px solid #4a76a8; padding: 12px 16px; margin: 12px 0; border-radius: 4px;">
+  <b>Note 4: Key Takeaways</b>
+  <ul style="margin-top: 6px; margin-bottom: 0;">
+    <li><b>Scoring metrics:</b> Classification checks overall Accuracy; detection checks box overlap (<b>IoU</b>) and overall average precision (<b>mAP</b>).</li>
+    <li style="margin-top: 6px;"><b>Top 3 failure situations:</b> (1) <b>overlapping objects</b> (like the pedestrian and car above), (2) <b>tiny distant objects</b> whose details vanish, and (3) <b>low light or messy backgrounds</b> causing shifted boxes or false alarms.</li>
+  </ul>
+</div>
 </section>
 
-<!-- ===== 區塊 4：實際應用 ===== -->
+<!-- ===== 區塊 3：實際應用 ===== -->
 <section>
 <h2>Applications</h2>
 <ol>
@@ -177,7 +174,7 @@ The table below compares them.</p>
 </ol>
 </section>
 
-<!-- ===== 區塊 5：延伸閱讀：五項附註資源 ===== -->
+<!-- ===== 區塊 4：延伸閱讀：五項附註資源 ===== -->
 <section>
 <h2>Annotated Resources</h2>
 <ol>
@@ -219,7 +216,7 @@ The table below compares them.</p>
 </p>
 </section>
 
-<!-- ===== 區塊 6：章節連結、反思、AI 聲明 ===== -->
+<!-- ===== 區塊 5：章節連結、反思、AI 聲明 ===== -->
 <section>
 <h2>Connections</h2>
 <ul>
