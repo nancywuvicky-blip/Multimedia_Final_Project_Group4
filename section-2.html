@@ -28,15 +28,15 @@
 <section>
 <h2>Key Concepts</h2>
 
-<p><b>Point 1 : Image Classification vs. Object Detection.</b></p>
+<p><b>Point 1 : Image Classification, Object Detection, and Bounding Boxes.</b></p>
 <ul>
   <li>
     <b>Image Classification:</b><br>
     Analyzes the whole image and assigns one category label (for example, identifying that a photo contains a "car"), without showing where the object is located.
   </li>
   <li style="margin-top: 8px;">
-    <b>Object Detection:</b><br>
-    Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a <b>confidence score</b> (a 0–1 value showing how certain the model is about both the box and the category, used to filter out low-probability guesses).
+    <b>Object Detection &amp; Bounding Boxes:</b><br>
+    Identifies every target object in the image and locates it using a rectangular <b>bounding box</b>—represented by four coordinates (center <i>x, y</i>, width <i>w</i>, and height <i>h</i>)—paired with a <b>confidence score</b> (a 0–1 value showing how certain the model is about both the box and category, used to filter out low-probability guesses).
   </li>
 </ul>
 
@@ -62,15 +62,19 @@
 
 <hr>
 
-<p><b>Point 3 : Backbone architectures: CNNs and Vision Transformers (ViT).</b></p>
+<p><b>Point 3 : Backbone architectures and representative models.</b></p>
 <ul>
   <li>
     <b>Convolutional Neural Networks (CNNs):</b><br>
-    Models like ResNet use sliding filters to extract local visual features, introducing <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a residual learning framework to ease the training of networks that are substantially deeper than those used previously."</mark>
+    Use sliding filters to extract local features, introducing <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a residual learning framework to ease the training of networks that are substantially deeper than those used previously."</mark>
   </li>
   <li style="margin-top: 8px;">
     <b>Vision Transformer (ViT):</b><br>
     Replaces convolutions by splitting images into fixed-size patches, demonstrating that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks."</mark>
+  </li>
+  <li style="margin-top: 8px;">
+    <b>Representative Models:</b><br>
+    Common classification models include <b>VGG</b>, <b>ResNet</b>, and <b>ViT</b>; representative detection models include two-stage <b>Faster R-CNN</b>, one-stage <b>YOLO</b> series, and transformer-based <b>RT-DETR</b>.
   </li>
 </ul>
 <p style="font-size: 14px;">
@@ -180,38 +184,4 @@ The table below compares them.</p>
   </li>
 
   <li style="margin-top: 12px;">
-    <b>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</b>｜A. Dosovitskiy et al.｜Conference paper, ICLR 2021｜<a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a><br>
-    <b>Supports:</b> Vision Transformer (ViT) patch-based image classification.<br>
-    <b>Why open it:</b> Demonstrates how self-attention replaces convolutions on image patches, providing a clear contrast with CNN architectures.
-  </li>
-
-  <li style="margin-top: 12px;">
-    <b>TIDE: A General Toolbox for Identifying Object Detection Errors</b>｜D. Bolya, S. Foley, J. Hays, J. Hoffman｜Conference paper, ECCV 2020｜DOI: <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">10.1007/978-3-030-58580-8_33</a> (free version: <a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>)<br>
-    <b>Supports:</b> object detection failure cases and mAP error breakdown.<br>
-    <b>Why open it:</b> Categorizes detection errors into localization, classification, duplicate, and missed detections for systematic failure analysis.
-  </li>
-
-  <li style="margin-top: 12px;">
-    <b>CS231n: Convolutional Neural Networks for Visual Recognition</b>｜F.-F. Li, J. Johnson, S. Yeung｜Stanford University lecture notes, 2024｜<a href="https://cs231n.github.io/" target="_blank">cs231n.github.io</a><br>
-    <b>Supports:</b> image classification, localization, and detection fundamentals.<br>
-    <b>Why open it:</b> Provides intuitive visual explanations of how neural networks progress from whole-image classification to object localization.
-  </li>
-</ol>
-
-<p style="font-size: 14px; margin-top: 12px;">
-  <b>Also cited:</b><br>
-  • G. Urban et al., "Deep Learning Localizes and Identifies Polyps in Real Time With 96% Accuracy in Screening Colonoscopy," Gastroenterology 2018, DOI: <a href="https://doi.org/10.1053/j.gastro.2018.06.037" target="_blank">10.1053/j.gastro.2018.06.037</a>.<br>
-  • T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context," ECCV 2014, DOI: <a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">10.1007/978-3-319-10602-1_48</a> (<a href="https://cocodataset.org/#detection-eval" target="_blank">cocodataset.org/#detection-eval</a>).
-</p>
-</section>
-
-<!-- ===== 區塊 6：章節連結、反思、AI 聲明 ===== -->
-<section>
-<h2>Connections</h2>
-<ul>
-  <li>
-    <a href="section-1.html">第 1 章</a>：<br>
-    Image classification and object detection models rely on the supervised learning pipelines, labelled datasets (such as ImageNet and COCO), and pre-trained backbones introduced in Section 1.
-  </li>
-  <li style="margin-top: 8px;">
-    <a href="section-3.html">第 3 章</a>：<br>
+    <b>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</b>｜A. Dosovitskiy et al.｜Conference paper
