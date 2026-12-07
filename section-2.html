@@ -36,7 +36,7 @@
   </li>
   <li style="margin-top: 8px;">
     <b>Object Detection:</b><br>
-    Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a confidence score.
+    Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a <b>confidence score</b> (a 0–1 value showing how certain the model is about both the box and the category, used to filter out low-probability guesses).
   </li>
 </ul>
 
@@ -45,7 +45,7 @@
   <figcaption style="font-size: 14px; margin-top: 8px;">
     My own drawing, based on a street-view screenshot from Google Maps.<br>
     <b>Left:</b> image classification outputs a single category label for the whole image.<br>
-    <b>Right:</b> object detection draws bounding boxes to locate the <code>car</code> and <code>pedestrian</code>.<br>
+    <b>Right:</b> object detection draws bounding boxes with confidence scores to locate the <code>car</code> and <code>pedestrian</code>.<br>
     Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.
   </figcaption>
 </figure>
@@ -215,30 +215,3 @@ The table below compares them.</p>
   </li>
   <li style="margin-top: 8px;">
     <a href="section-3.html">第 3 章</a>：<br>
-    Object detection outputs rectangular bounding boxes that still include background pixels; when pixel-level object boundaries are required, tasks advance to the image segmentation methods covered in Section 3.
-  </li>
-</ul>
-
-<hr>
-
-<h2>Reflection</h2>
-<p>
-  Organizing this section clarified the trade-off between semantic classification and spatial localization.<br><br>
-  A common misconception is that a classifier with high Accuracy can directly handle complex scenes; however, without bounding box localization, multiple overlapping objects or cluttered backgrounds easily mislead whole-image predictions.<br><br>
-  Verifying the original YOLO paper (Redmon et al., 2016) confirmed that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"Our base YOLO model processes images in real-time at 45 frames per second. A smaller version of the network, Fast YOLO, processes an astounding 155 frames per second"</mark>.<br><br>
-  Looking ahead, I am especially excited about applying this real-time detection capability to medical endoscopes—allowing cameras entering the body to instantly recognize internal organs and highlight abnormalities during surgery or screening.
-</p>
-
-<hr>
-
-<h2>AI and Source Use</h2>
-<p>
-  Prepared with help from Google Gemini to structure the English bullet points, align terminology with Section 3, and format the HTML layout.<br>
-  All technical claims, verbatim quotes, FPS benchmarks, and error categories were verified directly against the cited CVPR/ECCV/Gastroenterology papers, Stanford CS231n notes, and COCO evaluation documentation.
-</p>
-</section>
-
-</main>
-<footer>多媒體通訊導論期末專題學習站 · 第 2 章（宮若瑀 1130304）</footer>
-</body>
-</html>
