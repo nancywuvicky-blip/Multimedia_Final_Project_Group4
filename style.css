@@ -41,19 +41,18 @@ section,
 }
 
 /* 文字、連結與程式碼區塊 */
-a {
-  color: #165fba;
+a { color: #165fba; }
+h1, h2, h3 { line-height: 1.25; }
+code { background: #e9eef7; padding: 0.1rem 0.3rem; }
+
+/* 列點與下方說明的間距 */
+main ul li {
+  margin-bottom: 18px; /* 每個新列點與上一則內容的距離 */
 }
 
-h1,
-h2,
-h3 {
-  line-height: 1.25;
-}
-
-code {
-  background: #e9eef7;
-  padding: 0.1rem 0.3rem;
+main ul li p {
+  margin-top: 4px;    /* 列點標題與下方說明的距離（越小越近） */
+  margin-bottom: 0;
 }
 
 /* 表格樣式 */
