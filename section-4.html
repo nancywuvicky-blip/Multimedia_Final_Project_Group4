@@ -94,17 +94,17 @@
         <th>Role &amp; Acoustic Purpose</th>
       </tr>
       <tr>
-        <td><strong>Step 1 (Top)</strong><br>Raw Audio Waveform</td>
+        <td><strong> (Top)</strong><br>Raw Audio Waveform</td>
         <td>1D Time-Domain Signal<br>(Amplitude vs. Time)</td>
         <td>Displays volume dynamics and speech pauses over time, allowing us to check signal strength and normalization effects.</td>
       </tr>
       <tr>
-        <td><strong>Step 2 (Middle)</strong><br>Mel-Spectrogram</td>
+        <td><strong> (Middle)</strong><br>Mel-Spectrogram</td>
         <td>2D Time-Frequency Image<br>(Frequency vs. Time)</td>
         <td>Applies STFT and a <strong>Mel filterbank</strong> to map frequencies onto the Mel scale—mimicking human ear sensitivity by emphasizing lower frequencies where speech and music energy concentrate.</td>
       </tr>
       <tr>
-        <td><strong>Step 3 (Bottom)</strong><br>Model Prediction</td>
+        <td><strong> (Bottom)</strong><br>Model Prediction</td>
         <td>Top-5 Confidence Scores<br>(YAMNet Output)</td>
         <td>Shows the CNN classifier's probability distribution across 521 AudioSet sound categories based on the 2D spectrogram pattern.</td>
       </tr>
