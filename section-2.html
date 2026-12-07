@@ -14,10 +14,14 @@
 </header>
 <main>
 
-<!-- ===== 區塊 1：章節主題與負責人 ===== -->
+<!-- ===== 區塊 1：章節主題與負責人（一項一行）===== -->
 <section>
 <h2>Section &amp; Author</h2>
-<p>Section: Image Classification and Object Detection｜Name: 宮若瑀｜Student ID: 1130304</p>
+<p>
+  <b>Section:</b> Image Classification and Object Detection<br>
+  <b>Name:</b> 宮若瑀<br>
+  <b>Student ID:</b> 1130304
+</p>
 </section>
 
 <!-- ===== 區塊 2：核心概念（原創說明 + 螢光筆直接引用）===== -->
@@ -26,45 +30,78 @@
 
 <p><b>Point 1 : Image Classification vs. Object Detection.</b></p>
 <ul>
-  <li><b>Image Classification:</b> Analyzes the whole image and assigns one category label (for example, identifying that a photo contains a "car"), without showing where the object is located.</li>
-  <li><b>Object Detection:</b> Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a confidence score.</li>
+  <li>
+    <b>Image Classification:</b><br>
+    Analyzes the whole image and assigns one category label (for example, identifying that a photo contains a "car"), without showing where the object is located.
+  </li>
+  <li style="margin-top: 8px;">
+    <b>Object Detection:</b><br>
+    Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a confidence score.
+  </li>
 </ul>
+
 <figure>
   <img src="section2-diagram.jpg" alt="Comparison between image classification on the left and object detection with bounding boxes on the right" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
-  <figcaption style="font-size: 14px;">
-    My own drawing, based on a street-view screenshot from Google Maps. Left: image classification outputs a single category label for the whole image. Right: object detection draws bounding boxes to locate the <code>car</code> and <code>pedestrian</code>. Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.
+  <figcaption style="font-size: 14px; margin-top: 8px;">
+    My own drawing, based on a street-view screenshot from Google Maps.<br>
+    <b>Left:</b> image classification outputs a single category label for the whole image.<br>
+    <b>Right:</b> object detection draws bounding boxes to locate the <code>car</code> and <code>pedestrian</code>.<br>
+    Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.
   </figcaption>
 </figure>
 
 <hr>
 
 <p><b>Point 2 : Two-stage vs. one-stage real-time detection (YOLO).</b></p>
-<p>Traditional two-stage detectors (such as R-CNN) first propose thousands of candidate regions and then classify each region, making them slow. In contrast, Redmon et al. (2016) introduced YOLO with a radically faster design: <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"We reframe object detection as a single regression problem, straight from image pixels to bounding box coordinates and class probabilities."</mark><br>
-<span style="font-size: 14px;">Source: Redmon et al. (2016), CVPR 2016, <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a> (free version: <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>).</span></p>
+<p>
+  Traditional two-stage detectors (such as R-CNN) first propose thousands of candidate regions and then classify each region, making them slow.<br><br>
+  In contrast, Redmon et al. (2016) introduced YOLO with a radically faster design:<br>
+  <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"We reframe object detection as a single regression problem, straight from image pixels to bounding box coordinates and class probabilities."</mark><br><br>
+  <span style="font-size: 14px;">Source: Redmon et al. (2016), CVPR 2016, <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a> (free version: <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>).</span>
+</p>
 
 <hr>
 
 <p><b>Point 3 : Backbone architectures: CNNs and Vision Transformers (ViT).</b></p>
 <ul>
-  <li><b>Convolutional Neural Networks (CNNs):</b> Models like ResNet use sliding filters to extract local visual features, introducing <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"a residual learning framework to ease the training of networks that are substantially deeper than those used previously."</mark></li>
-  <li><b>Vision Transformer (ViT):</b> Replaces convolutions by splitting images into fixed-size patches, demonstrating that <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks."</mark></li>
+  <li>
+    <b>Convolutional Neural Networks (CNNs):</b><br>
+    Models like ResNet use sliding filters to extract local visual features, introducing <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a residual learning framework to ease the training of networks that are substantially deeper than those used previously."</mark>
+  </li>
+  <li style="margin-top: 8px;">
+    <b>Vision Transformer (ViT):</b><br>
+    Replaces convolutions by splitting images into fixed-size patches, demonstrating that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks."</mark>
+  </li>
 </ul>
-<p style="font-size: 14px;">Sources: He et al. (2016), <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">DOI: 10.1109/CVPR.2016.90</a> (<a href="https://arxiv.org/abs/1512.03385" target="_blank">arXiv:1512.03385</a>); Dosovitskiy et al. (2021), <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a>.</p>
+<p style="font-size: 14px;">
+  Sources: He et al. (2016), <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">DOI: 10.1109/CVPR.2016.90</a> (<a href="https://arxiv.org/abs/1512.03385" target="_blank">arXiv:1512.03385</a>); Dosovitskiy et al. (2021), <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a>.
+</p>
 
 <hr>
 
 <p><b>Point 4 : Evaluation metrics and common failure cases (Section 6 focus).</b></p>
 <ul>
-  <li><b>Evaluation metrics:</b> Classification uses <b>Accuracy</b> and <b>Precision/Recall</b>. Object detection additionally uses <b>IoU (Intersection over Union)</b> to measure the overlap between the predicted bounding box and ground-truth box (typically IoU &gt; 0.5), summarized across categories as <b>mAP (mean Average Precision)</b>.</li>
-  <li><b>Failure cases:</b> Based on the TIDE error taxonomy, Bolya et al. (2020) isolate <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"six error types: classification error, localization error, both cls and loc error, duplicate detection error, background error, and missed ground truth error."</mark> In real scenes, heavy occlusion (like the overlapping pedestrian and car above), small objects, and low lighting frequently trigger these failures.</li>
+  <li>
+    <b>Evaluation metrics:</b><br>
+    Classification uses <b>Accuracy</b> and <b>Precision/Recall</b>.<br>
+    Object detection additionally uses <b>IoU (Intersection over Union)</b> to measure the overlap between the predicted bounding box and ground-truth box (typically IoU &gt; 0.5), summarized across categories as <b>mAP (mean Average Precision)</b>.
+  </li>
+  <li style="margin-top: 8px;">
+    <b>Failure cases:</b><br>
+    Based on the TIDE error taxonomy, Bolya et al. (2020) isolate <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"six error types: classification error, localization error, both cls and loc error, duplicate detection error, background error, and missed ground truth error."</mark><br>
+    In real scenes, heavy occlusion (like the overlapping pedestrian and car above), small objects, and low lighting frequently trigger these failures.
+  </li>
 </ul>
-<p style="font-size: 14px;">Sources: <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO Detection Evaluation</a>; Bolya et al. (2020), <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">DOI: 10.1007/978-3-030-58580-8_33</a> (<a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>).</p>
+<p style="font-size: 14px;">
+  Sources: <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO Detection Evaluation</a>; Bolya et al. (2020), <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">DOI: 10.1007/978-3-030-58580-8_33</a> (<a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>).
+</p>
 </section>
 
 <!-- ===== 區塊 3：比較表 ===== -->
 <section>
 <h2>Comparison Table</h2>
-<p>Both tasks analyze visual content, but they differ in output granularity and localization capability. The table compares them.</p>
+<p>Both tasks analyze visual content, but they differ in output granularity and localization capability.<br>
+The table below compares them.</p>
 
 <table>
   <tr>
@@ -99,20 +136,30 @@
   </tr>
 </table>
 
-<p style="font-size: 14px;"><b>Sources:</b> Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>. Metric definitions from <a href="https://cocodataset.org/#detection-eval" target="_blank">Microsoft COCO</a> (<a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">Lin et al., ECCV 2014</a>).</p>
+<p style="font-size: 14px;">
+  <b>Sources:</b><br>
+  Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.<br>
+  Metric definitions from <a href="https://cocodataset.org/#detection-eval" target="_blank">Microsoft COCO</a> (<a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">Lin et al., ECCV 2014</a>).
+</p>
 </section>
 
 <!-- ===== 區塊 4：實際應用 ===== -->
 <section>
 <h2>Applications</h2>
 <ol>
-  <li><b>Autonomous driving perception (YOLO).</b>
-  Self-driving vehicles rely on real-time object detection to locate nearby cars, pedestrians, and traffic signs within milliseconds. As Redmon et al. (2016) note, <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"Fast, accurate algorithms for object detection would allow computers to drive cars without specialized sensors"</mark>.
-  <br><span style="font-size: 14px;">Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016 (<a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a>; <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>).</span></li>
+  <li>
+    <b>Autonomous driving perception (YOLO).</b><br>
+    Self-driving vehicles rely on real-time object detection to locate nearby cars, pedestrians, and traffic signs within milliseconds.<br>
+    As Redmon et al. (2016) note, <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"Fast, accurate algorithms for object detection would allow computers to drive cars without specialized sensors"</mark>.<br>
+    <span style="font-size: 14px;">Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016 (<a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a>; <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>).</span>
+  </li>
 
-  <li><b>Medical X-ray screening (CNN classification &amp; localization).</b>
-  Deep convolutional networks classify abnormal chest X-rays and localize suspected pneumonia regions to assist radiologists. Rajpurkar et al. (2017) demonstrated that <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"CheXNet, a 121-layer convolutional neural network trained on ChestX-ray14... exceeds average radiologist performance on the F1 metric."</mark>
-  <br><span style="font-size: 14px;">Source: Rajpurkar et al. (2017), "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning" (<a href="https://arxiv.org/abs/1711.05225" target="_blank">arXiv:1711.05225</a>).</span></li>
+  <li style="margin-top: 14px;">
+    <b>Real-time medical endoscopy &amp; organ/lesion recognition.</b><br>
+    When a miniature camera (endoscope) enters the human body, real-time object detection can immediately identify anatomical organs and draw bounding boxes around abnormal polyps during live video inspection.<br>
+    Urban et al. (2018) showed that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"Deep learning with convolutional neural networks... identified polyps in real time with an accuracy of 96.4%"</mark>.<br>
+    <span style="font-size: 14px;">Source: Urban et al. (2018), "Deep Learning Localizes and Identifies Polyps in Real Time With 96% Accuracy in Screening Colonoscopy", Gastroenterology (<a href="https://doi.org/10.1053/j.gastro.2018.06.037" target="_blank">DOI: 10.1053/j.gastro.2018.06.037</a>).</span>
+  </li>
 </ol>
 </section>
 
@@ -120,42 +167,75 @@
 <section>
 <h2>Annotated Resources</h2>
 <ol>
-  <li><b>You Only Look Once: Unified, Real-Time Object Detection</b>｜J. Redmon, S. Divvala, R. Girshick, A. Farhadi｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">10.1109/CVPR.2016.91</a> (free version: <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>)<br>
-  <b>Supports:</b> one-stage real-time object detection and bounding box prediction.<br>
-  <b>Why open it:</b> Explains how framing detection as a single network pass breaks the speed bottleneck of two-stage detectors.</li>
+  <li>
+    <b>You Only Look Once: Unified, Real-Time Object Detection</b>｜J. Redmon, S. Divvala, R. Girshick, A. Farhadi｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">10.1109/CVPR.2016.91</a> (free version: <a href="https://arxiv.org/abs/1506.02640" target="_blank">arXiv:1506.02640</a>)<br>
+    <b>Supports:</b> one-stage real-time object detection and bounding box prediction.<br>
+    <b>Why open it:</b> Explains how framing detection as a single network pass breaks the speed bottleneck of two-stage detectors.
+  </li>
 
-  <li><b>Deep Residual Learning for Image Recognition</b>｜K. He, X. Zhang, S. Ren, J. Sun｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">10.1109/CVPR.2016.90</a> (free version: <a href="https://arxiv.org/abs/1512.03385" target="_blank">arXiv:1512.03385</a>)<br>
-  <b>Supports:</b> CNN image classification and residual backbone design.<br>
-  <b>Why open it:</b> Introduces residual connections that solve deep network degradation and serve as standard backbones for modern detectors.</li>
+  <li style="margin-top: 12px;">
+    <b>Deep Residual Learning for Image Recognition</b>｜K. He, X. Zhang, S. Ren, J. Sun｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">10.1109/CVPR.2016.90</a> (free version: <a href="https://arxiv.org/abs/1512.03385" target="_blank">arXiv:1512.03385</a>)<br>
+    <b>Supports:</b> CNN image classification and residual backbone design.<br>
+    <b>Why open it:</b> Introduces residual connections that solve deep network degradation and serve as standard backbones for modern detectors.
+  </li>
 
-  <li><b>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</b>｜A. Dosovitskiy et al.｜Conference paper, ICLR 2021｜<a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a><br>
-  <b>Supports:</b> Vision Transformer (ViT) patch-based image classification.<br>
-  <b>Why open it:</b> Demonstrates how self-attention replaces convolutions on image patches, providing a clear contrast with CNN architectures.</li>
+  <li style="margin-top: 12px;">
+    <b>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</b>｜A. Dosovitskiy et al.｜Conference paper, ICLR 2021｜<a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a><br>
+    <b>Supports:</b> Vision Transformer (ViT) patch-based image classification.<br>
+    <b>Why open it:</b> Demonstrates how self-attention replaces convolutions on image patches, providing a clear contrast with CNN architectures.
+  </li>
 
-  <li><b>TIDE: A General Toolbox for Identifying Object Detection Errors</b>｜D. Bolya, S. Foley, J. Hays, J. Hoffman｜Conference paper, ECCV 2020｜DOI: <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">10.1007/978-3-030-58580-8_33</a> (free version: <a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>)<br>
-  <b>Supports:</b> object detection failure cases and mAP error breakdown.<br>
-  <b>Why open it:</b> Categorizes detection errors into localization, classification, duplicate, and missed detections for systematic failure analysis.</li>
+  <li style="margin-top: 12px;">
+    <b>TIDE: A General Toolbox for Identifying Object Detection Errors</b>｜D. Bolya, S. Foley, J. Hays, J. Hoffman｜Conference paper, ECCV 2020｜DOI: <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">10.1007/978-3-030-58580-8_33</a> (free version: <a href="https://arxiv.org/abs/2008.08115" target="_blank">arXiv:2008.08115</a>)<br>
+    <b>Supports:</b> object detection failure cases and mAP error breakdown.<br>
+    <b>Why open it:</b> Categorizes detection errors into localization, classification, duplicate, and missed detections for systematic failure analysis.
+  </li>
 
-  <li><b>CS231n: Convolutional Neural Networks for Visual Recognition</b>｜F.-F. Li, J. Johnson, S. Yeung｜Stanford University lecture notes, 2024｜<a href="https://cs231n.github.io/" target="_blank">cs231n.github.io</a><br>
-  <b>Supports:</b> image classification, localization, and detection fundamentals.<br>
-  <b>Why open it:</b> Provides intuitive visual explanations of how neural networks progress from whole-image classification to object localization.</li>
+  <li style="margin-top: 12px;">
+    <b>CS231n: Convolutional Neural Networks for Visual Recognition</b>｜F.-F. Li, J. Johnson, S. Yeung｜Stanford University lecture notes, 2024｜<a href="https://cs231n.github.io/" target="_blank">cs231n.github.io</a><br>
+    <b>Supports:</b> image classification, localization, and detection fundamentals.<br>
+    <b>Why open it:</b> Provides intuitive visual explanations of how neural networks progress from whole-image classification to object localization.
+  </li>
 </ol>
-<p style="font-size: 14px;">Also cited: P. Rajpurkar et al., "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning," <a href="https://arxiv.org/abs/1711.05225" target="_blank">arXiv:1711.05225</a>; T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context," ECCV 2014, DOI: <a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">10.1007/978-3-319-10602-1_48</a> (<a href="https://cocodataset.org/#detection-eval" target="_blank">cocodataset.org/#detection-eval</a>).</p>
+
+<p style="font-size: 14px; margin-top: 12px;">
+  <b>Also cited:</b><br>
+  • G. Urban et al., "Deep Learning Localizes and Identifies Polyps in Real Time With 96% Accuracy in Screening Colonoscopy," Gastroenterology 2018, DOI: <a href="https://doi.org/10.1053/j.gastro.2018.06.037" target="_blank">10.1053/j.gastro.2018.06.037</a>.<br>
+  • T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context," ECCV 2014, DOI: <a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">10.1007/978-3-319-10602-1_48</a> (<a href="https://cocodataset.org/#detection-eval" target="_blank">cocodataset.org/#detection-eval</a>).
+</p>
 </section>
 
 <!-- ===== 區塊 6：章節連結、反思、AI 聲明 ===== -->
 <section>
 <h2>Connections</h2>
 <ul>
-  <li><a href="section-1.html">第 1 章</a>：Image classification and object detection models rely on the supervised learning pipelines, labelled datasets (such as ImageNet and COCO), and pre-trained backbones introduced in Section 1.</li>
-  <li><a href="section-3.html">第 3 章</a>：Object detection outputs rectangular bounding boxes that still include background pixels; when pixel-level object boundaries are required, tasks advance to the image segmentation methods covered in Section 3.</li>
+  <li>
+    <a href="section-1.html">第 1 章</a>：<br>
+    Image classification and object detection models rely on the supervised learning pipelines, labelled datasets (such as ImageNet and COCO), and pre-trained backbones introduced in Section 1.
+  </li>
+  <li style="margin-top: 8px;">
+    <a href="section-3.html">第 3 章</a>：<br>
+    Object detection outputs rectangular bounding boxes that still include background pixels; when pixel-level object boundaries are required, tasks advance to the image segmentation methods covered in Section 3.
+  </li>
 </ul>
 
+<hr>
+
 <h2>Reflection</h2>
-<p>Organizing this section clarified the trade-off between semantic classification and spatial localization. A common misconception is that a classifier with high Accuracy can directly handle complex street scenes; however, without bounding box localization, multiple overlapping objects or cluttered backgrounds easily mislead whole-image predictions. Verifying the original YOLO paper (Redmon et al., 2016) also confirmed that <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"Our base YOLO model processes images in real-time at 45 frames per second. A smaller version of the network, Fast YOLO, processes an astounding 155 frames per second"</mark>, proving why one-stage architectures unlocked real-time video detection.</p>
+<p>
+  Organizing this section clarified the trade-off between semantic classification and spatial localization.<br><br>
+  A common misconception is that a classifier with high Accuracy can directly handle complex scenes; however, without bounding box localization, multiple overlapping objects or cluttered backgrounds easily mislead whole-image predictions.<br><br>
+  Verifying the original YOLO paper (Redmon et al., 2016) confirmed that <mark style="background-color: #fff3a3; padding: 2px 5px; border-radius: 3px;">"Our base YOLO model processes images in real-time at 45 frames per second. A smaller version of the network, Fast YOLO, processes an astounding 155 frames per second"</mark>.<br><br>
+  Looking ahead, I am especially excited about applying this real-time detection capability to medical endoscopes—allowing cameras entering the body to instantly recognize internal organs and highlight abnormalities during surgery or screening.
+</p>
+
+<hr>
 
 <h2>AI and Source Use</h2>
-<p>Prepared with help from Google Gemini to structure the English bullet points, align terminology with Section 3, and format the HTML layout. All technical claims, verbatim quotes, FPS benchmarks, and error categories were verified directly against the cited CVPR/ECCV papers, Stanford CS231n notes, and COCO evaluation documentation.</p>
+<p>
+  Prepared with help from Google Gemini to structure the English bullet points, align terminology with Section 3, and format the HTML layout.<br>
+  All technical claims, verbatim quotes, FPS benchmarks, and error categories were verified directly against the cited CVPR/ECCV/Gastroenterology papers, Stanford CS231n notes, and COCO evaluation documentation.
+</p>
 </section>
 
 </main>
