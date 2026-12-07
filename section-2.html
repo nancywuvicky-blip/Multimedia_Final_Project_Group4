@@ -1,237 +1,150 @@
-<!-- 
-<!-- <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 2 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 2 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-3.html">第 3 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html> -->
-
-
-
-<!-- <!doctype html> -->
-<!-- <html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>第 2 章｜影像分類與物件偵測｜多媒體學習站</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-    <h1>第 2 章｜影像分類與物件偵測（Image Classification &amp; Object Detection）</h1>
-    <nav>
-      <a href="index.html">首頁</a>
-      <a href="requirements.html">作業要求</a>
-      <a href="github-guide.html">GitHub 教學</a>
-      <a href="resources.html">資源庫</a>
-      <a href="contributions.html">分工紀錄</a>
-    </nav>
-  </header>
-
-  <main>
-    <section>
-      <h2>章節主題與負責人</h2>
-      <p>章節名稱：2. Image Classification and Object Detection｜姓名：宮若瑀｜學號：1130304</p>
-
-      <h2>核心概念</h2>
-      <p><strong>影像分類（Image Classification）</strong>是電腦視覺最基礎的任務，目標是分析整張影像的視覺特徵，並為整張圖片指派一個最符合的類別標籤（例如判定整張照片為「汽車」或「行人」），但不提供物體在畫面中的具體位置。相對地，<strong>物件偵測（Object Detection）</strong>不僅要辨識畫面中出現的所有物體類別，還必須透過<strong>邊界框（Bounding Box，通常以中心點座標與寬高表示）</strong>精準框出每個物體的位置，並給出對應的信心分數（Confidence Score）。</p>
-      <p>在模型架構演進上，早期與現行即時偵測多採用<strong>卷積神經網路（CNN）</strong>作為特徵提取骨幹（如 ResNet 與單階段即時偵測模型 YOLO 系列），擅長捕捉局部紋理與空間平移不變性；近年則興起<strong>視覺 Transformer（Vision Transformer, ViT）</strong>，將影像切分為多個圖塊（Patches）並透過自注意力機制（Self-Attention）建立全域關聯，在大型資料集上展現出極佳的辨識與偵測潛力。</p>
-
-      <h2>自製概念圖</h2>
-      <figure>
-        <img src="section2-diagram.jpg" alt="影像分類與物件偵測概念對比圖" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
-
-        <figcaption>圖 1：影像分類（左：輸出單一全圖類別標籤）與物件偵測（右：輸出多物體類別、信心分數與邊界框位置）之輸出差異示意圖。圖表由本人繪製，街景示意元素參考自公開教學概念圖自行重繪。</figcaption>
-      </figure>
-
-      <h2>比較或結構化摘要</h2>
-      <table>
-        <tr>
-          <th>比較項目</th>
-          <th>影像分類（Image Classification）</th>
-          <th>物件偵測（Object Detection）</th>
-        </tr>
-        <tr>
-          <td>核心任務目標</td>
-          <td>判斷「整張影像是什麼」</td>
-          <td>判斷「畫面中有哪些物體，以及它們在哪裡」</td>
-        </tr>
-        <tr>
-          <td>輸出結果形式</td>
-          <td>單一類別標籤與機率分布</td>
-          <td>多個物體的類別標籤、信心分數與邊界框座標</td>
-        </tr>
-        <tr>
-          <td>多目標處理能力</td>
-          <td>較弱，畫面有多個主體時易受干擾</td>
-          <td>強，可同時定位並區分畫面中多個不同物體</td>
-        </tr>
-        <tr>
-          <td>代表性模型架構</td>
-          <td>ResNet、VGG、Vision Transformer (ViT)</td>
-          <td>Faster R-CNN、YOLO 系列、RT-DETR</td>
-        </tr>
-        <tr>
-          <td>核心評估指標</td>
-          <td>Accuracy（準確率）、Precision / Recall</td>
-          <td>IoU（交併比）、mAP（平均精度均值）</td>
-        </tr>
-      </table>
-      <p>表格資料來源：整理自 Stanford CS231n 課程講義與 Ultralytics 官方技術文件。</p>
-
-      <h2>實際應用</h2>
-      <ol>
-        <li><strong>自動駕駛環境感知</strong>：自駕車透過車載攝影機進行即時物件偵測，在毫秒級時間內框出前方車輛、行人、自行車與交通號誌的位置與距離，作為路徑規劃與緊急煞車的依據；來源與支持的主張：Redmon et al. (2016) 提出單階段 YOLO 架構，證明影像偵測可達到即時（Real-time）推論速度以滿足動態環境感知需求。</li>
-        <li><strong>醫學影像病灶輔助篩檢</strong>：在胸部 X 光或電腦斷層（CT）影像中，先利用影像分類篩選出異常影像，再透過物件偵測自動框出肺結節或腫瘤的可疑區域，協助放射科醫師降低漏診率；來源與支持的主張：He et al. (2016) 提出的殘差網路（ResNet）大幅提升了深層視覺特徵提取能力，成為現代醫學影像分類與病灶定位模型的核心骨幹。</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>評估指標與偵測失敗案例（併入第 6 節重點整理）</h2>
-      <p>為衡量分類與偵測模型的實際表現，本領域採用多項標準指標：分類任務主要觀察 <strong>Accuracy</strong>（整體預測正確比例）與 <strong>Precision / Recall</strong>（精確率與召回率）；物件偵測則需額外計算<strong>交併比（IoU, Intersection over Union）</strong>，即預測框與真實標註框的交集面積除以聯集面積（通常設定 IoU &gt; 0.5 才視為成功偵測），並綜合不同信心閾值下的表現計算出<strong>平均精度均值（mAP）</strong>。</p>
-      <p><strong>常見偵測失敗案例（Failure Cases）</strong>：在實際部署中，物件偵測模型仍常面臨三類瓶頸：(1) <strong>嚴重遮擋與重疊（Occlusion）</strong>，當人群或車流密集重疊時，非極大值抑制（NMS）演算法容易誤刪重疊度高的正確框，導致漏檢；(2) <strong>極小尺度物件（Small Objects）</strong>，如高空監視器畫面中的遠處行人，因經過多層卷積下採樣後特徵遺失而無法被框出；(3) <strong>極端光影與視角變化</strong>，夜間低光源、雨霧反光或非典型俯仰角拍攝會使模型信心分數大幅下降，甚至將背景紋理誤判為目標物體。</p>
-    </section>
-
-    <section>
-      <h2>延伸閱讀：至少五項附註資源</h2>
-      <ol>
-        <li><strong>You Only Look Once: Unified, Real-Time Object Detection</strong>｜Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi (University of Washington / FAIR)｜學術會議論文 (CVPR, 2016)｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">10.1109/CVPR.2016.91</a>｜支持概念：單階段即時物件偵測與邊界框迴歸預測｜閱讀理由：本篇為即時物件偵測的開山經典，清楚闡述如何將偵測任務轉化為單一神經網路運算，適合用來理解分類與即時偵測在架構設計上的根本差異。</li>
-        <li><strong>Deep Residual Learning for Image Recognition</strong>｜Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun (Microsoft Research)｜學術會議論文 (CVPR, 2016)｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">10.1109/CVPR.2016.90</a>｜支持概念：深度卷積神經網路（CNN）與影像分類骨幹架構｜閱讀理由：ResNet 透過殘差連接解決了深層網路梯度消失與退化問題，不僅刷新影像分類準確率，更是後續無數物件偵測模型的標準特徵提取器。</li>
-        <li><strong>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</strong>｜Alexey Dosovitskiy et al. (Google Research)｜學術會議論文 (ICLR, 2021)｜網址：<a href="https://arxiv.org/abs/2010.11929" target="_blank">https://arxiv.org/abs/2010.11929</a>｜支持概念：視覺 Transformer（Vision Transformer, ViT）架構原理｜閱讀理由：展示如何將影像切分為圖塊並直接套用 Transformer 架構進行分類，幫助學習者對比傳統 CNN 局部卷積與 ViT 全域自注意力機制的差異。</li>
-        <li><strong>CS231n: Convolutional Neural Networks for Visual Recognition</strong>｜Fei-Fei Li, Justin Johnson, Serena Yeung (Stanford University)｜大學公開課程技術講義 (2024)｜網址：<a href="https://cs231n.github.io/" target="_blank">https://cs231n.github.io/</a>｜支持概念：影像分類、物件定位與偵測任務演進及卷積運作原理｜閱讀理由：史丹佛大學經典電腦視覺教材，以清晰的視覺化圖解拆解分類與定位的技術演進，非常適合初學者建立直觀且紮實的基礎觀念。</li>
-        <li><strong>Ultralytics YOLO Official Documentation</strong>｜Ultralytics｜開源軟體官方技術文件 (2025)｜網址：<a href="https://docs.ultralytics.com/" target="_blank">https://docs.ultralytics.com/</a>｜支持概念：現代即時物件偵測模型實作與 IoU / mAP 評估指標｜閱讀理由：提供完整的現代 YOLO 模型架構說明、推論效能基準測試與評估指標定義，讓學習者能直接對照學術理論與實際工程部署工具。</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>與其他章節的關係</h2>
-      <ul>
-        <li><a href="section-1.html">第 1 章（多媒體 AI 基礎）</a>：本章的影像分類與物件偵測模型高度依賴第 1 章所介紹的監督式學習流程、大規模標註資料集（如 ImageNet 與 COCO）以及預訓練骨幹網路（Pretrained Backbones）進行特徵遷移。</li>
-        <li><a href="section-3.html">第 3 章（影像分割與視覺理解）</a>：物件偵測僅能以矩形邊界框標示物體的大致範圍，框內仍會包含部分背景像素；當應用場景需要精準到物體的「像素級輪廓」時，便需進一步採用第 3 章探討的語意分割與實例分割技術。</li>
-      </ul>
-
-      <h2>學習反思</h2>
-      <p>透過整理本章內容，我深刻理解到影像分類與物件偵測並非單純的準確率高低之爭，而是「語意理解」與「空間定位」之間的架構權衡。一個常見的技術迷思是認為只要分類模型的 Accuracy 夠高，就能直接套用到複雜場景；但實際上，在多物體重疊或背景雜亂的環境下，缺乏空間定位機制的分類模型極易受背景特徵誤導。此外，經查證 Redmon 等人於 CVPR 2016 發表的 YOLO 論文數據，基礎版 YOLO 在 Titan X GPU 上可達 45 FPS 的推論速度（Fast YOLO 更可達 155 FPS），證實了單階段架構在即時偵測應用上的關鍵突破。</p>
-
-      <h2>AI and Source Use</h2>
-      <p>本頁面使用 Google Gemini 協助整理章節大綱結構、潤飾技術術語之中英文對照表達，以及檢查 HTML 語法完整性。所有技術原理說明、FPS 推論效能數據與文獻書目資訊，皆已由本人親自查閱 CVPR 原始論文、Stanford CS231n 課程講義與 Ultralytics 官方技術文件進行逐一核實與驗證。</p>
-    </section>
-  </main>
-
-  <footer>多媒體通訊導論期末專題學習站 · 第 2 章（宮若瑀 1130304）</footer>
-</body>
-</html>
- --> -->
-
-
-
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>第 2 章｜影像分類與物件偵測｜多媒體學習站</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 2 章｜Image Classification and Object Detection｜多媒體學習站</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-    <h1>第 2 章｜影像分類與物件偵測（Image Classification &amp; Object Detection）</h1>
-    <nav>
-      <a href="index.html">首頁</a>
-      <a href="requirements.html">作業要求</a>
-      <a href="github-guide.html">GitHub 教學</a>
-      <a href="resources.html">資源庫</a>
-      <a href="contributions.html">分工紀錄</a>
-    </nav>
-  </header>
+<header>
+<p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+<h1>第 2 章｜Image Classification and Object Detection</h1>
+<nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav>
+</header>
+<main>
 
-  <main>
-    <section>
-      <h2>章節主題與負責人</h2>
-      <p>章節名稱：2. Image Classification and Object Detection｜姓名：宮若瑀｜學號：1130304</p>
+<section>
 
-      <h2>核心概念</h2>
-      <p><strong>影像分類（Image Classification）</strong>是電腦視覺最基礎的任務，目標是分析整張影像的視覺特徵，並為整張圖片指派一個最符合的類別標籤（例如判定整張照片為「汽車」或「行人」），但不提供物體在畫面中的具體位置。相對地，<strong>物件偵測（Object Detection）</strong>不僅要辨識畫面中出現的所有物體類別，還必須透過<strong>邊界框（Bounding Box，通常以中心點座標與寬高表示）</strong>精準框出每個物體的位置，並給出對應的信心分數（Confidence Score）。</p>
-      <p>在模型架構演進上，早期與現行即時偵測多採用<strong>卷積神經網路（CNN）</strong>作為特徵提取骨幹（如 <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">ResNet</a> 與單階段即時偵測模型 <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">YOLO 系列</a>），擅長捕捉局部紋理與空間平移不變性；近年則興起<strong>視覺 Transformer（<a href="https://arxiv.org/abs/2010.11929" target="_blank">Vision Transformer, ViT</a>）</strong>，將影像切分為多個圖塊（Patches）並透過自注意力機制（Self-Attention）建立全域關聯，在大型資料集上展現出極佳的辨識與偵測潛力。</p>
-      <p>本節依據來源：<a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">He et al. (2016) ResNet 論文</a>、<a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">Redmon et al. (2016) YOLO 論文</a>、<a href="https://arxiv.org/abs/2010.11929" target="_blank">Dosovitskiy et al. (2021) ViT 論文</a>。</p>
+<!-- ===== 1. 章節主題與負責人 ===== -->
+<p>Section: Image Classification and Object Detection｜Name: 宮若瑀｜Student ID: 1130304</p>
 
-      <h2>自製概念圖</h2>
-      <figure>
-        <img src="section2-diagram.jpg" alt="影像分類與物件偵測概念對比圖" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
-        <figcaption>圖 1：影像分類（左：僅針對整張街景輸出單一全圖類別標籤）與物件偵測（右：以邊界框同時標示汽車 <code>car</code> 與行人 <code>pedestrian</code> 之位置與類別）之輸出差異示意圖。照片由本人於校園拍攝，邊界框與類別標註由本人繪製；任務定義參考自 <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n 課程講義</a>。</figcaption>
-      </figure>
+<!-- ===== 2. 核心概念（原創說明）===== -->
+<h2>Key Concepts</h2>
 
-      <h2>比較或結構化摘要</h2>
-      <table>
-        <tr>
-          <th>比較項目</th>
-          <th>影像分類（Image Classification）</th>
-          <th>物件偵測（Object Detection）</th>
-        </tr>
-        <tr>
-          <td>核心任務目標</td>
-          <td>判斷「整張影像是什麼」</td>
-          <td>判斷「畫面中有哪些物體，以及它們在哪裡」</td>
-        </tr>
-        <tr>
-          <td>輸出結果形式</td>
-          <td>單一類別標籤與機率分布</td>
-          <td>多個物體的類別標籤、信心分數與邊界框座標</td>
-        </tr>
-        <tr>
-          <td>多目標處理能力</td>
-          <td>較弱，畫面有多個主體時易受干擾</td>
-          <td>強，可同時定位並區分畫面中多個不同物體</td>
-        </tr>
-        <tr>
-          <td>代表性模型架構</td>
-          <td>ResNet、VGG、Vision Transformer (ViT)</td>
-          <td>Faster R-CNN、YOLO 系列、RT-DETR</td>
-        </tr>
-        <tr>
-          <td>核心評估指標</td>
-          <td>Accuracy（準確率）、Precision / Recall</td>
-          <td>IoU（交併比）、mAP（平均精度均值）</td>
-        </tr>
-      </table>
-      <p>表格資料來源：整理自 <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n 課程講義</a> 與 <a href="https://cocodataset.org/#detection-eval" target="_blank">Microsoft COCO 官方評估標準</a>（<a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">Lin et al., ECCV 2014</a>）。</p>
+<p><b>Point 1 : Image Classification vs. Object Detection.</b><br>
+  <ul>
+    <li><b>Image Classification:</b> Analyzes the whole image and assigns one category label (for example, identifying that a photo contains a "car"), without showing where the object is located.</li>
+    <li><b>Object Detection:</b> Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a confidence score.</li>
+  </ul>
+  <figure>
+    <img src="section2-diagram.jpg" alt="Comparison between image classification on the left and object detection with bounding boxes on the right" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    <figcaption style="font-size: 14px;">
+      My own drawing, based on a street-view screenshot from Google Maps. Left: image classification outputs a single category label for the whole image. Right: object detection draws bounding boxes to locate the <code>car</code> and <code>pedestrian</code>. Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.
+    </figcaption>
+  </figure>
 
-      <h2>實際應用</h2>
-      <ol>
-        <li><strong>自動駕駛環境感知</strong>：自駕車透過車載攝影機進行即時物件偵測，在毫秒級時間內框出前方車輛、行人、自行車與交通號誌的位置，作為路徑規劃與緊急煞車的依據；來源與支持的主張：<a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">Redmon et al. (2016)</a> 在 CVPR 論文中證實單階段 YOLO 架構可達即時（Real-time）推論速度，突破傳統兩階段偵測器的速度瓶頸，使其適用於自動駕駛等動態視覺感知場景。</li>
-        <li><strong>醫學影像病灶輔助篩檢</strong>：在胸部 X 光或電腦斷層（CT）影像中，先利用影像分類篩選出異常影像，再透過物件偵測自動框出肺結節或腫瘤的可疑區域，協助放射科醫師降低漏診率；來源與支持的主張：<a href="https://arxiv.org/abs/1711.05225" target="_blank">Rajpurkar et al. (2017)</a> 提出基於 DenseNet（卷積神經網路架構）的 CheXNet 模型，證明深層影像分類網路在胸部 X 光肺炎偵測任務上能達到媲美專業放射科醫師的診斷水準。</li>
-      </ol>
-    </section>
+<p><b>Point 2 : Two-stage vs. one-stage real-time detection (YOLO).</b><br>
+  Traditional two-stage detectors (such as the R-CNN family) first propose thousands of candidate regions and then classify each region, which makes them slow. In contrast, <b>YOLO (You Only Look Once)</b> treats detection as a single regression problem, predicting all bounding boxes and category probabilities in one pass to achieve real-time speed.<br>
+  <span style="font-size: 14px;">Source: Redmon et al. (2016), CVPR 2016, <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a>.</span></p>
 
-    <section>
-      <h2>評估指標與偵測失敗案例（併入第 6 節重點整理）</h2>
-      <p>為衡量分類與偵測模型的實際表現，本領域採用多項標準指標：分類任務主要觀察 <strong>Accuracy</strong>（整體預測正確比例）與 <strong>Precision / Recall</strong>（精確率與召回率）；物件偵測則需額外計算<strong>交併比（IoU, Intersection over Union）</strong>，即預測框與真實標註框的交集面積除以聯集面積（依 <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO 官方標準</a>通常設定 IoU 閾值為 0.50 至 0.95 之間計算平均精度），並綜合不同信心閾值下的表現計算出<strong>平均精度均值（mAP）</strong>。</p>
-      <p><strong>常見偵測失敗案例（Failure Cases）</strong>：根據 <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">Bolya et al. (ECCV 2020) 提出的 TIDE 錯誤分析框架</a>，模型在實際部署中常面臨三類瓶頸：(1) <strong>嚴重遮擋與重疊（Occlusion / Duplicate Detections）</strong>，當人群或車流密集重疊時，非極大值抑制（NMS）演算法容易誤刪重疊度高的正確框，導致漏檢；(2) <strong>極小尺度物件（Small Objects）</strong>，如遠處行人或小型交通標誌，因經過多層卷積下採樣後空間細節遺失而無法被框出；(3) <strong>分類與定位雙重誤差（Localization &amp; Classification Errors）</strong>，在低光源或背景雜亂環境下，模型容易產生偏移的邊界框或將背景紋理誤判為目標物體。</p>
-    </section>
+<p><b>Point 3 : Backbone architectures: CNNs and Vision Transformers (ViT).</b><br>
+  <ul>
+    <li><b>Convolutional Neural Networks (CNNs):</b> Models like ResNet use sliding filters to extract local visual features and residual connections to train deep networks effectively.</li>
+    <li><b>Vision Transformer (ViT):</b> Splits an image into fixed-size patches and applies self-attention to capture global relationships across the entire image without convolutions.</li>
+  </ul>
+  <p style="font-size: 14px;">Sources: He et al. (2016), <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">DOI: 10.1109/CVPR.2016.90</a>; Dosovitskiy et al. (2021), <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a>.</p>
 
-    <section>
-      <h2>延伸閱讀：至少五項附註資源</h2>
-      <ol>
-        <li><strong>You Only Look Once: Unified, Real-Time Object Detection</strong>｜Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi (University of Washington / FAIR)｜學術會議論文 (CVPR, 2016)｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">10.1109/CVPR.2016.91</a>｜支持概念：單階段即時物件偵測與邊界框迴歸預測｜閱讀理由：本篇為即時物件偵測的開山經典，清楚闡述如何將偵測任務轉化為單一神經網路運算，適合用來理解分類與即時偵測在架構設計上的根本差異。</li>
-        <li><strong>Deep Residual Learning for Image Recognition</strong>｜Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun (Microsoft Research)｜學術會議論文 (CVPR, 2016)｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">10.1109/CVPR.2016.90</a>｜支持概念：深度卷積神經網路（CNN）與影像分類骨幹架構｜閱讀理由：ResNet 透過殘差連接解決了深層網路梯度消失與退化問題，不僅刷新影像分類準確率，更是後續無數物件偵測模型的標準特徵提取器。</li>
-        <li><strong>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</strong>｜Alexey Dosovitskiy et al. (Google Research)｜學術會議論文 (ICLR, 2021)｜網址：<a href="https://arxiv.org/abs/2010.11929" target="_blank">https://arxiv.org/abs/2010.11929</a>｜支持概念：視覺 Transformer（Vision Transformer, ViT）架構原理｜閱讀理由：展示如何將影像切分為圖塊並直接套用 Transformer 架構進行分類，幫助學習者對比傳統 CNN 局部卷積與 ViT 全域自注意力機制的差異。</li>
-        <li><strong>TIDE: A General Toolbox for Identifying Object Detection Errors</strong>｜Daniel Bolya, Sean Foley, James Hays, Judy Hoffman (Georgia Tech)｜學術會議論文 (ECCV, 2020)｜DOI: <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">10.1007/978-3-030-58580-8_33</a>｜支持概念：物件偵測失敗案例分類與 mAP 誤差拆解｜閱讀理由：系統性將物件偵測錯誤歸納為分類誤差、定位誤差、重複偵測與漏檢等六大類型，有助於深入理解模型在實際場景中為何失誤。</li>
-        <li><strong>CS231n: Convolutional Neural Networks for Visual Recognition</strong>｜Fei-Fei Li, Justin Johnson, Serena Yeung (Stanford University)｜大學公開課程技術講義 (2024)｜網址：<a href="https://cs231n.github.io/" target="_blank">https://cs231n.github.io/</a>｜支持概念：影像分類、物件定位與偵測任務演進及卷積運作原理｜閱讀理由：史丹佛大學經典電腦視覺教材，以清晰的視覺化圖解拆解分類與定位的技術演進，非常適合初學者建立直觀且紮實的基礎觀念。</li>
-      </ol>
-    </section>
+<p><b>Point 4 : Evaluation metrics and common failure cases (Section 6 focus).</b><br>
+  <ul>
+    <li><b>Evaluation metrics:</b> Classification uses <b>Accuracy</b> and <b>Precision/Recall</b>. Object detection additionally uses <b>IoU (Intersection over Union)</b> to measure the overlap between the predicted bounding box and ground-truth box (typically IoU &gt; 0.5), summarized across categories as <b>mAP (mean Average Precision)</b>.</li>
+    <li><b>Failure cases:</b> Based on the TIDE error taxonomy, detectors commonly fail due to: (1) <b>occlusion and crowding</b> (overlapping objects like the pedestrian and car above can be suppressed), (2) <b>small objects</b> whose details vanish in deep layers, and (3) <b>low lighting or cluttered backgrounds</b> causing localization or category errors.</li>
+  </ul>
+  <p style="font-size: 14px;">Sources: <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO Detection Evaluation</a>; Bolya et al. (2020), <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">DOI: 10.1007/978-3-030-58580-8_33</a>.</p>
 
-    <section>
-      <h2>與其他章節的關係</h2>
-      <ul>
-        <li><a href="section-1.html">第 1 章（多媒體 AI 基礎）</a>：本章的影像分類與物件偵測模型高度依賴第 1 章所介紹的監督式學習流程、大規模標註資料集（如 ImageNet 與 COCO）以及預訓練骨幹網路（Pretrained Backbones）進行特徵遷移。</li>
-        <li><a href="section-3.html">第 3 章（影像分割與視覺理解）</a>：物件偵測僅能以矩形邊界框標示物體的大致範圍，框內仍會包含部分背景像素；當應用場景需要精準到物體的「像素級輪廓」時，便需進一步採用第 3 章的語意分割與實例分割技術。</li>
-      </ul>
+<!-- ===== 4. 比較表 ===== -->
+<h2>Comparison Table</h2>
+<p>Both tasks analyze visual content, but they differ in output granularity and localization capability. The table compares them.</p>
 
-      <h2>學習反思</h2>
-      <p>透過整理本章內容，我深刻理解到影像分類與物件偵測並非單純的準確率高低之爭，而是「語意理解」與「空間定位」之間的架構權衡。一個常見的技術迷思是認為只要分類模型的 Accuracy 夠高，就能直接套用到複雜場景；但實際上，在多物體重疊或背景雜亂的環境下，缺乏空間定位機制的分類模型極易受背景特徵誤導。此外，經查證 <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">Redmon 等人於 CVPR 2016 發表的 YOLO 論文</a>數據，基礎版 YOLO 在 Titan X GPU 上可達 45 FPS 的推論速度（Fast YOLO 更可達 155 FPS），證實了單階段架構在即時偵測應用上的關鍵突破。</p>
+<table>
+  <tr>
+    <th>Aspect</th>
+    <th>Image Classification</th>
+    <th>Object Detection</th>
+  </tr>
+  <tr>
+    <td>Task goal</td>
+    <td>Identify what is in the whole image</td>
+    <td>Identify what objects are present and where they are</td>
+  </tr>
+  <tr>
+    <td>Output</td>
+    <td>A single category label and probability</td>
+    <td>Category labels, confidence scores, and bounding boxes</td>
+  </tr>
+  <tr>
+    <td>Multi-object handling</td>
+    <td>Limited; background or multiple objects can confuse it</td>
+    <td>Strong; locates and labels multiple objects simultaneously</td>
+  </tr>
+  <tr>
+    <td>Representative models</td>
+    <td>ResNet, VGG, Vision Transformer (ViT)</td>
+    <td>Faster R-CNN, YOLO series, RT-DETR</td>
+  </tr>
+  <tr>
+    <td>Evaluation metrics</td>
+    <td>Accuracy, Precision / Recall</td>
+    <td>IoU, mAP</td>
+  </tr>
+</table>
 
-      <h2>AI and Source Use</h2>
-      <p>本頁面使用 Google Gemini 協助整理章節大綱結構、潤飾技術術語之中英文對照表達，以及檢查 HTML 語法完整性。所有技術原理說明、FPS 推論效能數據、錯誤類型分類與文獻書目資訊，皆已由本人親自查閱 CVPR / ECCV 原始論文、Stanford CS231n 課程講義與 COCO 官方評估文件進行逐一核實與驗證。</p>
-    </section>
-  </main>
+<p><b>Sources:</b> Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>. Metric definitions from <a href="https://cocodataset.org/#detection-eval" target="_blank">Microsoft COCO</a> (<a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">Lin et al., ECCV 2014</a>).</p>
 
-  <footer>多媒體通訊導論期末專題學習站 · 第 2 章（宮若瑀 1130304）</footer>
+<h2>Applications</h2>
+<ol>
+  <li><b>Autonomous driving perception (YOLO).</b>
+  Self-driving vehicles rely on real-time object detection to locate nearby cars, pedestrians, and traffic signs within milliseconds for safe path planning and braking.
+  <br><span style="font-size: 14px;">Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016 (<a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a>).</span></li>
+
+  <li><b>Medical X-ray screening (CNN classification &amp; localization).</b>
+  Deep convolutional networks classify abnormal chest X-rays and localize suspected pneumonia regions to assist radiologists in reducing missed diagnoses.
+  <br><span style="font-size: 14px;">Source: Rajpurkar et al. (2017), "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning" (<a href="https://arxiv.org/abs/1711.05225" target="_blank">arXiv:1711.05225</a>).</span></li>
+</ol>
+</section>
+
+<!-- ===== 6. 延伸閱讀：五項附註資源 ===== -->
+<section>
+<h2>Annotated Resources</h2>
+<ol>
+  <li><b>You Only Look Once: Unified, Real-Time Object Detection</b>｜J. Redmon, S. Divvala, R. Girshick, A. Farhadi｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">10.1109/CVPR.2016.91</a><br>
+  <b>Supports:</b> one-stage real-time object detection and bounding box prediction.<br>
+  <b>Why open it:</b> Explains how framing detection as a single network pass breaks the speed bottleneck of two-stage detectors.</li>
+
+  <li><b>Deep Residual Learning for Image Recognition</b>｜K. He, X. Zhang, S. Ren, J. Sun｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">10.1109/CVPR.2016.90</a><br>
+  <b>Supports:</b> CNN image classification and residual backbone design.<br>
+  <b>Why open it:</b> Introduces residual connections that solve deep network degradation and serve as standard backbones for modern detectors.</li>
+
+  <li><b>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</b>｜A. Dosovitskiy et al.｜Conference paper, ICLR 2021｜<a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a><br>
+  <b>Supports:</b> Vision Transformer (ViT) patch-based image classification.<br>
+  <b>Why open it:</b> Demonstrates how self-attention replaces convolutions on image patches, providing a clear contrast with CNN architectures.</li>
+
+  <li><b>TIDE: A General Toolbox for Identifying Object Detection Errors</b>｜D. Bolya, S. Foley, J. Hays, J. Hoffman｜Conference paper, ECCV 2020｜DOI: <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">10.1007/978-3-030-58580-8_33</a><br>
+  <b>Supports:</b> object detection failure cases and mAP error breakdown.<br>
+  <b>Why open it:</b> Categorizes detection errors into localization, classification, duplicate, and missed detections for systematic failure analysis.</li>
+
+  <li><b>CS231n: Convolutional Neural Networks for Visual Recognition</b>｜F.-F. Li, J. Johnson, S. Yeung｜Stanford University lecture notes, 2024｜<a href="https://cs231n.github.io/" target="_blank">cs231n.github.io</a><br>
+  <b>Supports:</b> image classification, localization, and detection fundamentals.<br>
+  <b>Why open it:</b> Provides intuitive visual explanations of how neural networks progress from whole-image classification to object localization.</li>
+</ol>
+</section>
+
+<!-- ===== 7–9. 章節連結、反思、AI 聲明 ===== -->
+<section>
+<h2>Connections</h2>
+<ul>
+  <li><a href="section-1.html">第 1 章</a>：Image classification and object detection models rely on the supervised learning pipelines, labelled datasets (such as ImageNet and COCO), and pre-trained backbones introduced in Section 1.</li>
+  <li><a href="section-3.html">第 3 章</a>：Object detection outputs rectangular bounding boxes that still include background pixels; when pixel-level object boundaries are required, tasks advance to the image segmentation methods covered in Section 3.</li>
+</ul>
+
+<h2>Reflection</h2>
+<p>Organizing this section clarified the trade-off between semantic classification and spatial localization. A common misconception is that a classifier with high Accuracy can directly handle complex street scenes; however, without bounding box localization, multiple overlapping objects or cluttered backgrounds easily mislead whole-image predictions. Verifying the original YOLO paper (Redmon et al., 2016, DOI: 10.1109/CVPR.2016.91) also confirmed that base YOLO runs at 45 FPS on a Titan X GPU (and Fast YOLO reaches 155 FPS), proving why one-stage architectures unlocked real-time video detection.</p>
+
+<h2>AI and Source Use</h2>
+<p>Prepared with help from Google Gemini to structure the English bullet points, align terminology with Section 3, and format the HTML layout. All technical claims, FPS benchmarks, and error categories were verified directly against the cited CVPR/ECCV papers, Stanford CS231n notes, and COCO evaluation documentation.</p>
+</section>
+
+</main>
+<footer>多媒體通訊導論期末專題學習站 · 第 2 章（宮若瑀 1130304）</footer>
 </body>
 </html>
