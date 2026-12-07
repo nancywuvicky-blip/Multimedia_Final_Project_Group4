@@ -1,1 +1,85 @@
-body{margin:0;background:#f4f6fb;color:#18243b;font:16px/1.7 system-ui,sans-serif}header{background:#173460;color:white;padding:2rem max(5%,calc((100% - 1000px)/2))}header a{color:#fff}nav{display:flex;gap:1rem;flex-wrap:wrap}main{max-width:1000px;margin:auto;padding:2rem 5%}section,.card{background:white;border-radius:12px;padding:1.4rem;margin:1rem 0;box-shadow:0 3px 15px #192b4810}a{color:#165fba}h1,h2,h3{line-height:1.25}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:.6rem;text-align:left}code{background:#e9eef7;padding:.1rem .3rem}footer{padding:2rem;text-align:center;color:#52627b}.tag{color:#536787}.notice{border-left:4px solid #e6a23c}
+/* body{margin:0;background:#f4f6fb;color:#18243b;font:16px/1.7 system-ui,sans-serif}header{background:#173460;color:white;padding:2rem max(5%,calc((100% - 1000px)/2))}header a{color:#fff}nav{display:flex;gap:1rem;flex-wrap:wrap}main{max-width:1000px;margin:auto;padding:2rem 5%}section,.card{background:white;border-radius:12px;padding:1.4rem;margin:1rem 0;box-shadow:0 3px 15px #192b4810}a{color:#165fba}h1,h2,h3{line-height:1.25}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:.6rem;text-align:left}code{background:#e9eef7;padding:.1rem .3rem}footer{padding:2rem;text-align:center;color:#52627b}.tag{color:#536787}.notice{border-left:4px solid #e6a23c} */
+/* 全域與基礎設定 */
+body {
+  margin: 0;
+  background: #f4f6fb;
+  color: #18243b;
+  font: 16px/1.7 system-ui, sans-serif;
+}
+
+/* 頁首與導覽列 */
+header {
+  background: #173460;
+  color: white;
+  padding: 2rem max(5%, calc((100% - 1000px) / 2));
+}
+
+header a {
+  color: #fff;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* 主要內容與卡片容器 */
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 2rem 5%;
+}
+
+section,
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin: 1rem 0;
+  box-shadow: 0 3px 15px #192b4810;
+}
+
+/* 文字、連結與程式碼區塊 */
+a {
+  color: #165fba;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+code {
+  background: #e9eef7;
+  padding: 0.1rem 0.3rem;
+}
+
+/* 表格樣式 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+/* 頁尾與輔助類別 */
+footer {
+  padding: 2rem;
+  text-align: center;
+  color: #52627b;
+}
+
+.tag {
+  color: #536787;
+}
+
+.notice {
+  border-left: 4px solid #e6a23c;
+}
