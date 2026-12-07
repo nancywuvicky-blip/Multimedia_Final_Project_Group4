@@ -3,173 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第 3 章｜Image Segmentation and Visual Understanding｜多媒體學習站</title>
+<title>第 2 章｜Image Classification and Object Detection｜多媒體學習站</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
 <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-<h1>第 3 章｜Image Segmentation and Visual Understanding</h1>
+<h1>第 2 章｜Image Classification and Object Detection</h1>
 <nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav>
 </header>
 <main>
 
-<!-- 草稿標示：定稿時刪掉這一段 -->
-<section class="notice"><b>Draft (Week 2)</b> — content is being verified and will be revised.</section>
-
 <section>
 
 <!-- ===== 1. 章節主題與負責人 ===== -->
-<p>Section: Image Segmentation and Visual Understanding｜Name: 劉適筠｜Student ID: 1130339</p>
+<p>Section: Image Classification and Object Detection｜Name: 宮若瑀｜Student ID: 1130304</p>
 
 <!-- ===== 2. 核心概念（原創說明）===== -->
 <h2>Key Concepts</h2>
 
-<p><b>Point 1 : What is image segmentation?</b><br>
-  Image Segmentation is a technology that separate an image into regions by giving a label to every pixel, which is easier for computers to analyze the images. At the same time, unlike Object Detection, which only draws a box around an object, segmentation shows the exact shape of each object.</p>
-
-<p><b>Point 2 : Three types of image segmentation.</b><br>
+<p><b>Point 1 : Image Classification vs. Object Detection.</b><br>
   <ul>
-  <li><b>Semantic segmentation:</b> Sorts every pixel into a category, for example people, car or tree. However, it does not separate different objects of the same category, so two people standing together become one "people" region.</li>
-  <li><b>Instance segmentation:</b> Also separates objects of the same category, for example human 1 and human 2. However, it usually ignores background areas such as sky and road.</li>
-  <li><b>Panoptic segmentation:</b> Combines semantic segmentation and instance segmentation, so every pixel has a category and every object has its own label.</li>
-</ul>
+    <li><b>Image Classification:</b> Analyzes the whole image and assigns one category label (for example, identifying that a photo contains a "car"), without showing where the object is located.</li>
+    <li><b>Object Detection:</b> Identifies every target object in the image, draws a rectangular <b>bounding box</b> around each object's location, and outputs a confidence score.</li>
+  </ul>
   <figure>
-  <img src="segmentation-types.jpg" alt="My drawing: the same dessert photo shown as the original, semantic, instance and panoptic segmentation" style="max-width: 100%;">
-  <figcaption style="font-size: 14px;">
-    My own drawing, based on my own photo. In semantic segmentation, both desserts share one colour, and so do both plates. In instance segmentation, each dessert and plate has its own colour, but the table is not labelled. Panoptic segmentation labels both: every object and the table.
-    The napkin and the fork are not target classes, so they are labelled as background.
-  </figcaption>
-</figure>
+    <img src="section2-diagram.jpg" alt="Comparison between image classification on the left and object detection with bounding boxes on the right" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    <figcaption style="font-size: 14px;">
+      My own drawing, based on a street-view screenshot from Google Maps. Left: image classification outputs a single category label for the whole image. Right: object detection draws bounding boxes to locate the <code>car</code> and <code>pedestrian</code>. Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>.
+    </figcaption>
+  </figure>
 
-<p><b>Point 3 : How U-Net works.</b><br>
-  U-Net (Ronneberger et al., 2015) is built in three parts: a left side, a right side, and skip connections that link the two sides.
-The left side (the contracting path) shrinks the image step by step. It loses small details, but the network understands what is in the image as a whole.
-The right side (the expansive path) enlarges the image again, so the network can find the exact position of each object, pixel by pixel.
-At the same time, skip connections (the grey "copy and crop" arrows in the figure below) carry fine details from the left side to the right side, so the boundaries in the result are sharp.</p>
+<p><b>Point 2 : Two-stage vs. one-stage real-time detection (YOLO).</b><br>
+  Traditional two-stage detectors (such as the R-CNN family) first propose thousands of candidate regions and then classify each region, which makes them slow. In contrast, <b>YOLO (You Only Look Once)</b> treats detection as a single regression problem, predicting all bounding boxes and category probabilities in one pass to achieve real-time speed.<br>
+  <span style="font-size: 14px;">Source: Redmon et al. (2016), CVPR 2016, <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a>.</span></p>
 
-<figure>
-  <img src="unet-architecture.png" alt="U-Net architecture: the left side goes down, the right side goes up, and grey arrows connect the two sides" style="max-width: 100%;">
-  <figcaption style="font-size: 14px;">
-    U-Net architecture. Red arrows (max pool) shrink the image on the left side; green arrows (up-conv) enlarge it on the right side; grey arrows are the skip connections.
-    Figure reproduced from Ronneberger et al. (2015), Fig. 1,
-    <a href="https://arxiv.org/pdf/1505.04597#page=2" target="_blank">arXiv:1505.04597, p.2</a>.
-  </figcaption>
-</figure>
-
-<p><b>Point 4 : A newer approach: SAM.</b><br>
+<p><b>Point 3 : Backbone architectures: CNNs and Vision Transformers (ViT).</b><br>
   <ul>
-  <li><b>The advantages of SAM:</b> SAM combines the advantages of two older approaches. Like interactive segmentation, a user can click on an object to get its mask. Like automatic segmentation, it can also segment everything in an image by itself. Users do not need to train the model, so no technical expertise is needed.</li>
-  <li><b>Why SAM can find new objects:</b> SAM is trained on a very large and diverse dataset of more than 1.1 billion masks from about 11 million images. As a result, it can find new objects that were not in its training data.</li>
-  <li><b>How SAM works:</b> SAM is a promptable model. A user can click a point or draw a box on the image, and SAM returns a mask of that object.</li>
-</ul>
-<p style="font-size: 14px;">Source: Meta AI (2023), <a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/" target="_blank">Introducing Segment Anything</a>.</p>
+    <li><b>Convolutional Neural Networks (CNNs):</b> Models like ResNet use sliding filters to extract local visual features and residual connections to train deep networks effectively.</li>
+    <li><b>Vision Transformer (ViT):</b> Splits an image into fixed-size patches and applies self-attention to capture global relationships across the entire image without convolutions.</li>
+  </ul>
+  <p style="font-size: 14px;">Sources: He et al. (2016), <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">DOI: 10.1109/CVPR.2016.90</a>; Dosovitskiy et al. (2021), <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a>.</p>
 
+<p><b>Point 4 : Evaluation metrics and common failure cases (Section 6 focus).</b><br>
+  <ul>
+    <li><b>Evaluation metrics:</b> Classification uses <b>Accuracy</b> and <b>Precision/Recall</b>. Object detection additionally uses <b>IoU (Intersection over Union)</b> to measure the overlap between the predicted bounding box and ground-truth box (typically IoU &gt; 0.5), summarized across categories as <b>mAP (mean Average Precision)</b>.</li>
+    <li><b>Failure cases:</b> Based on the TIDE error taxonomy, detectors commonly fail due to: (1) <b>occlusion and crowding</b> (overlapping objects like the pedestrian and car above can be suppressed), (2) <b>small objects</b> whose details vanish in deep layers, and (3) <b>low lighting or cluttered backgrounds</b> causing localization or category errors.</li>
+  </ul>
+  <p style="font-size: 14px;">Sources: <a href="https://cocodataset.org/#detection-eval" target="_blank">COCO Detection Evaluation</a>; Bolya et al. (2020), <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">DOI: 10.1007/978-3-030-58580-8_33</a>.</p>
 
 <!-- ===== 4. 比較表 ===== -->
 <h2>Comparison Table</h2>
-<p>U-Net and SAM both produce pixel-level masks, but they are designed for different situations. The table compares them.</p>
+<p>Both tasks analyze visual content, but they differ in output granularity and localization capability. The table compares them.</p>
 
 <table>
   <tr>
     <th>Aspect</th>
-    <th>U-Net (2015)</th>
-    <th>SAM (2023)</th>
+    <th>Image Classification</th>
+    <th>Object Detection</th>
   </tr>
   <tr>
-    <td>How it is used</td>
-    <td>Trained for one task on labelled images</td>
-    <td>Used directly; the user clicks or draws a box</td>
+    <td>Task goal</td>
+    <td>Identify what is in the whole image</td>
+    <td>Identify what objects are present and where they are</td>
   </tr>
-    <tr>
+  <tr>
     <td>Output</td>
-    <td>A class label for every pixel (e.g. "cell" or "membrane")</td>
-    <td>A mask for whatever object the user points to</td>
+    <td>A single category label and probability</td>
+    <td>Category labels, confidence scores, and bounding boxes</td>
   </tr>
   <tr>
-    <td>Strength</td>
-    <td>Precise localization; built for biomedical images</td>
-    <td>Works on objects and images it has never seen (zero-shot)</td>
+    <td>Multi-object handling</td>
+    <td>Limited; background or multiple objects can confuse it</td>
+    <td>Strong; locates and labels multiple objects simultaneously</td>
   </tr>
   <tr>
-    <td>Training data needed</td>
-    <td>Very few labelled images (e.g. 30), thanks to data augmentation</td>
-    <td>None from the user; no extra training or fine-tuning</td>
+    <td>Representative models</td>
+    <td>ResNet, VGG, Vision Transformer (ViT)</td>
+    <td>Faster R-CNN, YOLO series, RT-DETR</td>
   </tr>
   <tr>
-    <td>Images vs. video</td>
-    <td>Processes one 2D image at a time</td>
-    <td>SAM 2 adds clicks on one frame and spreads the mask through the video</td>
+    <td>Evaluation metrics</td>
+    <td>Accuracy, Precision / Recall</td>
+    <td>IoU, mAP</td>
   </tr>
 </table>
 
-<p><b>Sources:</b> U-Net column from Ronneberger et al. (2015): abstract, Fig. 1, Sec. 3 and Sec. 4
-(<a href="https://doi.org/10.1007/978-3-319-24574-4_28">DOI: 10.1007/978-3-319-24574-4_28</a>).
-SAM column from Meta AI (5 April 2023),
-<a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>.
-Video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
-<a href="https://github.com/facebookresearch/sam2/blob/main/notebooks/video_predictor_example.ipynb">github.com/facebookresearch/sam2</a>.</p>
+<p><b>Sources:</b> Task definitions adapted from <a href="https://cs231n.github.io/" target="_blank">Stanford CS231n</a>. Metric definitions from <a href="https://cocodataset.org/#detection-eval" target="_blank">Microsoft COCO</a> (<a href="https://doi.org/10.1007/978-3-319-10602-1_48" target="_blank">Lin et al., ECCV 2014</a>).</p>
+
 <h2>Applications</h2>
 <ol>
-  <li><b>Medical image segmentation (U-Net).</b>
-  Doctors need to outline organs, vessels or tumours in scans. U-Net is widely used for this,
-  and many later models are improved versions of it, for example [write one organ you read about, e.g. retinal vessels].
-  <br><span style="font-size: 14px;">Source: Architectures and Applications of U-net in Medical Image Segmentation: A Review
-  (<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10214812">IEEE Xplore</a>).</span></li>
+  <li><b>Autonomous driving perception (YOLO).</b>
+  Self-driving vehicles rely on real-time object detection to locate nearby cars, pedestrians, and traffic signs within milliseconds for safe path planning and braking.
+  <br><span style="font-size: 14px;">Source: Redmon et al. (2016), "You Only Look Once: Unified, Real-Time Object Detection", CVPR 2016 (<a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">DOI: 10.1109/CVPR.2016.91</a>).</span></li>
 
-    <li><b>Faster data labelling (SAM).</b>
-  Training a segmentation model needs many hand-drawn masks, which is slow work.
-  When Meta built its SA-1B dataset, annotators used SAM interactively to label images.
-  With SAM, one mask took about 14 seconds, about 6.5 times faster than drawing it fully by hand.
-  <br><span style="font-size: 14px;">Source: Meta AI (2023), section "Segmenting 1 billion masks: How we built SA-1B",
-  <a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">Introducing Segment Anything</a>.</span></li>
+  <li><b>Medical X-ray screening (CNN classification &amp; localization).</b>
+  Deep convolutional networks classify abnormal chest X-rays and localize suspected pneumonia regions to assist radiologists in reducing missed diagnoses.
+  <br><span style="font-size: 14px;">Source: Rajpurkar et al. (2017), "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning" (<a href="https://arxiv.org/abs/1711.05225" target="_blank">arXiv:1711.05225</a>).</span></li>
+</ol>
 </section>
 
 <!-- ===== 6. 延伸閱讀：五項附註資源 ===== -->
 <section>
 <h2>Annotated Resources</h2>
 <ol>
+  <li><b>You Only Look Once: Unified, Real-Time Object Detection</b>｜J. Redmon, S. Divvala, R. Girshick, A. Farhadi｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank">10.1109/CVPR.2016.91</a><br>
+  <b>Supports:</b> one-stage real-time object detection and bounding box prediction.<br>
+  <b>Why open it:</b> Explains how framing detection as a single network pass breaks the speed bottleneck of two-stage detectors.</li>
 
-<li><b>U-Net: Convolutional Networks for Biomedical Image Segmentation</b>｜O. Ronneberger, P. Fischer, T. Brox｜Conference paper, MICCAI 2015｜DOI: <a href="https://doi.org/10.1007/978-3-319-24574-4_28">10.1007/978-3-319-24574-4_28</a> (free version: <a href="https://arxiv.org/abs/1505.04597">arXiv:1505.04597</a>)<br>
-<b>Supports:</b> the U-shaped encoder–decoder with skip connections; training with few labelled images.<br>
-<b>Why open it:</b> Figure 1 on page 2 is the most famous diagram in segmentation, and the abstract explains the whole idea in one paragraph.</li>
+  <li><b>Deep Residual Learning for Image Recognition</b>｜K. He, X. Zhang, S. Ren, J. Sun｜Conference paper, CVPR 2016｜DOI: <a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank">10.1109/CVPR.2016.90</a><br>
+  <b>Supports:</b> CNN image classification and residual backbone design.<br>
+  <b>Why open it:</b> Introduces residual connections that solve deep network degradation and serve as standard backbones for modern detectors.</li>
 
-<li><b>Introducing Segment Anything: Working toward the first foundation model for image segmentation</b>｜Meta AI｜Blog post, April 2023｜<a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/">ai.meta.com/blog/segment-anything-foundation-model-image-segmentation</a> (demo: <a href="https://segment-anything.com">segment-anything.com</a>)<br>
-<b>Supports:</b> promptable segmentation: click or draw a box, get a mask.<br>
-<b>Why open it:</b> It is much easier to read than the paper, and the demo lets you try SAM yourself.</li>
+  <li><b>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</b>｜A. Dosovitskiy et al.｜Conference paper, ICLR 2021｜<a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv:2010.11929</a><br>
+  <b>Supports:</b> Vision Transformer (ViT) patch-based image classification.<br>
+  <b>Why open it:</b> Demonstrates how self-attention replaces convolutions on image patches, providing a clear contrast with CNN architectures.</li>
 
-<li><b>Models and pre-trained weights (torchvision documentation)</b>｜PyTorch｜Official documentation, v0.29 (accessed December 2026)｜<a href="https://docs.pytorch.org/vision/stable/models.html">docs.pytorch.org/vision/stable/models.html</a><br>
-<b>Supports:</b> real segmentation models (FCN, DeepLabV3, Mask R-CNN), and that higher accuracy needs more computation.<br>
-<b>Why open it:</b> Its tables show accuracy and computing cost side by side.</li>
+  <li><b>TIDE: A General Toolbox for Identifying Object Detection Errors</b>｜D. Bolya, S. Foley, J. Hays, J. Hoffman｜Conference paper, ECCV 2020｜DOI: <a href="https://doi.org/10.1007/978-3-030-58580-8_33" target="_blank">10.1007/978-3-030-58580-8_33</a><br>
+  <b>Supports:</b> object detection failure cases and mAP error breakdown.<br>
+  <b>Why open it:</b> Categorizes detection errors into localization, classification, duplicate, and missed detections for systematic failure analysis.</li>
 
-<li><b>SAM 2 video predictor example</b>｜Meta FAIR, GitHub repository facebookresearch/sam2｜Code notebook, 2024｜<a href="https://github.com/facebookresearch/sam2/blob/main/notebooks/video_predictor_example.ipynb">github.com/facebookresearch/sam2 (video_predictor_example.ipynb)</a><br>
-<b>Supports:</b> segmentation in video: click once, then the object is tracked through the frames.<br>
-<b>Why open it:</b> No need to run code. Just scroll and look at the output images.</li>
-
-<li><b>Architectures and Applications of U-net in Medical Image Segmentation: A Review</b>｜J. Wang, L. Han, D. Ran｜Conference paper, IEEE ISSSR 2023｜DOI: <a href="https://doi.org/10.1109/ISSSR58837.2023.00022">10.1109/ISSSR58837.2023.00022</a><br>
-<b>Supports:</b> how U-Net is improved and used in medical imaging (retina, lungs, brain, abdomen).<br>
-<b>Why open it:</b> Table 1 summarises U-Net improvements from 2018 to 2023.</li>
-
+  <li><b>CS231n: Convolutional Neural Networks for Visual Recognition</b>｜F.-F. Li, J. Johnson, S. Yeung｜Stanford University lecture notes, 2024｜<a href="https://cs231n.github.io/" target="_blank">cs231n.github.io</a><br>
+  <b>Supports:</b> image classification, localization, and detection fundamentals.<br>
+  <b>Why open it:</b> Provides intuitive visual explanations of how neural networks progress from whole-image classification to object localization.</li>
 </ol>
-<p>Also cited: A. Kirillov et al., "Panoptic Segmentation," CVPR 2019, <a href="https://arxiv.org/abs/1801.00868">arXiv:1801.00868</a>.</p>
 </section>
 
-<!-- ===== 7–9. 章節連結、反思（第 3 週再填）、AI 聲明 ===== -->
+<!-- ===== 7–9. 章節連結、反思、AI 聲明 ===== -->
 <section>
 <h2>Connections</h2>
 <ul>
-<li><a href="section-2.html">第 2 章</a>：待填（Week 3）兩者之間的具體概念關係。</li>
-<li><a href="section-6.html">第 6 章</a>：待填（Week 3）兩者之間的具體概念關係。</li>
+  <li><a href="section-1.html">第 1 章</a>：Image classification and object detection models rely on the supervised learning pipelines, labelled datasets (such as ImageNet and COCO), and pre-trained backbones introduced in Section 1.</li>
+  <li><a href="section-3.html">第 3 章</a>：Object detection outputs rectangular bounding boxes that still include background pixels; when pixel-level object boundaries are required, tasks advance to the image segmentation methods covered in Section 3.</li>
 </ul>
 
 <h2>Reflection</h2>
-<p>待填（Week 3）：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+<p>Organizing this section clarified the trade-off between semantic classification and spatial localization. A common misconception is that a classifier with high Accuracy can directly handle complex street scenes; however, without bounding box localization, multiple overlapping objects or cluttered backgrounds easily mislead whole-image predictions. Verifying the original YOLO paper (Redmon et al., 2016, DOI: 10.1109/CVPR.2016.91) also confirmed that base YOLO runs at 45 FPS on a Titan X GPU (and Fast YOLO reaches 155 FPS), proving why one-stage architectures unlocked real-time video detection.</p>
 
 <h2>AI and Source Use</h2>
-<p>Draft prepared with help from Claude (Anthropic), which I used to understand the sources, draft wording and create the first diagram. I am checking all content against the sources listed above and will rewrite the explanations in my own words.</p>
+<p>Prepared with help from Google Gemini to structure the English bullet points, align terminology with Section 3, and format the HTML layout. All technical claims, FPS benchmarks, and error categories were verified directly against the cited CVPR/ECCV papers, Stanford CS231n notes, and COCO evaluation documentation.</p>
 </section>
 
 </main>
-<footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
+<footer>多媒體通訊導論期末專題學習站 · 第 2 章（宮若瑀 1130304）</footer>
 </body>
 </html>
