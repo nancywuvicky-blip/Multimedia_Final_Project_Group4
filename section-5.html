@@ -91,38 +91,8 @@
           <h3>4. AI 處理多媒體的兩大任務範式：辨識 vs. 生成</h3>
           <p><strong>辨識式任務（Recognition）：</strong>是輸入一張現成的圖片和幾個候選文字描述，讓模型去比對這張圖跟哪段文字在特徵空間裡最接近，也就是計算餘弦相似度並轉成機率，藉此判斷畫面裡是什麼東西；舉例來說，寫報告或做專題找素材時，把照片丟進 Google 智慧鏡頭以圖搜物，或是用手機相簿依靠關鍵字搜尋「期末聚餐、拉麵」來自動撈出相關照片，背後的邏輯就是這類看圖找標籤的辨識任務（Radford et al., 2021）。<br>
           <strong>生成式任務（Generation）：</strong>則是輸入一團完全隨機的高斯雜訊（z<sub>T</sub> ~ N(0, I)，代表服從標準常態分佈的隨機雜訊向量）加上你打的文字提示，例如「一隻在趕期末報告的厭世貓咪」，模型會根據文字條件，一步步把雜訊擦掉、慢慢還原出細節，最終憑空合成一張全新的圖片或影片；就像大學生做簡報缺插圖，或社團辦活動需要設計海報主視覺時，打開 ChatGPT 或 Canva 輸入幾句話就生成一張全新封面圖，這就是典型的生成式任務（Ho et al., 2020; Carlini et al., 2023）。</p>
-        </div>
 
-        <div class="block-card">
-          <h3>5. 衡量生成品質的量化標準：FID 與 CLIPScore</h3>
-          <p>因為生成式 AI 畫出來的圖片沒有單一標準答案，沒辦法像選擇題一樣直接算對幾題（準確率），所以學界需要兩套專門的指標來幫它打分數。<br>
-          <strong>FID（Fréchet Inception Distance）：</strong>主要看畫面逼不逼真、像不像真的，這個指標會先用一個已經訓練好的視覺模型 Inception-v3（一種常用於影像特徵擷取的卷積神經網路），分別抓出真實照片跟 AI 生成圖片的視覺特徵，再計算這兩群圖片在特徵空間裡的統計距離，也就是 Fréchet 距離（用來衡量兩個多維機率分佈之間距離的統計量）；數值越低，代表 AI 畫出來的圖跟真實世界越接近，而且只要圖片出現模糊或雜訊，分數就會立刻變差，比傳統指標更符合人類肉眼看圖的感覺（Heusel et al., 2017）。<br>
-          <strong>CLIPScore：</strong>則是看圖文有沒有對題、是不是圖文不符，這是一個不需要我們先寫好標準答案的評估指標，也就是 reference-free（無須人工撰寫參考描述即可進行評估的指標），它直接透過預訓練好的 CLIP 模型，分別把生成的圖片跟輸入的文字指令轉成向量，直接計算兩者的向量相似度並乘上縮放係數（如 w = 2.5，用來調整分數尺度與分佈範圍的乘數）；分數越高，代表 AI 越有照著指令畫、沒有亂離題，就像廣告文案寫得很理想但實品完全不是那回事時，用 CLIPScore 測試就會因為嚴重的圖文不符而得到低分（Hessel et al., 2021）。</p>
-        </div>
-
-        <div class="block-card">
-          <h3>6. 實務應用案例與潛在風險：版權、深偽與幻覺</h3>
-          <p>當文字生成影像與跨模態工具實際應用到生活與產業時，雖然方便，但背後其實藏著兩大類棘手的風險。<br>
-          <strong>第一類是訓練資料記憶化、版權與數位偽造（Deepfake / Digital Forgery，指透過生成技術製作高度逼真的假影像、換臉影片或偽造內容）：</strong>Carlini 等人針對目前主流的 Stable Diffusion 與 Imagen 進行了兩階段的資料提取攻擊（試圖從訓練好的模型中還原或萃取出原始訓練資料的攻擊方法），結果成功讓 AI 吐出上百張跟網路原始訓練資料幾乎一模一樣的圖片，裡面包含真人的可辨識臉孔、企業商標，甚至把原本需要標示出處的 CC BY-SA 授權圖（創用 CC「姓名標示—相同方式分享」授權條款，允許重製與改作但須標示原作者並以相同條款釋出）直接原封不動重現，且研究也證實擴散模型背誦外洩訓練資料的數量是傳統 GANs（Generative Adversarial Networks，生成對抗網路，另一類常見的生成模型架構）的兩倍以上；這可能導致 AI 不小心把插畫家的商業作品原封不動吐出來，使發佈海報的人捲入抄襲與版權侵權爭議，另外像是換臉深偽或偽造名人代言廣告，也是這類高逼真生成技術最常被濫用的日常風險（Carlini et al., 2023）。<br>
-          <strong>第二類是幻覺（Hallucination，指模型生成或描述出輸入影像中實際並不存在的物件或內容）與資料偏見（因訓練資料分佈不均或帶有既有刻板印象，使模型輸出產生偏向特定群體的結果）：</strong>Hessel 等人在分析 CLIPScore 時也提醒，跨模態模型在評估與生成時常會遇到幻覺問題，也就是 AI 會煞有其事地描述出畫面裡根本不存在的東西；此外，因為這些模型都是拿網路上大量的公開資料訓練出來的，很容易把網路原本就有的刻板印象與社會偏見一併學起來，就像利用 AI 工具自動生成簡報圖片或圖片說明時，原本畫面裡只有一位女生站在實驗室裡，AI 卻因為訓練資料的刻板印象，自動腦補幻覺並把她標註成護理師而不是工程師，這就是日常使用中最容易遇到的資料偏見與幻覺問題（Hessel et al., 2021）。</p>
-        </div>
-
-        <h2>自製概念圖</h2>
-        <div class="block-card diagram-box">
-          <!-- 請確保圖片已上傳至 repository 的 images/ 資料夾，或依實際路徑調整 src -->
-          <img src="section-5擴散模型.jpg" alt="擴散模型正向擴散與反向去噪原理示意圖">
-          <p class="diagram-caption"><strong>圖一：擴散模型（Diffusion Model）正向加噪與反向去噪流程圖</strong>（自製手繪概念圖，參考自 Ho et al., 2020）。展示原始圖片隨雜訊比例 β<sub>t</sub> 逐步加入高斯雜訊至純雜訊狀態 (t+1)，再透過 U-Net 進行雜訊預測（ϵ-prediction）並結合去噪分數匹配與朗之萬動力學還原清晰影像。</p>
-
-          <img src="section-5 U-NET.jpg" alt="2D U-Net 與 3D U-Net 時空注意力機制比較圖">
-          <p class="diagram-caption"><strong>圖二：從靜態 2D U-Net 擴展至動態 3D U-Net 架構示意圖</strong>（自製手繪概念圖，參考自 Ho et al., 2022）。將單張平面圖片處理升級為涵蓋時間軸的立體特徵區塊，並將運算拆解為「空間注意力」與「時間注意力」交錯執行。</p>
-
-          <img src="section-5 生成式.jpg" alt="文字條件擴散模型跨模態生成與評估流程圖">
-          <p class="diagram-caption"><strong>圖三：跨模態文字條件生成與量化評估完整管線圖</strong>（自製手繪概念圖，綜合參考自 Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021）。透過圖文對比學習建立語意引導，經由 U-Net 搭配注意力機制逐步去噪生成影像，最後分別以 FID（影像分佈距離）與 CLIPScore（圖文契合度）檢驗生成品質。</p>
-        </div>
-
-        <h2>比較或結構化摘要</h2>
-        <div class="block-card">
-          <h3>表一：多媒體生成式任務（Generation）vs. 辨識式任務（Recognition）比較表</h3>
+          <h4>表一：多媒體生成式任務（Generation）vs. 辨識式任務（Recognition）比較表</h4>
           <table>
             <thead>
               <tr>
@@ -162,6 +132,33 @@
           <p>表格資料來源：Ho et al. (2020)、Radford et al. (2021)、Heusel et al. (2017)、Hessel et al. (2021)，以及 Carlini et al. (2023)。</p>
         </div>
 
+        <div class="block-card">
+          <h3>5. 衡量生成品質的量化標準：FID 與 CLIPScore</h3>
+          <p>因為生成式 AI 畫出來的圖片沒有單一標準答案，沒辦法像選擇題一樣直接算對幾題（準確率），所以學界需要兩套專門的指標來幫它打分數。<br>
+          <strong>FID（Fréchet Inception Distance）：</strong>主要看畫面逼不逼真、像不像真的，這個指標會先用一個已經訓練好的視覺模型 Inception-v3（一種常用於影像特徵擷取的卷積神經網路），分別抓出真實照片跟 AI 生成圖片的視覺特徵，再計算這兩群圖片在特徵空間裡的統計距離，也就是 Fréchet 距離（用來衡量兩個多維機率分佈之間距離的統計量）；數值越低，代表 AI 畫出來的圖跟真實世界越接近，而且只要圖片出現模糊或雜訊，分數就會立刻變差，比傳統指標更符合人類肉眼看圖的感覺（Heusel et al., 2017）。<br>
+          <strong>CLIPScore：</strong>則是看圖文有沒有對題、是不是圖文不符，這是一個不需要我們先寫好標準答案的評估指標，也就是 reference-free（無須人工撰寫參考描述即可進行評估的指標），它直接透過預訓練好的 CLIP 模型，分別把生成的圖片跟輸入的文字指令轉成向量，直接計算兩者的向量相似度並乘上縮放係數（如 w = 2.5，用來調整分數尺度與分佈範圍的乘數）；分數越高，代表 AI 越有照著指令畫、沒有亂離題，就像廣告文案寫得很理想但實品完全不是那回事時，用 CLIPScore 測試就會因為嚴重的圖文不符而得到低分（Hessel et al., 2021）。</p>
+        </div>
+
+        <div class="block-card">
+          <h3>6. 實務應用案例與潛在風險：版權、深偽與幻覺</h3>
+          <p>當文字生成影像與跨模態工具實際應用到生活與產業時，雖然方便，但背後其實藏著兩大類棘手的風險。<br>
+          <strong>第一類是訓練資料記憶化、版權與數位偽造（Deepfake / Digital Forgery，指透過生成技術製作高度逼真的假影像、換臉影片或偽造內容）：</strong>Carlini 等人針對目前主流的 Stable Diffusion 與 Imagen 進行了兩階段的資料提取攻擊（試圖從訓練好的模型中還原或萃取出原始訓練資料的攻擊方法），結果成功讓 AI 吐出上百張跟網路原始訓練資料幾乎一模一樣的圖片，裡面包含真人的可辨識臉孔、企業商標，甚至把原本需要標示出處的 CC BY-SA 授權圖（創用 CC「姓名標示—相同方式分享」授權條款，允許重製與改作但須標示原作者並以相同條款釋出）直接原封不動重現，且研究也證實擴散模型背誦外洩訓練資料的數量是傳統 GANs（Generative Adversarial Networks，生成對抗網路，另一類常見的生成模型架構）的兩倍以上；這可能導致 AI 不小心把插畫家的商業作品原封不動吐出來，使發佈海報的人捲入抄襲與版權侵權爭議，另外像是換臉深偽或偽造名人代言廣告，也是這類高逼真生成技術最常被濫用的日常風險（Carlini et al., 2023）。<br>
+          <strong>第二類是幻覺（Hallucination，指模型生成或描述出輸入影像中實際並不存在的物件或內容）與資料偏見（因訓練資料分佈不均或帶有既有刻板印象，使模型輸出產生偏向特定群體的結果）：</strong>Hessel 等人在分析 CLIPScore 時也提醒，跨模態模型在評估與生成時常會遇到幻覺問題，也就是 AI 會煞有其事地描述出畫面裡根本不存在的東西；此外，因為這些模型都是拿網路上大量的公開資料訓練出來的，很容易把網路原本就有的刻板印象與社會偏見一併學起來，就像利用 AI 工具自動生成簡報圖片或圖片說明時，原本畫面裡只有一位女生站在實驗室裡，AI 卻因為訓練資料的刻板印象，自動腦補幻覺並把她標註成護理師而不是工程師，這就是日常使用中最容易遇到的資料偏見與幻覺問題（Hessel et al., 2021）。</p>
+        </div>
+
+        <h2>自製概念圖</h2>
+        <div class="block-card diagram-box">
+          <img src="section-5擴散模型.jpg" alt="擴散模型正向擴散與反向去噪原理示意圖">
+          <p class="diagram-caption"><strong>圖一：擴散模型（Diffusion Model）正向加噪與反向去噪流程圖</strong>（自製手繪概念圖，參考自 Ho et al., 2020）。展示原始圖片隨雜訊比例 β<sub>t</sub> 逐步加入高斯雜訊至純雜訊狀態 (t+1)，再透過 U-Net 進行雜訊預測（ϵ-prediction）並結合去噪分數匹配與朗之萬動力學還原清晰影像。</p>
+
+          <img src="section-5 U-NET.jpg" alt="2D U-Net 與 3D U-Net 時空注意力機制比較圖">
+          <p class="diagram-caption"><strong>圖二：從靜態 2D U-Net 擴展至動態 3D U-Net 架構示意圖</strong>（自製手繪概念圖，參考自 Ho et al., 2022）。將單張平面圖片處理升級為涵蓋時間軸的立體特徵區塊，並將運算拆解為「空間注意力」與「時間注意力」交錯執行。</p>
+
+          <img src="section-5 生成式.jpg" alt="文字條件擴散模型跨模態生成與評估流程圖">
+          <p class="diagram-caption"><strong>圖三：跨模態文字條件生成與量化評估完整管線圖</strong>（自製手繪概念圖，綜合參考自 Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021）。透過圖文對比學習建立語意引導，經由 U-Net 搭配注意力機制逐步去噪生成影像，最後分別以 FID（影像分佈距離）與 CLIPScore（圖文契合度）檢驗生成品質。</p>
+        </div>
+
+        <h2>比較或結構化摘要</h2>
         <div class="block-card">
           <h3>表二：生成式多媒體核心技術與評估指標摘要（從靜態到動態）</h3>
           <table>
@@ -317,38 +314,8 @@
           <h3>4. Two Major Paradigms in AI Multimedia Processing: Recognition vs. Generation</h3>
           <p><strong>Recognition Tasks:</strong> Recognition tasks take an existing image and several candidate text descriptions as input, asking the model to compare which text is closest to the image in the feature space—calculating cosine similarity and converting it into probabilities to determine what is depicted in the scene. For example, when gathering materials for a report or project, dropping a photo into Google Lens for visual search, or searching a smartphone photo album with keywords like "final semester dinner, ramen" to automatically retrieve relevant photos, relies on this exact image-to-label recognition logic (Radford et al., 2021).<br>
           <strong>Generation Tasks:</strong> Generation tasks, on the other hand, take a patch of completely random Gaussian noise (z<sub>T</sub> ~ N(0, I), representing a random noise vector following a standard normal distribution) along with a user-entered text prompt—such as "a burnt-out cat rushing to finish a final term paper." Based on the text conditioning, the model erases the noise step by step, gradually restoring details until it synthesizes a brand-new image or video out of thin air. Just like a college student needing illustrations for a presentation or a student club designing a key visual poster by typing a few sentences into ChatGPT or Canva to generate a brand-new cover image, this represents a quintessential generative task (Ho et al., 2020; Carlini et al., 2023).</p>
-        </div>
 
-        <div class="block-card">
-          <h3>5. Quantitative Standards for Measuring Generation Quality: FID and CLIPScore</h3>
-          <p>Because images generated by AI do not have a single "correct" ground-truth answer, they cannot be graded by simply counting right or wrong answers (accuracy) like a multiple-choice test. Consequently, the academic community relies on two specialized metrics to score them.<br>
-          <strong>FID (Fréchet Inception Distance):</strong> FID primarily evaluates visual realism—how closely generated images resemble real photographs. This metric uses a pre-trained vision model, Inception-v3 (a convolutional neural network commonly used for image feature extraction), to extract visual features from both real photos and AI-generated images, then computes the statistical distance between these two distributions in the feature space, known as the Fréchet distance (a statistical measure quantifying the distance between two multidimensional probability distributions). A lower score indicates that the AI-generated images are closer to the real world; moreover, if an image exhibits blurriness or noise, the score immediately degrades, aligning much better with human visual perception than traditional metrics (Heusel et al., 2017).<br>
-          <strong>CLIPScore:</strong> CLIPScore evaluates text-image alignment—whether the generated visual matches the prompt or suffers from mismatch. As a reference-free metric (an evaluation metric that requires no human-written ground-truth reference captions), it directly uses a pre-trained CLIP model to convert both the generated image and the input text instruction into vectors, computing their vector similarity multiplied by a scaling factor (such as w = 2.5, a multiplier used to adjust the score scale and distribution range). A higher score means the AI faithfully followed the prompt without going off-topic—much like how an advertisement with glowing copy but a completely mismatched product would receive a low CLIPScore due to severe text-image discrepancy (Hessel et al., 2021).</p>
-        </div>
-
-        <div class="block-card">
-          <h3>6. Practical Applications and Potential Risks: Copyright, Deepfakes, and Hallucinations</h3>
-          <p>When text-to-image and cross-modal tools are deployed in everyday life and industry, they bring immense convenience alongside two major categories of thorny risks:<br>
-          <strong>Training Data Memorization, Copyright Infringement, and Digital Forgery (Deepfake / Digital Forgery, referring to the use of generative techniques to create highly realistic fake images, face-swapped videos, or fabricated content):</strong> Carlini et al. conducted a two-stage data extraction attack (an attack method attempting to recover or extract original training data from a trained model) against mainstream models like Stable Diffusion and Imagen. They successfully extracted over a hundred generated images that were nearly identical to original web training data, containing identifiable faces of real people, corporate logos, and even exact reproductions of CC BY-SA licensed images (Creative Commons Attribution-ShareAlike license, which permits reproduction and adaptation provided the original author is credited and derivatives are shared under the same license) without any attribution. Their research also confirmed that diffusion models memorize and leak more than twice as much training data as traditional GANs (Generative Adversarial Networks, another common class of generative model architectures). In practice, this can cause an AI to inadvertently output an illustrator's commercial artwork verbatim, embroiling anyone who uses it on a poster in plagiarism and copyright infringement disputes. Furthermore, face-swapped deepfakes and fabricated celebrity endorsement ads represent the most common everyday abuses of such high-realism generative technologies (Carlini et al., 2023).<br>
-          <strong>Hallucination (when a model generates or describes objects or content that do not actually exist in the input image) and Data Bias (when skewed training data distributions or embedded stereotypes cause model outputs to exhibit bias toward specific groups):</strong> In their analysis of CLIPScore, Hessel et al. cautioned that cross-modal models frequently encounter hallucination issues during evaluation and generation, confidently describing elements completely absent from the image. Additionally, because these models are trained on massive amounts of public internet data, they readily absorb pre-existing online stereotypes and social biases. For example, when using AI tools to automatically generate presentation slides or image captions, if an image simply shows a woman standing in a laboratory, the AI might succumb to training data stereotypes, hallucinate context, and automatically label her as a "nurse" rather than an "engineer"—illustrating the everyday pitfalls of data bias and hallucination (Hessel et al., 2021).</p>
-        </div>
-
-        <h2>Custom Concept Diagrams</h2>
-        <div class="block-card diagram-box">
-          <!-- Please ensure images are uploaded to the images/ folder in your repository -->
-          <img src="section-5擴散模型.jpg" alt="Forward Diffusion and Reverse Denoising Process Diagram">
-          <p class="diagram-caption"><strong>Figure 1: Forward Diffusion and Reverse Denoising Pipeline of Diffusion Models</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2020). Labels: Original Image (原始圖片) → Forward Diffusion (正向擴散) adding Gaussian Noise (高斯雜訊) via Noise Schedule β<sub>t</sub> (雜訊比例 β<sub>t</sub>) across steps (1) → (⋯) → (t) → (t+1); Reverse Denoising (反向去噪) via Noise Prediction / ϵ-prediction (雜訊預測), grounded in (1) Denoising Score Matching (去噪分數匹配) and (2) Langevin Dynamics (朗之萬動力學).</p>
-
-          <img src="section-5 U-NET.jpg" alt="2D U-Net vs. 3D U-Net Spatio-Temporal Attention Diagram">
-          <p class="diagram-caption"><strong>Figure 2: Extension from Static 2D U-Net to Dynamic 3D U-Net Architecture</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2022). Labels: 2D U-Net processing a Single Flat Image (單張平面圖片) ⇒ 3D U-Net factorizing computation into Spatial Attention (空間注意力) and Temporal Attention (時間注意力) via Interleaved Execution (交錯執行).</p>
-
-          <img src="section-5 生成式.jpg" alt="Text-Conditioned Diffusion Generation and Evaluation Pipeline Diagram">
-          <p class="diagram-caption"><strong>Figure 3: End-to-End Cross-Modal Text-Conditioned Generation and Evaluation Pipeline</strong> (Custom hand-drawn diagram, synthesized from Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021). Labels: Text Description (文字說明) &amp; Image (圖片) → Contrastive Learning (對比學習) → Denoising via U-Net with Attention Mechanism (U-Net 搭配注意力機制扣除雜訊) → Evaluation (檢驗): Image Distribution Distance / FID (影像分佈距離 FID) and Text-Image Alignment / CLIPScore (圖文契合度 CLIPScore).</p>
-        </div>
-
-        <h2>Comparative &amp; Structured Summaries</h2>
-        <div class="block-card">
-          <h3>Table 1: Comparison of Multimedia Generative Tasks vs. Recognition Tasks</h3>
+          <h4>Table 1: Comparison of Multimedia Generative Tasks vs. Recognition Tasks</h4>
           <table>
             <thead>
               <tr>
@@ -388,6 +355,33 @@
           <p>Table Sources: Ho et al. (2020), Radford et al. (2021), Heusel et al. (2017), Hessel et al. (2021), and Carlini et al. (2023).</p>
         </div>
 
+        <div class="block-card">
+          <h3>5. Quantitative Standards for Measuring Generation Quality: FID and CLIPScore</h3>
+          <p>Because images generated by AI do not have a single "correct" ground-truth answer, they cannot be graded by simply counting right or wrong answers (accuracy) like a multiple-choice test. Consequently, the academic community relies on two specialized metrics to score them.<br>
+          <strong>FID (Fréchet Inception Distance):</strong> FID primarily evaluates visual realism—how closely generated images resemble real photographs. This metric uses a pre-trained vision model, Inception-v3 (a convolutional neural network commonly used for image feature extraction), to extract visual features from both real photos and AI-generated images, then computes the statistical distance between these two distributions in the feature space, known as the Fréchet distance (a statistical measure quantifying the distance between two multidimensional probability distributions). A lower score indicates that the AI-generated images are closer to the real world; moreover, if an image exhibits blurriness or noise, the score immediately degrades, aligning much better with human visual perception than traditional metrics (Heusel et al., 2017).<br>
+          <strong>CLIPScore:</strong> CLIPScore evaluates text-image alignment—whether the generated visual matches the prompt or suffers from mismatch. As a reference-free metric (an evaluation metric that requires no human-written ground-truth reference captions), it directly uses a pre-trained CLIP model to convert both the generated image and the input text instruction into vectors, computing their vector similarity multiplied by a scaling factor (such as w = 2.5, a multiplier used to adjust the score scale and distribution range). A higher score means the AI faithfully followed the prompt without going off-topic—much like how an advertisement with glowing copy but a completely mismatched product would receive a low CLIPScore due to severe text-image discrepancy (Hessel et al., 2021).</p>
+        </div>
+
+        <div class="block-card">
+          <h3>6. Practical Applications and Potential Risks: Copyright, Deepfakes, and Hallucinations</h3>
+          <p>When text-to-image and cross-modal tools are deployed in everyday life and industry, they bring immense convenience alongside two major categories of thorny risks:<br>
+          <strong>Training Data Memorization, Copyright Infringement, and Digital Forgery (Deepfake / Digital Forgery, referring to the use of generative techniques to create highly realistic fake images, face-swapped videos, or fabricated content):</strong> Carlini et al. conducted a two-stage data extraction attack (an attack method attempting to recover or extract original training data from a trained model) against mainstream models like Stable Diffusion and Imagen. They successfully extracted over a hundred generated images that were nearly identical to original web training data, containing identifiable faces of real people, corporate logos, and even exact reproductions of CC BY-SA licensed images (Creative Commons Attribution-ShareAlike license, which permits reproduction and adaptation provided the original author is credited and derivatives are shared under the same license) without any attribution. Their research also confirmed that diffusion models memorize and leak more than twice as much training data as traditional GANs (Generative Adversarial Networks, another common class of generative model architectures). In practice, this can cause an AI to inadvertently output an illustrator's commercial artwork verbatim, embroiling anyone who uses it on a poster in plagiarism and copyright infringement disputes. Furthermore, face-swapped deepfakes and fabricated celebrity endorsement ads represent the most common everyday abuses of such high-realism generative technologies (Carlini et al., 2023).<br>
+          <strong>Hallucination (when a model generates or describes objects or content that do not actually exist in the input image) and Data Bias (when skewed training data distributions or embedded stereotypes cause model outputs to exhibit bias toward specific groups):</strong> In their analysis of CLIPScore, Hessel et al. cautioned that cross-modal models frequently encounter hallucination issues during evaluation and generation, confidently describing elements completely absent from the image. Additionally, because these models are trained on massive amounts of public internet data, they readily absorb pre-existing online stereotypes and social biases. For example, when using AI tools to automatically generate presentation slides or image captions, if an image simply shows a woman standing in a laboratory, the AI might succumb to training data stereotypes, hallucinate context, and automatically label her as a "nurse" rather than an "engineer"—illustrating the everyday pitfalls of data bias and hallucination (Hessel et al., 2021).</p>
+        </div>
+
+        <h2>Custom Concept Diagrams</h2>
+        <div class="block-card diagram-box">
+          <img src="section-5擴散模型.jpg" alt="Forward Diffusion and Reverse Denoising Process Diagram">
+          <p class="diagram-caption"><strong>Figure 1: Forward Diffusion and Reverse Denoising Pipeline of Diffusion Models</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2020). Labels: Original Image (原始圖片) → Forward Diffusion (正向擴散) adding Gaussian Noise (高斯雜訊) via Noise Schedule β<sub>t</sub> (雜訊比例 β<sub>t</sub>) across steps (1) → (⋯) → (t) → (t+1); Reverse Denoising (反向去噪) via Noise Prediction / ϵ-prediction (雜訊預測), grounded in (1) Denoising Score Matching (去噪分數匹配) and (2) Langevin Dynamics (朗之萬動力學).</p>
+
+          <img src="section-5 U-NET.jpg" alt="2D U-Net vs. 3D U-Net Spatio-Temporal Attention Diagram">
+          <p class="diagram-caption"><strong>Figure 2: Extension from Static 2D U-Net to Dynamic 3D U-Net Architecture</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2022). Labels: 2D U-Net processing a Single Flat Image (單張平面圖片) ⇒ 3D U-Net factorizing computation into Spatial Attention (空間注意力) and Temporal Attention (時間注意力) via Interleaved Execution (交錯執行).</p>
+
+          <img src="section-5 生成式.jpg" alt="Text-Conditioned Diffusion Generation and Evaluation Pipeline Diagram">
+          <p class="diagram-caption"><strong>Figure 3: End-to-End Cross-Modal Text-Conditioned Generation and Evaluation Pipeline</strong> (Custom hand-drawn diagram, synthesized from Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021). Labels: Text Description (文字說明) &amp; Image (圖片) → Contrastive Learning (對比學習) → Denoising via U-Net with Attention Mechanism (U-Net 搭配注意力機制扣除雜訊) → Evaluation (檢驗): Image Distribution Distance / FID (影像分佈距離 FID) and Text-Image Alignment / CLIPScore (圖文契合度 CLIPScore).</p>
+        </div>
+
+        <h2>Comparative &amp; Structured Summaries</h2>
         <div class="block-card">
           <h3>Table 2: Summary of Core Generative Multimedia Technologies and Evaluation Metrics (From Static to Dynamic)</h3>
           <table>
