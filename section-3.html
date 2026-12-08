@@ -176,8 +176,13 @@ Video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
 <section>
 <h2>Connections</h2>
 <ul>
-<li><a href="section-2.html">第 2 章</a>：待填（Week 3）兩者之間的具體概念關係。</li>
-<li><a href="section-6.html">第 6 章</a>：待填（Week 3）兩者之間的具體概念關係。</li>
+<li><a href="section-2.html">Chapter 2 (Image Classification and Object Detection)</a>: Object detection puts a box around each object, but the box still contains background pixels. Segmentation goes one step further and labels the exact pixels of each object. The two tasks are closely linked: Mask R-CNN, a common instance segmentation model, is built on Faster R-CNN from Chapter 2 and adds one extra branch that predicts a mask for each box
+<span style="font-size: 14px;">(He et al., 2017, <a href="https://arxiv.org/abs/1703.06870" target="_blank" rel="noopener">arXiv:1703.06870</a>)</span>.</li>
+
+<li><a href="section-5.html">Chapter 5 (Generative AI for Multimedia)</a>: U-Net appears in both chapters but does a different job. In my chapter, U-Net outputs a mask that labels every pixel. In diffusion models, U-Net predicts the noise in an image so it can be removed step by step
+<span style="font-size: 14px;">(Ho et al., 2020, <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">arXiv:2006.11239</a>)</span>. Both chapters also move from images to video: SAM 2 tracks a mask through the frames, and video diffusion models extend the 2D U-Net to a 3D U-Net.</li>
+
+<li><a href="section-1.html">Chapter 1 (Fundamentals of Multimedia AI)</a>: Chapter 1 explains foundation models, which are pre-trained once on large data and then reused for many tasks. SAM is an example from my chapter: it is trained on more than 1.1 billion masks and can then segment new objects without extra training.</li>
 </ul>
 
 <h2>Reflection</h2>
