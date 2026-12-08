@@ -110,13 +110,13 @@
         <h2>自製概念圖</h2>
         <div class="block-card diagram-box">
           <!-- 請確保圖片已上傳至 repository 的 images/ 資料夾，或依實際路徑調整 src -->
-          <img src="images/擴散模型.jpg" alt="擴散模型正向擴散與反向去噪原理示意圖">
+          <img src="images/section-5擴散模型.jpg" alt="擴散模型正向擴散與反向去噪原理示意圖">
           <p class="diagram-caption"><strong>圖一：擴散模型（Diffusion Model）正向加噪與反向去噪流程圖</strong>（自製手繪概念圖，參考自 Ho et al., 2020）。展示原始圖片隨雜訊比例 β<sub>t</sub> 逐步加入高斯雜訊至純雜訊狀態 (t+1)，再透過 U-Net 進行雜訊預測（ϵ-prediction）並結合去噪分數匹配與朗之萬動力學還原清晰影像。</p>
 
-          <img src="images/U-NET.jpg" alt="2D U-Net 與 3D U-Net 時空注意力機制比較圖">
+          <img src="images/section-5 U-NET.jpg" alt="2D U-Net 與 3D U-Net 時空注意力機制比較圖">
           <p class="diagram-caption"><strong>圖二：從靜態 2D U-Net 擴展至動態 3D U-Net 架構示意圖</strong>（自製手繪概念圖，參考自 Ho et al., 2022）。將單張平面圖片處理升級為涵蓋時間軸的立體特徵區塊，並將運算拆解為「空間注意力」與「時間注意力」交錯執行。</p>
 
-          <img src="images/生成式.jpg" alt="文字條件擴散模型跨模態生成與評估流程圖">
+          <img src="images/section-5 生成式.jpg" alt="文字條件擴散模型跨模態生成與評估流程圖">
           <p class="diagram-caption"><strong>圖三：跨模態文字條件生成與量化評估完整管線圖</strong>（自製手繪概念圖，綜合參考自 Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021）。透過圖文對比學習建立語意引導，經由 U-Net 搭配注意力機制逐步去噪生成影像，最後分別以 FID（影像分佈距離）與 CLIPScore（圖文契合度）檢驗生成品質。</p>
         </div>
 
@@ -336,13 +336,13 @@
         <h2>Custom Concept Diagrams</h2>
         <div class="block-card diagram-box">
           <!-- Please ensure images are uploaded to the images/ folder in your repository -->
-          <img src="images/擴散模型.jpg" alt="Forward Diffusion and Reverse Denoising Process Diagram">
+          <img src="images/section-5擴散模型.jpg" alt="Forward Diffusion and Reverse Denoising Process Diagram">
           <p class="diagram-caption"><strong>Figure 1: Forward Diffusion and Reverse Denoising Pipeline of Diffusion Models</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2020). Labels: Original Image (原始圖片) → Forward Diffusion (正向擴散) adding Gaussian Noise (高斯雜訊) via Noise Schedule β<sub>t</sub> (雜訊比例 β<sub>t</sub>) across steps (1) → (⋯) → (t) → (t+1); Reverse Denoising (反向去噪) via Noise Prediction / ϵ-prediction (雜訊預測), grounded in (1) Denoising Score Matching (去噪分數匹配) and (2) Langevin Dynamics (朗之萬動力學).</p>
 
-          <img src="images/U-NET.jpg" alt="2D U-Net vs. 3D U-Net Spatio-Temporal Attention Diagram">
+          <img src="images/section-5 U-NET.jpg" alt="2D U-Net vs. 3D U-Net Spatio-Temporal Attention Diagram">
           <p class="diagram-caption"><strong>Figure 2: Extension from Static 2D U-Net to Dynamic 3D U-Net Architecture</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2022). Labels: 2D U-Net processing a Single Flat Image (單張平面圖片) ⇒ 3D U-Net factorizing computation into Spatial Attention (空間注意力) and Temporal Attention (時間注意力) via Interleaved Execution (交錯執行).</p>
 
-          <img src="images/生成式.jpg" alt="Text-Conditioned Diffusion Generation and Evaluation Pipeline Diagram">
+          <img src="images/section-5 生成式.jpg" alt="Text-Conditioned Diffusion Generation and Evaluation Pipeline Diagram">
           <p class="diagram-caption"><strong>Figure 3: End-to-End Cross-Modal Text-Conditioned Generation and Evaluation Pipeline</strong> (Custom hand-drawn diagram, synthesized from Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021). Labels: Text Description (文字說明) &amp; Image (圖片) → Contrastive Learning (對比學習) → Denoising via U-Net with Attention Mechanism (U-Net 搭配注意力機制扣除雜訊) → Evaluation (檢驗): Image Distribution Distance / FID (影像分佈距離 FID) and Text-Image Alignment / CLIPScore (圖文契合度 CLIPScore).</p>
         </div>
 
