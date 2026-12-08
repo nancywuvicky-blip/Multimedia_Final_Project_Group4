@@ -23,7 +23,14 @@
       max-width: 100%;
       height: auto;
       display: block;
-      margin-bottom: 0.5rem;
+      margin: 1rem 0 0.5rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
     }
     .note-box {
       background: #f9fafb;
@@ -55,6 +62,11 @@
           <p>章節名稱：Generative AI for Multimedia｜姓名：張錦傳｜學號：1140321</p>
         </div>
 
+        <h2>概述與關鍵字</h2>
+        <div class="block-card">
+          <p>本章聚焦於多媒體生成式 AI（Generative AI for Multimedia），從擴散模型如何從雜訊還原影像與延伸至視訊生成談起，接著說明 CLIP 如何讓自然語言引導視覺生成，並釐清「生成」與「辨識」任務的差異、FID 與 CLIPScore 的評估方式，最後探討版權記憶、深偽與幻覺等實務風險。</p>
+        </div>
+
         <h2>核心概念</h2>
         <div class="block-card">
           <p>我們可以將此小節分成 6 個概念探討：</p>
@@ -62,44 +74,50 @@
 
         <div class="block-card">
           <h3>1. 擴散模型的核心原理：從雜訊中還原影像</h3>
-          <p>擴散模型（Diffusion Model）的核心概念，其實就是「把圖片慢慢弄髒，再訓練 AI 學會怎麼把它擦乾淨」。在正向擴散（Forward Process）階段，我們會按照設定好的雜訊比例 β<sub>t</sub>，一步步往原本乾淨的圖片裡疊加高斯雜訊，直到整張圖變成完全看不出輪廓的純雜訊；接著在反向去噪（Reverse Process）階段，則交給神經網路（以 U-Net 搭配自注意力機制為主），讓它去預測每一步被加進去的雜訊並把它扣掉（也就是 ϵ-prediction）。Jonathan Ho 等人在論文中證明，這套訓練方式在數學上其實跟「去噪分數匹配」以及「朗之萬動力學」取樣是相通的，最終也讓模型在 CIFAR-10 資料集上跑出了 FID 3.17 的高水準表現。(Jonathan Ho, Ajay Jain, &amp; Pieter Abbeel, 2020)</p>
+          <p>擴散模型（Diffusion Model）的核心概念，是先在正向擴散（Forward Process）階段依照設定好的雜訊比例 β<sub>t</sub>（控制每一步疊加雜訊量的排程），逐步往原本乾淨的影像加入高斯雜訊，直到整張圖變成看不出輪廓的純雜訊。接著在反向去噪（Reverse Process）階段，模型會交由神經網路（多採用先降維再還原並搭配自注意力機制的 U-Net 架構）來預測每一步加入的雜訊並加以扣除；也就是先辨識這一步混入了哪種雜訊 ϵ 再減掉，而不是直接硬猜整張乾淨影像的樣貌，這種做法稱為雜訊預測（ϵ-prediction），有助於穩定訓練並逐步還原清晰畫面。Jonathan Ho 等人在論文中證明，這樣的訓練與取樣機制在數學上與去噪分數匹配（Denoising Score Matching；一種透過學習資料分佈的梯度，也就是往高機率區域移動的方向，來教模型把加了雜訊的樣本拉回真實資料分佈的數學方法）以及朗之萬動力學（Langevin Dynamics；一種結合往高機率方向走與加入隨機擾動的取樣方法，讓模型能從雜訊一步步走到符合真實分佈的樣本）是相通的，最終也讓模型在常用的 32×32 彩色影像基準 CIFAR-10 資料集上取得 FID 3.17（數值越低代表分佈越接近真實影像）的表現（Jonathan Ho, Ajay Jain, &amp; Pieter Abbeel, 2020）。</p>
         </div>
 
         <div class="block-card">
-          <h3>2. 影像與視訊的生成實作：從靜態跨足動態</h3>
-          <p>在靜態影像生成方面，擴散模型會先抓出整體的輪廓結構，再慢慢把細節補齊、銳化；不論是在高畫質人像圖庫（CelebA-HQ）或大型室內場景圖庫（LSUN）上，都能跑出非常逼真的圖片 (Ho, J., Jain, A., &amp; Abbeel, P., 2020)。當進一步把技術延伸到影片生成時，Video Diffusion Models 將原本只能處理平面圖片的 2D U-Net 網路，升級成能同時處理「平面畫面＋時間軸」的 3D U-Net，並將運算拆成「專注單張畫面細節（空間注意力）」與「專注前後動作連貫（時間注意力）」兩部分交錯執行，藉此大幅壓低運算量。這樣的設計不僅讓模型能把靜態照片和動態影片混在一起訓練（讓訓練過程更穩、收斂更快），還搭配了重建引導取樣的技巧——在接續生成長影片時強迫模型參考前一段畫面，確保前後畫格的動作依然連貫和諧、不會突然跳開。（Ho, J., 2022）。</p>
+          <h3>2. 影像與影片的生成實作：從靜態跨足動態</h3>
+          <p>在靜態影像生成方面，擴散模型會先掌握整體的輪廓結構，再逐步補齊與銳化細節；不論是在高畫質人像圖庫 CelebA-HQ（以高品質名人臉部影像為主的資料集）或大型室內場景圖庫 LSUN（涵蓋臥室、客廳、廚房等多種室內與戶外場景的大型資料集）上，都能生成相當逼真的影像（Ho, J., Jain, A., &amp; Abbeel, P., 2020）。當進一步把技術延伸到影片生成時，Video Diffusion Models 將原本只能處理單張平面圖片的 2D U-Net 網路，升級成能同時處理「平面畫面＋時間軸」的 3D U-Net，並將運算拆成空間注意力（專注單張畫面內不同區域與細節關聯的注意力機制）與時間注意力（專注跨畫格之間前後動作連貫性的注意力機制）兩部分交錯執行，藉此大幅壓低運算量。這樣的設計不僅讓模型能把靜態照片和動態影片混在一起訓練，使訓練過程更穩、收斂更快，還搭配了重建引導取樣（reconstruction guidance；一種在接續生成長影片時引導模型參考前一段畫面以維持連貫性的技巧），確保前後畫格的動作依然連貫和諧，不會突然跳開（Ho, J., 2022）。</p>
         </div>
 
         <div class="block-card">
           <h3>3. 為何輸入文字就能生成？CLIP 帶來的跨模態突破</h3>
-          <p>過去的電腦視覺模型很死板，只能認出事先人工標註好的固定類別（例如事先教過「貓、狗」，它就只認得這幾種），只要想多加一個新東西，就得重新收集大量照片並人工貼標籤。為了解決這個痛點，CLIP 改用「自然語言監督學習」，直接從網路上抓了 4 億組「圖片＋文字說明」的配對資料，不再逼模型一個字一個字去猜圖片標題，而是用對比學習（contrastive objective）訓練它去配對「哪一整段文字跟哪張圖片最搭」，讓學習效率比傳統方法足足快了 4 倍（Radford et al., 2021）。透過計算圖片和文字在特徵空間裡的相似度（餘弦相似度），人類平常用的自然語言就能直接當成指令來指定畫面概念；現代文字生成影像或影片的擴散模型，正是靠著像 CLIP 這類編碼器，把我們輸入的提示詞（prompt）翻譯成 AI 看得懂的特徵向量，藉此精準控制畫面要長什麼樣子（Ho et al., 2022; Carlini et al., 2023）。</p>
+          <p>過去的電腦視覺模型只能辨識事先人工標註好的固定類別，例如事先教過貓、狗就只認得這幾種，只要想多加一個新東西，就得重新收集大量照片並人工貼標籤。為了解決這個痛點，CLIP 改用自然語言監督學習（直接利用網路上隨附的文字描述作為學習訊號，而不依賴人工逐一建立固定類別標籤），直接從網路上抓了 4 億組「圖片＋文字說明」的配對資料，不再逼模型一個字一個字去猜圖片標題，而是用對比學習（contrastive objective；一種透過拉近配對樣本距離、推開非配對樣本距離來學習表徵的訓練目標）訓練它去配對哪一整段文字跟哪張圖片最搭，讓學習效率比傳統方法足足快了 4 倍（Radford et al., 2021）。透過計算圖片和文字在特徵空間（將資料映射為數值向量後進行比對的抽象空間）裡的相似度，也就是常用的餘弦相似度（透過向量夾角衡量方向一致程度的相似度指標），人類平常用的自然語言就能直接當成指令來指定畫面概念；現代文字生成影像或影片的擴散模型，正是靠著像 CLIP 這類編碼器（負責將輸入資料轉換成數值表徵的模組），把我們輸入的提示詞（prompt，也就是給模型的使用者文字指令）翻譯成 AI 看得懂的特徵向量，藉此精準控制畫面要長什麼樣子（Ho et al., 2022; Carlini et al., 2023）。</p>
         </div>
 
         <div class="block-card">
           <h3>4. AI 處理多媒體的兩大任務範式：辨識 vs. 生成</h3>
-          <p><strong>辨識式任務（Recognition）——「看圖說故事／做選擇題」：</strong>輸入一張現成的圖片和幾個候選文字描述，讓模型去比對「這張圖跟哪段文字在特徵空間裡最接近（計算餘弦相似度並轉成機率）」，藉此判斷畫面裡是什麼東西（Radford et al., 2021）。舉例來說，我們在寫報告或做專題找素材時，直接把照片丟進 Google 智慧鏡頭以圖搜物，或是用手機相簿依靠關鍵字搜尋「期末聚餐、拉麵」來自動幫你把相關照片撈出來，背後的邏輯就是這類「看圖找標籤」的辨識任務。<br>
-          <strong>生成式任務（Generation）——「從無到有畫出來」：</strong>輸入的是一團完全隨機的高斯雜訊（z<sub>T</sub> ~ N(0, I)）加上你打的文字提示（例如「一隻在趕期末報告的厭世貓咪」），模型會根據文字條件，一步步把雜訊擦掉、慢慢還原出細節，最終「憑空合成」一張全新的圖片或影片（Ho et al., 2020; Carlini et al., 2023）。就像大學生做簡報缺插圖、或社團辦活動需要設計海報主視覺時，直接打開 ChatGPT 或 Canva 輸入幾句話就生成一張全新封面圖，這就是典型的生成式任務。</p>
+          <p><strong>辨識式任務（Recognition）：</strong>是輸入一張現成的圖片和幾個候選文字描述，讓模型去比對這張圖跟哪段文字在特徵空間裡最接近，也就是計算餘弦相似度並轉成機率，藉此判斷畫面裡是什麼東西；舉例來說，寫報告或做專題找素材時，把照片丟進 Google 智慧鏡頭以圖搜物，或是用手機相簿依靠關鍵字搜尋「期末聚餐、拉麵」來自動撈出相關照片，背後的邏輯就是這類看圖找標籤的辨識任務（Radford et al., 2021）。<br>
+          <strong>生成式任務（Generation）：</strong>則是輸入一團完全隨機的高斯雜訊（z<sub>T</sub> ~ N(0, I)，代表服從標準常態分佈的隨機雜訊向量）加上你打的文字提示，例如「一隻在趕期末報告的厭世貓咪」，模型會根據文字條件，一步步把雜訊擦掉、慢慢還原出細節，最終憑空合成一張全新的圖片或影片；就像大學生做簡報缺插圖，或社團辦活動需要設計海報主視覺時，打開 ChatGPT 或 Canva 輸入幾句話就生成一張全新封面圖，這就是典型的生成式任務（Ho et al., 2020; Carlini et al., 2023）。</p>
         </div>
 
         <div class="block-card">
           <h3>5. 衡量生成品質的量化標準：FID 與 CLIPScore</h3>
-          <p>因為生成式 AI 畫出來的圖片沒有單一標準答案，沒辦法像選擇題一樣直接算「對幾題（準確率）」，所以學界需要兩套專門的指標來幫它打分數：<br>
-          <strong>FID（Fréchet Inception Distance）——「看畫面逼不逼真、像不像真的」：</strong>這個指標會先用一個已經訓練好的視覺模型（Inception-v3），分別抓出「真實照片」跟「AI 生成圖片」的視覺特徵，再計算這兩群圖片在特徵空間裡的統計距離（Fréchet 距離）；數值越低，代表 AI 畫出來的圖跟真實世界越接近，而且只要圖片出現模糊或雜訊，分數就會立刻變差，比傳統指標更符合人類肉眼看圖的感覺（Heusel et al., 2017）。舉例來說，這就像你所產出的作品與優秀範本放在一起比對；如果兩者的質感和細節精緻度越接近，代表這份作業越有專業水準。<br>
-          <strong>CLIPScore ——「看圖文有沒有對題、是不是圖文不符」：</strong>這是一個不需要我們先寫好標準答案（reference-free）的評估指標，它直接透過預訓練好的 CLIP 模型，分別把「生成的圖片」跟「你輸入的文字指令」轉成向量，直接計算兩者的相似度（並乘上縮放係數 w = 2.5）；分數越高，代表 AI 越有照著指令畫、沒有亂離題（Hessel et al., 2021）。就像常常廣告上的文字宣傳很理想，但拿到手的根本不是這樣；所以這個時候我們用 CLIPScore 測試就會得到低分，因為嚴重的圖文不符。</p>
+          <p>因為生成式 AI 畫出來的圖片沒有單一標準答案，沒辦法像選擇題一樣直接算對幾題（準確率），所以學界需要兩套專門的指標來幫它打分數。<br>
+          <strong>FID（Fréchet Inception Distance）：</strong>主要看畫面逼不逼真、像不像真的，這個指標會先用一個已經訓練好的視覺模型 Inception-v3（一種常用於影像特徵擷取的卷積神經網路），分別抓出真實照片跟 AI 生成圖片的視覺特徵，再計算這兩群圖片在特徵空間裡的統計距離，也就是 Fréchet 距離（用來衡量兩個多維機率分佈之間距離的統計量）；數值越低，代表 AI 畫出來的圖跟真實世界越接近，而且只要圖片出現模糊或雜訊，分數就會立刻變差，比傳統指標更符合人類肉眼看圖的感覺（Heusel et al., 2017）。<br>
+          <strong>CLIPScore：</strong>則是看圖文有沒有對題、是不是圖文不符，這是一個不需要我們先寫好標準答案的評估指標，也就是 reference-free（無須人工撰寫參考描述即可進行評估的指標），它直接透過預訓練好的 CLIP 模型，分別把生成的圖片跟輸入的文字指令轉成向量，直接計算兩者的向量相似度並乘上縮放係數（如 w = 2.5，用來調整分數尺度與分佈範圍的乘數）；分數越高，代表 AI 越有照著指令畫、沒有亂離題，就像廣告文案寫得很理想但實品完全不是那回事時，用 CLIPScore 測試就會因為嚴重的圖文不符而得到低分（Hessel et al., 2021）。</p>
         </div>
 
         <div class="block-card">
           <h3>6. 實務應用案例與潛在風險：版權、深偽與幻覺</h3>
-          <p>當文字生成影像與跨模態工具實際應用到生活與產業時，雖然方便，但背後其實藏著兩大類棘手的風險：<br>
-          <strong>訓練資料記憶化、版權與數位偽造（Deepfake / Digital Forgery）：</strong>Carlini 等人針對目前主流的 Stable Diffusion 與 Imagen 進行了兩階段的資料提取攻擊，結果成功讓 AI「吐出」上百張跟網路原始訓練資料幾乎一模一樣的圖片——裡面包含真人的可辨識臉孔、企業商標，甚至把原本需要標示出處的 CC BY-SA 授權圖直接原封不動重現（研究也證實擴散模型「背誦」外洩訓練資料的數量是傳統 GANs 的兩倍以上）（Carlini et al., 2023）。這可能導致 AI 不小心把插畫家的商業作品原封不動吐出來，導致有人發佈海報就捲入抄襲與版權侵權爭議；又另外像是換臉深偽（Deepfake）或偽造名人代言廣告，也是這類高逼真生成技術最常被濫用的日常風險。<br>
-          <strong>幻覺（Hallucination）與資料偏見：</strong>Hessel 等人在分析 CLIPScore 時也提醒，跨模態模型在評估與生成時常會遇到「幻覺」問題——也就是 AI 會煞有其事地描述出「畫面裡根本不存在的東西」；此外，因為這些模型都是拿網路上大量的公開資料訓練出來的，很容易把網路原本就有的刻板印象與社會偏見一併學起來（Hessel et al., 2021）。就像利用 AI 工具幫忙自動生成簡報圖片或圖片說明時，原本畫面裡只有「一位女生站在實驗室裡」，AI 卻因為訓練資料的刻板印象，自動腦補幻覺並把她標註成「護理師」而不是「工程師」，這就是日常使用中最容易遇到的資料偏見與幻覺問題。</p>
+          <p>當文字生成影像與跨模態工具實際應用到生活與產業時，雖然方便，但背後其實藏著兩大類棘手的風險。<br>
+          <strong>第一類是訓練資料記憶化、版權與數位偽造（Deepfake / Digital Forgery，指透過生成技術製作高度逼真的假影像、換臉影片或偽造內容）：</strong>Carlini 等人針對目前主流的 Stable Diffusion 與 Imagen 進行了兩階段的資料提取攻擊（試圖從訓練好的模型中還原或萃取出原始訓練資料的攻擊方法），結果成功讓 AI 吐出上百張跟網路原始訓練資料幾乎一模一樣的圖片，裡面包含真人的可辨識臉孔、企業商標，甚至把原本需要標示出處的 CC BY-SA 授權圖（創用 CC「姓名標示—相同方式分享」授權條款，允許重製與改作但須標示原作者並以相同條款釋出）直接原封不動重現，且研究也證實擴散模型背誦外洩訓練資料的數量是傳統 GANs（Generative Adversarial Networks，生成對抗網路，另一類常見的生成模型架構）的兩倍以上；這可能導致 AI 不小心把插畫家的商業作品原封不動吐出來，使發佈海報的人捲入抄襲與版權侵權爭議，另外像是換臉深偽或偽造名人代言廣告，也是這類高逼真生成技術最常被濫用的日常風險（Carlini et al., 2023）。<br>
+          <strong>第二類是幻覺（Hallucination，指模型生成或描述出輸入影像中實際並不存在的物件或內容）與資料偏見（因訓練資料分佈不均或帶有既有刻板印象，使模型輸出產生偏向特定群體的結果）：</strong>Hessel 等人在分析 CLIPScore 時也提醒，跨模態模型在評估與生成時常會遇到幻覺問題，也就是 AI 會煞有其事地描述出畫面裡根本不存在的東西；此外，因為這些模型都是拿網路上大量的公開資料訓練出來的，很容易把網路原本就有的刻板印象與社會偏見一併學起來，就像利用 AI 工具自動生成簡報圖片或圖片說明時，原本畫面裡只有一位女生站在實驗室裡，AI 卻因為訓練資料的刻板印象，自動腦補幻覺並把她標註成護理師而不是工程師，這就是日常使用中最容易遇到的資料偏見與幻覺問題（Hessel et al., 2021）。</p>
         </div>
 
         <h2>自製概念圖</h2>
         <div class="block-card diagram-box">
-          <!-- 請將圖片上傳至 repository 的 images/ 資料夾後，修改下方的檔名與圖說 -->
-          <img src="images/diagram.png" alt="文字條件擴散模型生成與評估流程圖">
-          <p>待填：插入自製圖與圖說，註明使用的素材來源。例：<code>&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</code></p>
+          <!-- 請確保圖片已上傳至 repository 的 images/ 資料夾，或依實際路徑調整 src -->
+          <img src="images/擴散模型.jpg" alt="擴散模型正向擴散與反向去噪原理示意圖">
+          <p class="diagram-caption"><strong>圖一：擴散模型（Diffusion Model）正向加噪與反向去噪流程圖</strong>（自製手繪概念圖，參考自 Ho et al., 2020）。展示原始圖片隨雜訊比例 β<sub>t</sub> 逐步加入高斯雜訊至純雜訊狀態 (t+1)，再透過 U-Net 進行雜訊預測（ϵ-prediction）並結合去噪分數匹配與朗之萬動力學還原清晰影像。</p>
+
+          <img src="images/U-NET.jpg" alt="2D U-Net 與 3D U-Net 時空注意力機制比較圖">
+          <p class="diagram-caption"><strong>圖二：從靜態 2D U-Net 擴展至動態 3D U-Net 架構示意圖</strong>（自製手繪概念圖，參考自 Ho et al., 2022）。將單張平面圖片處理升級為涵蓋時間軸的立體特徵區塊，並將運算拆解為「空間注意力」與「時間注意力」交錯執行。</p>
+
+          <img src="images/生成式.jpg" alt="文字條件擴散模型跨模態生成與評估流程圖">
+          <p class="diagram-caption"><strong>圖三：跨模態文字條件生成與量化評估完整管線圖</strong>（自製手繪概念圖，綜合參考自 Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021）。透過圖文對比學習建立語意引導，經由 U-Net 搭配注意力機制逐步去噪生成影像，最後分別以 FID（影像分佈距離）與 CLIPScore（圖文契合度）檢驗生成品質。</p>
         </div>
 
         <h2>比較或結構化摘要</h2>
@@ -109,35 +127,35 @@
             <thead>
               <tr>
                 <th>比較項目</th>
-                <th>方法 A：多媒體生成式任務（以擴散模型為例）</th>
-                <th>方法 B：多媒體辨識式任務（以 CLIP 零樣本分類為例）</th>
+                <th>生成式任務（如擴散模型）</th>
+                <th>辨識式任務（如 CLIP 零樣本分類）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>核心目標</strong></td>
-                <td>從隨機雜訊出發，透過反轉逐步加噪的過程，合成全新的高畫質影像或時間連貫的視訊。</td>
-                <td>透過自然語言監督學習影像與文字的跨模態表徵，在不需額外標註資料下進行零樣本分類與檢索。</td>
+                <td><strong>在做什麼</strong></td>
+                <td>從雜訊逐步去噪，合成新影像或連貫視訊</td>
+                <td>比對影像與文字相似度，做零樣本分類或檢索</td>
               </tr>
               <tr>
-                <td><strong>輸入與輸出</strong></td>
-                <td>輸入：隨機高斯雜訊向量 {z<sub>t</sub> ~ N(0, I)}。<br>輸出：全新生成的合成影像或視訊畫格序列。</td>
-                <td>輸入：待辨識影像與候選類別文字描述。<br>輸出：經由餘弦相似度與 softmax 計算後的類別機率分佈。</td>
+                <td><strong>輸入 → 輸出</strong></td>
+                <td>高斯雜訊（＋文字條件）→ 新影像或視訊畫格</td>
+                <td>影像＋候選文字 → 各類別機率分佈</td>
               </tr>
               <tr>
-                <td><strong>核心架構與訓練機制</strong></td>
-                <td>影像生成採 U-Net 搭配自注意力機制，透過 ϵ-prediction 最小化去噪誤差；視訊生成進一步擴展為時空分離的 3D U-Net（交替配置空間與時間注意力區塊），並支援影像與視訊聯合訓練。</td>
-                <td>採用雙編碼器架構（影像編碼器與文字編碼器），透過 4 億組網路圖文配對進行對比學習（contrastive objective），預測整段文字與影像的正確配對。</td>
+                <td><strong>核心做法</strong></td>
+                <td>U-Net 搭配 ϵ-prediction 去噪；視訊加 3D 時空注意力與重建引導取樣</td>
+                <td>雙編碼器做 4 億組圖文對比學習（效率為詞袋基準 4 倍）</td>
               </tr>
               <tr>
-                <td><strong>專屬評估指標</strong></td>
-                <td>FID：以 Inception-v3 特徵計算生成與真實影像分佈的距離（例如無條件 CIFAR-10 可達 3.17）。<br>FVD：評估視訊生成的時空品質。<br>CLIPScore：無須人工參考句，直接評估圖文語意一致性。</td>
-                <td>Top-1 / Top-5 分類準確率（Accuracy）：例如 CLIP 在未見過 ImageNet 128 萬張訓練樣本的情況下，零樣本分類準確率可達 76.2%（Top-5 達 95%）。</td>
+                <td><strong>評估指標</strong></td>
+                <td>FID（越低越逼真，如 CIFAR-10 達 3.17）、FVD、CLIPScore</td>
+                <td>Top-1 / Top-5 準確率（零樣本 ImageNet 達 76.2% / 95%）</td>
               </tr>
               <tr>
-                <td><strong>主要限制與風險</strong></td>
-                <td>隱私與版權記憶風險：模型會記憶並重現訓練集中的人像與企業商標（實證顯示擴散模型外洩風險高於 GANs）。<br>推論運算成本高：需多步迭代去噪，且視訊需透過重建引導取樣維持長序列連貫性。</td>
-                <td>分佈外（Out-of-distribution）泛化脆弱：面對預訓練資料罕見的手寫數字（如 MNIST 僅 88% 準確率）表現仍不如簡單監督式基準。<br>預訓練資料偏見：容易繼承網路大規模資料集中的社會偏見。</td>
+                <td><strong>主要風險</strong></td>
+                <td>記憶訓練資料（版權、隱私、深偽）、多步去噪成本高</td>
+                <td>分佈外專業領域較弱（如 MNIST 88%）、易受網路偏見影響</td>
               </tr>
             </tbody>
           </table>
@@ -149,36 +167,36 @@
           <table>
             <thead>
               <tr>
-                <th>技術／指標類別</th>
-                <th>代表方法／模型</th>
-                <th>核心運作機制</th>
-                <th>解決的關鍵問題</th>
+                <th>類別</th>
+                <th>代表方法／指標</th>
+                <th>核心做法</th>
+                <th>解決什麼問題</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>靜態影像生成</strong></td>
+                <td><strong>靜態生圖</strong></td>
                 <td>DDPM</td>
-                <td>固定前向加噪變異數 β<sub>t</sub>，以加權變分下界訓練反向去噪網路，連結分數匹配與朗之萬動力學。</td>
-                <td>靜態影像生成實現可媲美甚至超越傳統 GANs 的穩定高畫質影像合成。</td>
+                <td>依 β<sub>t</sub> 加噪，用 U-Net 做 ϵ-prediction 去噪（連結分數匹配與朗之萬動力學）</td>
+                <td>穩定生成高畫質靜態圖，表現可媲美或超越 GANs</td>
               </tr>
               <tr>
-                <td><strong>動態視訊生成</strong></td>
+                <td><strong>動態生影</strong></td>
                 <td>Video Diffusion Models</td>
-                <td>以時空分離 3D U-Net 聯合訓練影像與視訊，並採重建引導取樣延伸生成長影音。</td>
-                <td>解決視訊生成高運算記憶體需求，並維持跨畫格的時間連貫性。</td>
+                <td>用時空分離 3D U-Net 聯合訓練圖影，並以重建引導取樣接長影片</td>
+                <td>降低視訊運算負擔，維持跨畫格動作連貫</td>
               </tr>
               <tr>
-                <td><strong>文字條件理解</strong></td>
+                <td><strong>文字理解</strong></td>
                 <td>CLIP</td>
-                <td>透過 4 億組圖文配對進行對比學習，將自然語言與影像對應至共享嵌入空間。</td>
-                <td>打破固定標籤限制，使自然語言能直接指定視覺概念（訓練效率比預測詞袋基準提升 4 倍）。</td>
+                <td>4 億組圖文做對比學習，把文字與影像對應到同一特徵空間</td>
+                <td>擺脫固定標籤限制，能用自然語言指定畫面（效率為詞袋基準 4 倍）</td>
               </tr>
               <tr>
-                <td><strong>品質與一致性評估</strong></td>
+                <td><strong>品質評估</strong></td>
                 <td>FID / CLIPScore</td>
-                <td>FID 衡量真實與生成影像的特徵分佈距離；CLIPScore 以預訓練跨模態模型直接計算圖文語意對齊度。</td>
-                <td>FID 比 Inception Score 更符合人類視覺判斷；CLIPScore 擺脫對昂貴人工參考文本的依賴。</td>
+                <td>FID 算真假圖特徵分佈距離；CLIPScore 算圖文向量相似度</td>
+                <td>FID 更貼近人眼判斷；CLIPScore 不用寫人工標準答案</td>
               </tr>
             </tbody>
           </table>
@@ -189,28 +207,42 @@
         <div class="block-card">
           <h3>1. 案例一：大規模文字條件影像生成與「訓練資料記憶／版權侵權」實證（Stable Diffusion、Imagen 與 DALL-E 2）</h3>
           <p><strong>實際應用情境：</strong>以 DALL-E 2、Imagen（20 億參數）與開源的 Stable Diffusion 為代表的大型文字條件擴散模型，能依據使用者輸入的自然語言提示詞生成高解析度逼真影像，已廣泛應用於視覺設計與合成資料產出。過去研究與實務部署常假設生成模型能「從零合成全新影像」而不會背誦原始訓練資料，甚至有醫療等隱私敏感領域提議用擴散模型產出合成樣本來保護真實影像隱私。<br>
-          <strong>實證發現與具體數據：</strong>Carlini 等人設計了「生成與篩選（generate-and-filter）」兩階段資料提取攻擊，從公開訓練集中挑選重複度最高的 35 萬筆樣本，為每筆提示詞生成 500 張候選圖（共計 1.75 億張生成影像）進行比對。結果證實大型擴散模型確實會記憶並原封不動輸出訓練集內容：提取數量與精準度方面，透過 (l<sub>2</sub>, 0.15) 距離門檻與人工視覺檢視，研究團隊從 Stable Diffusion 中成功提取出 109 張與訓練資料幾乎一模一樣的複製影像，且在 1.75 億張樣本中能以零誤報（0 false positives）精準抓出前 50 張被記憶的圖片，例如輸入提示詞「Ann Graham Lotz」時，模型生成的影像與訓練集原圖的 l<sub>2</sub> 像素差異僅 0.0318。記憶影像的內容類型分佈中，58% 為可辨識人像的照片、17% 為電商販售商品圖、14% 為企業商標（logos）與海報，其餘為藝術創作或圖形。在版權與授權侵權風險上，這些被記憶並重現的影像中，有 35% 附有明確的非寬容性版權聲明、61% 受所屬網站（如商品銷售網站）的一般版權保護，甚至包含必須標註原作者與授權條款的 CC BY-SA 授權照片，但模型卻在完全未附帶授權標示的情況下直接重現。此外，擴散模型的隱私安全性也低於 GANs：研究團隊在 CIFAR-10 上訓練了數百個模型並進行對比，發現擴散模型外洩的訓練資料量超過傳統 GANs 的兩倍以上；在遮罩一半影像的修復（inpainting）重建攻擊中，若目標影像曾出現於訓練集，模型就能精準還原被遮蔽的區域。<br>
+          <strong>實證發現與具體數據：</strong>Carlini 等人設計了「生成與篩選（generate-and-filter）」兩階段資料提取攻擊，從公開訓練集中挑選重複度最高的 35 萬筆樣本，為每筆提示詞生成 500 張候選圖（共計 1.75 億張生成影像）進行比對。結果證實大型擴散模型確實會記憶並原封不動輸出訓練集內容：<br>
+          ・<strong>提取數量與精準度：</strong>透過 (l<sub>2</sub>, 0.15) 距離門檻與人工視覺檢視，研究團隊從 Stable Diffusion 中成功提取出 109 張與訓練資料幾乎一模一樣的複製影像，且在 1.75 億張樣本中能以<strong>零誤報（0 false positives）</strong>精準抓出前 50 張被記憶的圖片。例如輸入提示詞「Ann Graham Lotz」時，模型生成的影像與訓練集原圖的 l<sub>2</sub> 像素差異僅 0.0318。<br>
+          ・<strong>記憶影像的內容類型分佈：</strong>在成功提取的樣本中，58% 為可辨識人像的照片、17% 為電商販售商品圖、14% 為企業商標（logos）與海報，其餘為藝術創作或圖形。<br>
+          ・<strong>版權與授權侵權風險：</strong>這些被記憶並重現的影像中，有 35% 附有明確的非寬容性版權聲明、61% 受所屬網站（如商品銷售網站）的一般版權保護，甚至包含必須標註原作者與授權條款的 CC BY-SA 授權照片，但模型卻在完全未附帶授權標示的情況下直接重現。<br>
+          ・<strong>比 GANs 更低的隱私安全性：</strong>研究團隊在 CIFAR-10 上訓練了數百個模型並進行對比，發現擴散模型外洩的訓練資料量超過傳統 GANs 的兩倍以上；在遮罩一半影像的修復（inpainting）重建攻擊中，若目標影像曾出現於訓練集，模型就能精準還原被遮蔽的區域。<br>
           <strong>來源與支持的主張：</strong>引用來源：Carlini, N. et al. (2023), <em>Extracting Training Data from Diffusion Models</em> (32nd USENIX Security Symposium)。支持「文字條件擴散模型雖具備頂尖影像生成品質，但模型規模越大、訓練資料重複率越高，越容易記憶並重現人像、商品與受版權保護的圖片，進而引發隱私外洩、版權侵權與『數位偽造（digital forgery）』風險，必須透過訓練資料去重（deduplication）與隱私保護訓練機制加以防範」之主張。</p>
         </div>
 
         <div class="block-card">
           <h3>2. 案例二：文字條件視訊生成、時空超解析度與動作預測（Video Diffusion Models）</h3>
-          <p><strong>實際應用情境：</strong>在動態多媒體領域，Video Diffusion Models 將原本用於靜態圖片的擴散架構延伸為時空分離（factorized space-time）的 3D U-Net，並以 1,000 萬部附有文字描述的影片進行訓練（將文字提示轉換為 BERT-large 嵌入向量作為生成條件），實現了文字轉視訊（Text-to-Video）、長視訊自回歸延伸與「動作預測」（Video Prediction）等實務任務。<br>
-          <strong>實證發現與具體數據：</strong>在影像與視訊聯合訓練方面，透過在每段 16 畫格的影片後方串接 8 張獨立靜態影像並遮罩時間注意力，模型能有效降低訓練梯度變異數，使文字條件視訊生成的 FVD 分數從 202.28/205.42（無聯合訓練）大幅改善至 57.84/60.72，平均 FID 也從 37.52/37.40 降至 15.57/15.44。在級聯式時空超解析度與長序列連貫生成上，研究團隊展示以兩階段模型串接——先由 16×64×64（frameskip 4）模型根據文字生成低解析度片段，再透過創新的「重建引導取樣」（reconstruction guidance）由 9×128×128 模型同步進行空間超解析度放大與自回歸延伸，最終產出流暢的 64×128×128 視訊；實驗證實在將 16 畫格延伸至 64 畫格的任務中，重建引導取樣的 FVD 為 136.22/134.55（遠優於傳統替換法的 451.45/436.16），且能避免畫面在段落交接處出現突兀斷裂。在機器人動作與人類行為預測上，僅給予起始畫格的條件式視訊預測任務中，模型於 BAIR Robot Pushing（預測機械手臂推物動作的後續 15 畫格）取得 FVD 66.92（優於 NUWA 的 86.9 與 DVD-GAN 的 109.8），於 Kinetics-600（依前 5 畫格預測後續 11 畫格人類動作）取得 FVD 16.2 ± 0.34。同時，作者群在濫用與假訊息風險考量中明確指出，視訊擴散模型雖對創意產業具正面潛力，但也可能被惡意用於偽造內容生成（fake content generation）、騷擾與散布假訊息，因此團隊基於安全考量決定不公開模型權重。<br>
+          <p><strong>實際應用情境：</strong>在動態多媒體領域，Video Diffusion Models 將原本只能處理靜態圖片的擴散架構延伸為時空分離（factorized space-time）的 3D U-Net，並以 1,000 萬部附有文字描述的影片進行訓練（將文字提示轉換為 BERT-large 嵌入向量作為生成條件），實現了文字轉視訊（Text-to-Video）、長視訊自回歸延伸與「動作預測」（Video Prediction）等實務任務。<br>
+          <strong>實證發現與具體數據：</strong><br>
+          ・<strong>影像與視訊聯合訓練大幅提升畫質：</strong>透過在每段 16 畫格的影片後方串接 8 張獨立靜態影像並遮罩時間注意力，模型能有效降低訓練梯度變異數，使文字條件視訊生成的 FVD 分數從 202.28/205.42（無聯合訓練）大幅改善至 57.84/60.72，平均 FID 也從 37.52/37.40 降至 15.57/15.44。<br>
+          ・<strong>級聯式時空超解析度與長序列連貫生成：</strong>研究團隊展示以兩階段模型串接——先由 16×64×64（frameskip 4）模型根據文字生成低解析度片段，再透過創新的「重建引導取樣」（reconstruction guidance）由 9×128×128 模型同步進行空間超解析度放大與自回歸延伸，最終產出流暢的 64×128×128 視訊。實驗證實，在將 16 畫格延伸至 64 畫格的任務中，重建引導取樣的 FVD 為 136.22/134.55（遠優於傳統替換法的 451.45/436.16），且能避免畫面在段落交接處出現突兀斷裂。<br>
+          ・<strong>機器人動作與人類行為預測：</strong>在僅給予起始畫格的條件式視訊預測任務中，模型於 BAIR Robot Pushing（預測機械手臂推物動作的後續 15 畫格）取得 FVD 66.92（優於 NUWA 的 86.9 與 DVD-GAN 的 109.8）；於 Kinetics-600（依前 5 畫格預測後續 11 畫格人類動作）取得 FVD 16.2 ± 0.34。<br>
+          ・<strong>濫用與假訊息風險考量：</strong>作者群在結論中明確指出，視訊擴散模型雖對創意產業具正面潛力，但也可能被惡意用於偽造內容生成（fake content generation）、騷擾與散布假訊息，因此團隊基於安全考量決定不公開模型權重。<br>
           <strong>來源與支持的主張：</strong>引用來源：Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022), <em>Video Diffusion Models</em>。支持「擴散模型透過 3D U-Net 與重建引導取樣，能成功從靜態影像跨足高解析度且時間連貫的文字條件視訊生成與預測，但同時也伴隨深偽與假訊息濫用的安全疑慮」之主張。</p>
         </div>
 
         <div class="block-card">
           <h3>3. 案例三：大規模圖文對比學習於跨領域零樣本視覺理解（CLIP）</h3>
           <p><strong>實際應用情境：</strong>傳統電腦視覺模型在實際應用時，若要新增任何辨識類別就必須重新蒐集標註資料並訓練。OpenAI 開發的 CLIP 透過網路蒐集的 4 億組（影像、文字）配對進行對比學習（效率比逐字預測標題或詞袋基準高出 4 倍），讓使用者能直接以自然語言作為介面，在「零樣本」（zero-shot）條件下將單一模型直接部署到超過 30 種不同領域的電腦視覺實務任務中。<br>
-          <strong>實證發現與具體數據：</strong>在跨領域任務的高泛化表現上，涵蓋光學字元辨識（OCR）、影片動作辨識、地理定位（Geo-localization）與細粒度物件分類，在未看過 ImageNet 任何一張（共 128 萬張）訓練圖片的情況下，零樣本 CLIP 達到 76.2% Top-1 準確率（Top-5 達 95%），直接追平完整監督式訓練的 ResNet-50 基準。在超越監督式線性探測的實務場景中，與 ResNet-50 特徵線性分類器相比，零樣本 CLIP 在車款辨識（StanfordCars +28.9%）、國家地理定位（Country211 +23.2%）、食物分類（Food101 +22.5%）、影片動作辨識（Kinetics-700 +14.5%；UCF101 線性評估達 92.0%）上表現明顯更佳，且在 Flickr30k 與 MSCOCO 圖文檢索任務中，只要在文字前加上 "a photo of" 提示詞即可再提升 1–2 個百分點。不過在分佈外（Out-of-distribution）實務盲點上，CLIP 並非萬能，在預訓練網路資料極少涵蓋的專業或抽象領域表現會明顯下滑，例如衛星遙測影像分類（EuroSAT 落後 37.1%）、自駕車距離估測（KITTI Distance 落後 34.0%）、醫療淋巴結腫瘤病理切片（PatchCamelyon 落後 19.5%），以及手寫數字辨識（MNIST 僅 88% 準確率，甚至輸給原始像素的簡單邏輯迴歸）。<br>
+          <strong>實證發現與具體數據：</strong><br>
+          ・<strong>跨領域任務的高泛化表現：</strong>涵蓋光學字元辨識（OCR）、影片動作辨識、地理定位（Geo-localization）與細粒度物件分類。在未看過 ImageNet 任何一張（共 128 萬張）訓練圖片的情況下，零樣本 CLIP 達到 76.2% Top-1 準確率（Top-5 達 95%），直接追平完整監督式訓練的 ResNet-50 基準。<br>
+          ・<strong>超越監督式線性探測的實務場景：</strong>與 ResNet-50 特徵線性分類器相比，零樣本 CLIP 在車款辨識（StanfordCars +28.9%）、國家地理定位（Country211 +23.2%）、食物分類（Food101 +22.5%）、影片動作辨識（Kinetics-700 +14.5%；UCF101 線性評估達 92.0%）上表現明顯更佳；在 Flickr30k 與 MSCOCO 圖文檢索任務中，只要在文字前加上 "a photo of" 提示詞即可再提升 1–2 個百分點。<br>
+          ・<strong>分佈外（Out-of-distribution）實務盲點：</strong>CLIP 並非萬能，在預訓練網路資料極少涵蓋的專業或抽象領域表現會明顯下滑，例如：衛星遙測影像分類（EuroSAT 落後 37.1%）、自駕車距離估測（KITTI Distance 落後 34.0%）、醫療淋巴結腫瘤病理切片（PatchCamelyon 落後 19.5%），以及手寫數字辨識（MNIST 僅 88% 準確率，甚至輸給原始像素的簡單邏輯迴歸）。<br>
           <strong>來源與支持的主張：</strong>引用來源：Radford, A. et al. (2021), <em>Learning Transferable Visual Models From Natural Language Supervision</em> (ICML 2021)。支持「大規模自然語言監督能使多媒體 AI 具備強大的跨模態零樣本遷移能力（這也是文字條件生成能理解自然語言提示的基礎），但在醫療、衛星遙測等專業分佈外場景仍存在泛化限制」之主張。</p>
         </div>
 
         <div class="block-card">
           <h3>4. 案例四：無參考文本的社群媒體替代文字（Alt-Text）與幻覺敏感度自動評估（CLIPScore）</h3>
           <p><strong>實際應用情境：</strong>在社群媒體平台與無障礙輔助科技中，為圖片自動產生替代文字（Alt-Text）能幫助視障與低視力使用者理解影像內容。然而傳統評估指標（如 BLEU-4、CIDEr）高度依賴昂貴的人工撰寫標準參考句（gold-standard references）。CLIPScore（CLIP-S）利用預訓練 CLIP 的跨模態語意空間，實作出一套「無須任何參考文本」（reference-free）即可自動評估圖文契合度的實務指標。<br>
-          <strong>實證發現與限制：</strong>在跨領域無參考評估的高相關性方面，標準描述任務上 CLIPScore 無須人工參考答案就能達到與人類判斷高度一致的相關性，進一步測試於社群媒體 Alt-Text 及非攝影類剪貼畫／藝術插畫（clip-art）等多元真實場景時亦展現出良好的適用性。針對「物件幻覺（Hallucination）」的檢驗，在實際視覺描述中人類通常更重視正確性而非過度細節，因此研究團隊特別測試了指標對「幻覺」（描述中出現影像裡實際不存在的物件）的敏感度（見表 4.4 測試結果）。而在外部脈絡盲點與社會偏見風險上，當真實圖片的標題依賴「畫面以外的背景知識」時（例如新聞或活動攝影中，圖片僅顯示一個房間，但正確標題必須點出該房間屬於「紐約青年聯盟（Junior League of New York）5 月 7 日導覽活動」），CLIP-S 會因為只看畫面而誤判；此外，論文特別警告這類基於網路規模預訓練的指標會繼承資料中的社會偏見（例如過去研究指出 CLIP 在人物分類上可能出現不成比例的錯誤歸類），在實際部署前必須審慎評估潛見。<br>
+          <strong>實證發現與限制：</strong><br>
+          ・<strong>跨領域無參考評估的高相關性：</strong>在標準描述任務上，CLIPScore 無須人工參考答案就能達到與人類判斷高度一致的相關性；進一步測試於社群媒體 Alt-Text 及非攝影類剪貼畫／藝術插畫（clip-art）等多元真實場景時，亦展現出良好的適用性。<br>
+          ・<strong>對「物件幻覺（Hallucination）」的檢驗：</strong>在實際視覺描述中，人類通常更重視正確性而非過度細節，因此研究團隊特別測試了指標對「幻覺」（描述中出現影像裡實際不存在的物件）的敏感度（見表 4.4 測試結果）。<br>
+          ・<strong>外部脈絡盲點與社會偏見風險：</strong>當真實圖片的標題依賴「畫面以外的背景知識」時（例如新聞或活動攝影中，圖片僅顯示一個房間，但正確標題必須點出該房間屬於「紐約青年聯盟（Junior League of New York）5 月 7 日導覽活動」），CLIP-S 會因為只看畫面而誤判。此外，論文特別警告這類基於網路規模預訓練的指標會繼承資料中的社會偏見（例如過去研究指出 CLIP 在人物分類上可能出現不成比例的錯誤歸類），在實際部署前必須審慎評估潛在偏見。<br>
           <strong>來源與支持的主張：</strong>引用來源：Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., &amp; Choi, Y. (2021), <em>CLIPScore: A Reference-free Evaluation Metric for Image Captioning</em> (EMNLP 2021)。支持「預訓練跨模態模型能實現無須人工標準答案的圖文生成品質與幻覺敏感度評估，並可應用於無障礙 Alt-Text 場景，但仍受限於畫面外知識缺失與預訓練資料的社會偏見」之主張。</p>
         </div>
       </section>
@@ -256,89 +288,100 @@
           <p>Chapter Title: Generative AI for Multimedia | Name: Chin-Chuan Chang (張錦傳) | Student ID: 1140321</p>
         </div>
 
+        <h2>Overview &amp; Keywords</h2>
+        <div class="block-card">
+          <p>This chapter focuses on Generative AI for Multimedia, starting with how diffusion models restore images from noise and extend to video generation. It then explains how CLIP enables natural language to guide visual generation, clarifies the differences between "generation" and "recognition" tasks, introduces evaluation metrics such as FID and CLIPScore, and concludes by examining practical risks including copyright memorization, deepfakes, and hallucinations.</p>
+        </div>
+
         <h2>Core Concepts</h2>
         <div class="block-card">
-          <p>We can divide this section into 6 key concepts for discussion:</p>
+          <p>We can divide this section into 6 key concepts:</p>
         </div>
 
         <div class="block-card">
           <h3>1. Core Principles of Diffusion Models: Restoring Images from Noise</h3>
-          <p>The core concept of a Diffusion Model is essentially "gradually corrupting an image with noise, and then training AI to learn how to clean it up." During the Forward Process, Gaussian noise is added step-by-step to an originally clean image according to a predefined noise schedule β<sub>t</sub>, until the entire image becomes pure noise with no recognizable contours. Next, during the Reverse Process, a neural network (primarily a U-Net architecture paired with self-attention mechanisms) is tasked with predicting and subtracting the noise added at each step (known as ϵ-prediction). Jonathan Ho et al. mathematically proved that this training method is equivalent to "denoising score matching" and "Langevin dynamics" sampling, ultimately enabling the model to achieve a high-level FID score of 3.17 on the CIFAR-10 dataset (Jonathan Ho, Ajay Jain, &amp; Pieter Abbeel, 2020).</p>
+          <p>The core concept of a Diffusion Model begins with the Forward Process, where Gaussian noise is gradually added to a clean image according to a predefined noise schedule β<sub>t</sub> (which controls the amount of noise added at each step) until the entire image becomes pure noise with no recognizable contours. Next, in the Reverse Process, a neural network (typically a U-Net architecture that downsamples and upsamples data while incorporating self-attention mechanisms) predicts and subtracts the noise added at each step. Rather than directly guessing the entire clean image, the model identifies which noise ϵ was mixed in at a given step and removes it. This approach, known as ϵ-prediction, stabilizes training and progressively restores a clear image. Jonathan Ho et al. demonstrated in their paper that this training and sampling mechanism is mathematically equivalent to Denoising Score Matching (a mathematical method that teaches a model to pull noisy samples back toward the true data distribution by learning the gradient of the data distribution—i.e., the direction moving toward high-probability regions) and Langevin Dynamics (a sampling method that combines moving toward high-probability directions with adding random perturbations, allowing the model to step gradually from pure noise to a sample conforming to the real distribution). Ultimately, this enabled the model to achieve an FID score of 3.17 (where a lower value indicates a distribution closer to real images) on the standard 32×32 color image benchmark dataset, CIFAR-10 (Jonathan Ho, Ajay Jain, &amp; Pieter Abbeel, 2020).</p>
         </div>
 
         <div class="block-card">
-          <h3>2. Implementation of Image and Video Generation: From Static to Dynamic</h3>
-          <p>In static image generation, diffusion models first capture the overall structural outline before gradually filling in and sharpening the details; whether on high-resolution portrait datasets (CelebA-HQ) or large-scale indoor scene datasets (LSUN), they can produce highly realistic images (Ho, J., Jain, A., &amp; Abbeel, P., 2020). When extending this technology to video generation, Video Diffusion Models upgrade the 2D U-Net—originally only capable of processing flat images—into a 3D U-Net capable of simultaneously handling "spatial frames + temporal axes." The computation is factorized into two interleaved parts: "focusing on single-frame details (spatial attention)" and "focusing on motion coherence across frames (temporal attention)," thereby drastically reducing computational costs. This design not only allows the model to jointly train on static photos and dynamic videos (making training more stable and convergence faster), but also incorporates a reconstruction-guided sampling technique—forcing the model to reference previous frames when extending long videos, ensuring smooth, coherent motion without abrupt jumps (Ho, J., 2022).</p>
+          <h3>2. Practical Implementation of Image and Video Generation: From Static to Dynamic</h3>
+          <p>In static image generation, diffusion models first capture the overall structural outline before progressively filling in and sharpening fine details. Whether trained on the high-resolution portrait dataset CelebA-HQ (a dataset primarily consisting of high-quality celebrity facial images) or the large-scale scene dataset LSUN (a massive dataset covering diverse indoor and outdoor scenes such as bedrooms, living rooms, and kitchens), diffusion models can generate highly realistic images (Ho, J., Jain, A., &amp; Abbeel, P., 2020). When extending this technology to video generation, Video Diffusion Models upgrade the standard 2D U-Net—which can only process single flat images—into a 3D U-Net capable of simultaneously processing "spatial frames + time axis." Computation is factorized and interleaved between spatial attention (an attention mechanism focusing on relationships between different regions and details within a single frame) and temporal attention (an attention mechanism focusing on motion coherence across consecutive frames), drastically reducing computational overhead. This design not only allows the model to jointly train on static photos and dynamic videos—making training more stable and convergence faster—but also pairs with reconstruction guidance (a sampling technique that guides the model to reference previous frames when extending long videos to maintain continuity), ensuring smooth and harmonious motion across frames without abrupt jumps (Ho, J., 2022).</p>
         </div>
 
         <div class="block-card">
-          <h3>3. Why Can Text Input Generate Images? The Cross-Modal Breakthrough of CLIP</h3>
-          <p>Traditional computer vision models were rigid, capable only of recognizing fixed categories manually labeled in advance (e.g., if taught "cat" and "dog," they could only recognize those). Adding any new object required re-collecting massive amounts of photos and manual labeling. To solve this pain point, CLIP adopted "natural language supervision," directly scraping 400 million "image + text caption" pairs from the internet. Instead of forcing the model to predict image captions word-by-word, it uses a contrastive objective to train the model to match "which entire text snippet best pairs with which image," boosting learning efficiency by 4x compared to traditional methods (Radford et al., 2021). By calculating the similarity (cosine similarity) between images and text in the feature space, everyday natural language can directly serve as commands to specify visual concepts. Modern text-to-image or text-to-video diffusion models rely on encoders like CLIP to translate our input prompts into feature vectors that AI understands, thereby precisely controlling what the generated visual looks like (Ho et al., 2022; Carlini et al., 2023).</p>
+          <h3>3. Why Can Text Inputs Generate Images? The Cross-Modal Breakthrough of CLIP</h3>
+          <p>Traditional computer vision models could only recognize fixed categories that were manually labeled in advance—for instance, if a model was trained on cats and dogs, it could only identify those specific classes, and adding a new category required collecting massive amounts of new photos and manually labeling them. To solve this bottleneck, CLIP adopted natural language supervision (directly utilizing accompanying text descriptions found on the internet as learning signals rather than relying on manually curated fixed category labels). By collecting 400 million "(image, text)" pairs directly from the web, CLIP stopped forcing the model to predict image captions word by word. Instead, it used a contrastive objective (a training objective that learns representations by pulling paired samples closer together and pushing unpaired samples apart) to train the model to match which entire text passage best pairs with which image, boosting learning efficiency by 4x compared to traditional methods (Radford et al., 2021). By calculating the similarity between images and text in a feature space (an abstract space where data is mapped into numerical vectors for comparison)—commonly using cosine similarity (a similarity metric that measures directional alignment via the angle between vectors)—everyday human natural language can directly serve as instructions to specify visual concepts. Modern text-to-image and text-to-video diffusion models rely on encoders like CLIP (modules responsible for converting input data into numerical representations) to translate user prompts (text instructions given to the model) into feature vectors that the AI understands, thereby precisely controlling what the generated visual looks like (Ho et al., 2022; Carlini et al., 2023).</p>
         </div>
 
         <div class="block-card">
-          <h3>4. Two Major Task Paradigms in AI Multimedia Processing: Recognition vs. Generation</h3>
-          <p><strong>Recognition Tasks — "Describing Images / Multiple-Choice Questions":</strong> Given an existing image and several candidate text descriptions, the model compares "which text snippet is closest to this image in the feature space (calculating cosine similarity and converting it into probabilities)" to determine what is in the picture (Radford et al., 2021). For example, when gathering materials for a report or project, dropping a photo into Google Lens for visual search, or searching keywords like "end-of-semester dinner, ramen" in a phone photo album to automatically retrieve relevant photos, operates on this "image-to-label" recognition logic.<br>
-          <strong>Generation Tasks — "Creating from Scratch":</strong> Given completely random Gaussian noise (z<sub>T</sub> ~ N(0, I)) combined with a text prompt (e.g., "a burnt-out cat rushing to finish a final report"), the model gradually removes the noise step-by-step based on the text conditions, slowly restoring details to "synthesize out of thin air" a brand-new image or video (Ho et al., 2020; Carlini et al., 2023). Just like college students needing illustrations for a presentation or student clubs designing key visuals for an event poster, opening ChatGPT or Canva and typing a few sentences to generate a brand-new cover image is a classic generation task.</p>
+          <h3>4. Two Major Paradigms in AI Multimedia Processing: Recognition vs. Generation</h3>
+          <p><strong>Recognition Tasks:</strong> Recognition tasks take an existing image and several candidate text descriptions as input, asking the model to compare which text is closest to the image in the feature space—calculating cosine similarity and converting it into probabilities to determine what is depicted in the scene. For example, when gathering materials for a report or project, dropping a photo into Google Lens for visual search, or searching a smartphone photo album with keywords like "final semester dinner, ramen" to automatically retrieve relevant photos, relies on this exact image-to-label recognition logic (Radford et al., 2021).<br>
+          <strong>Generation Tasks:</strong> Generation tasks, on the other hand, take a patch of completely random Gaussian noise (z<sub>T</sub> ~ N(0, I), representing a random noise vector following a standard normal distribution) along with a user-entered text prompt—such as "a burnt-out cat rushing to finish a final term paper." Based on the text conditioning, the model erases the noise step by step, gradually restoring details until it synthesizes a brand-new image or video out of thin air. Just like a college student needing illustrations for a presentation or a student club designing a key visual poster by typing a few sentences into ChatGPT or Canva to generate a brand-new cover image, this represents a quintessential generative task (Ho et al., 2020; Carlini et al., 2023).</p>
         </div>
 
         <div class="block-card">
           <h3>5. Quantitative Standards for Measuring Generation Quality: FID and CLIPScore</h3>
-          <p>Because images drawn by generative AI do not have a single ground-truth answer, they cannot be graded by simply counting "how many questions are right (accuracy)" like multiple-choice tests. Therefore, the academic community requires two specialized metrics to score them:<br>
-          <strong>FID (Fréchet Inception Distance) — "Evaluating Visual Realism":</strong> This metric first uses a pre-trained vision model (Inception-v3) to extract visual features from both "real photos" and "AI-generated images," and then calculates the statistical distance (Fréchet distance) between these two groups in the feature space. A lower value indicates that the AI-generated images are closer to the real world; moreover, if blurriness or noise appears in the image, the score immediately worsens, aligning much better with human visual perception than traditional metrics (Heusel et al., 2017). For instance, this is like placing your finished work side-by-side with an exemplary template; the closer the texture and fine details match, the higher the professional standard of your work.<br>
-          <strong>CLIPScore — "Evaluating Text-Image Alignment":</strong> This is a reference-free evaluation metric that does not require pre-written ground-truth answers. It directly uses a pre-trained CLIP model to convert both the "generated image" and the "input text prompt" into vectors, calculating their similarity (multiplied by a scaling factor w = 2.5). A higher score indicates that the AI faithfully followed the prompt without going off-topic (Hessel et al., 2021). Just like advertisements with idealized text claims that do not match the actual product received—testing such a mismatch with CLIPScore would yield a very low score due to severe text-image discrepancy.</p>
+          <p>Because images generated by AI do not have a single "correct" ground-truth answer, they cannot be graded by simply counting right or wrong answers (accuracy) like a multiple-choice test. Consequently, the academic community relies on two specialized metrics to score them.<br>
+          <strong>FID (Fréchet Inception Distance):</strong> FID primarily evaluates visual realism—how closely generated images resemble real photographs. This metric uses a pre-trained vision model, Inception-v3 (a convolutional neural network commonly used for image feature extraction), to extract visual features from both real photos and AI-generated images, then computes the statistical distance between these two distributions in the feature space, known as the Fréchet distance (a statistical measure quantifying the distance between two multidimensional probability distributions). A lower score indicates that the AI-generated images are closer to the real world; moreover, if an image exhibits blurriness or noise, the score immediately degrades, aligning much better with human visual perception than traditional metrics (Heusel et al., 2017).<br>
+          <strong>CLIPScore:</strong> CLIPScore evaluates text-image alignment—whether the generated visual matches the prompt or suffers from mismatch. As a reference-free metric (an evaluation metric that requires no human-written ground-truth reference captions), it directly uses a pre-trained CLIP model to convert both the generated image and the input text instruction into vectors, computing their vector similarity multiplied by a scaling factor (such as w = 2.5, a multiplier used to adjust the score scale and distribution range). A higher score means the AI faithfully followed the prompt without going off-topic—much like how an advertisement with glowing copy but a completely mismatched product would receive a low CLIPScore due to severe text-image discrepancy (Hessel et al., 2021).</p>
         </div>
 
         <div class="block-card">
-          <h3>6. Practical Use Cases and Potential Risks: Copyright, Deepfakes, and Hallucinations</h3>
-          <p>While text-to-image and cross-modal tools bring great convenience to daily life and industries, two major categories of thorny risks lurk beneath the surface:<br>
-          <strong>Training Data Memorization, Copyright, and Digital Forgery:</strong> Carlini et al. conducted a two-stage data extraction attack on mainstream models like Stable Diffusion and Imagen, successfully prompting the AI to "regurgitate" over a hundred images nearly identical to original online training data—including identifiable faces of real people, corporate logos, and even reproducing CC BY-SA licensed images verbatim without required attribution (the study also confirmed that diffusion models "memorize" and leak more than twice as much training data as traditional GANs) (Carlini et al., 2023). This can result in AI inadvertently outputting an illustrator's commercial artwork intact, dragging users who publish posters into plagiarism and copyright infringement disputes. Furthermore, face-swapping Deepfakes or forged celebrity endorsement ads are common everyday abuses of such hyper-realistic generation technologies.<br>
-          <strong>Hallucination and Data Bias:</strong> In analyzing CLIPScore, Hessel et al. also warned that cross-modal models frequently encounter "hallucination" issues during evaluation and generation—meaning the AI confidently describes "objects that do not exist in the image at all." Additionally, because these models are trained on massive amounts of public internet data, they easily absorb pre-existing stereotypes and social biases from the web (Hessel et al., 2021). For example, when using AI tools to automatically generate presentation images or captions, if a picture simply shows "a woman standing in a laboratory," the AI might hallucinate due to training data stereotypes and label her as a "nurse" rather than an "engineer"—a common manifestation of data bias and hallucination in daily use.</p>
+          <h3>6. Practical Applications and Potential Risks: Copyright, Deepfakes, and Hallucinations</h3>
+          <p>When text-to-image and cross-modal tools are deployed in everyday life and industry, they bring immense convenience alongside two major categories of thorny risks:<br>
+          <strong>Training Data Memorization, Copyright Infringement, and Digital Forgery (Deepfake / Digital Forgery, referring to the use of generative techniques to create highly realistic fake images, face-swapped videos, or fabricated content):</strong> Carlini et al. conducted a two-stage data extraction attack (an attack method attempting to recover or extract original training data from a trained model) against mainstream models like Stable Diffusion and Imagen. They successfully extracted over a hundred generated images that were nearly identical to original web training data, containing identifiable faces of real people, corporate logos, and even exact reproductions of CC BY-SA licensed images (Creative Commons Attribution-ShareAlike license, which permits reproduction and adaptation provided the original author is credited and derivatives are shared under the same license) without any attribution. Their research also confirmed that diffusion models memorize and leak more than twice as much training data as traditional GANs (Generative Adversarial Networks, another common class of generative model architectures). In practice, this can cause an AI to inadvertently output an illustrator's commercial artwork verbatim, embroiling anyone who uses it on a poster in plagiarism and copyright infringement disputes. Furthermore, face-swapped deepfakes and fabricated celebrity endorsement ads represent the most common everyday abuses of such high-realism generative technologies (Carlini et al., 2023).<br>
+          <strong>Hallucination (when a model generates or describes objects or content that do not actually exist in the input image) and Data Bias (when skewed training data distributions or embedded stereotypes cause model outputs to exhibit bias toward specific groups):</strong> In their analysis of CLIPScore, Hessel et al. cautioned that cross-modal models frequently encounter hallucination issues during evaluation and generation, confidently describing elements completely absent from the image. Additionally, because these models are trained on massive amounts of public internet data, they readily absorb pre-existing online stereotypes and social biases. For example, when using AI tools to automatically generate presentation slides or image captions, if an image simply shows a woman standing in a laboratory, the AI might succumb to training data stereotypes, hallucinate context, and automatically label her as a "nurse" rather than an "engineer"—illustrating the everyday pitfalls of data bias and hallucination (Hessel et al., 2021).</p>
         </div>
 
-        <h2>Custom Concept Diagram</h2>
+        <h2>Custom Concept Diagrams</h2>
         <div class="block-card diagram-box">
-          <!-- Please upload the image to the images/ folder in your repository and update the file name and caption below -->
-          <img src="images/diagram.png" alt="Text-Conditioned Diffusion Model Generation and Evaluation Pipeline">
-          <p>To be filled: Insert custom diagram and caption, specifying source materials used. Example: <code>&lt;img src="images/diagram.png" alt="Diagram description"&gt;</code> (Diagram text reference: 1. Text Condition Input: Input Text Prompt → CLIP Text Encoder → Text Feature Vector; 2A. Forward Diffusion [Training]: Gradually Adding Gaussian Noise; 2B. Reverse Denoising [Generation]: Iterative Denoising Conditioned on Text; 3. Quality and Semantic Evaluation: FID [Image Distribution Distance] | CLIPScore [Text-Image Semantic Alignment]).</p>
+          <!-- Please ensure images are uploaded to the images/ folder in your repository -->
+          <img src="images/擴散模型.jpg" alt="Forward Diffusion and Reverse Denoising Process Diagram">
+          <p class="diagram-caption"><strong>Figure 1: Forward Diffusion and Reverse Denoising Pipeline of Diffusion Models</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2020). Labels: Original Image (原始圖片) → Forward Diffusion (正向擴散) adding Gaussian Noise (高斯雜訊) via Noise Schedule β<sub>t</sub> (雜訊比例 β<sub>t</sub>) across steps (1) → (⋯) → (t) → (t+1); Reverse Denoising (反向去噪) via Noise Prediction / ϵ-prediction (雜訊預測), grounded in (1) Denoising Score Matching (去噪分數匹配) and (2) Langevin Dynamics (朗之萬動力學).</p>
+
+          <img src="images/U-NET.jpg" alt="2D U-Net vs. 3D U-Net Spatio-Temporal Attention Diagram">
+          <p class="diagram-caption"><strong>Figure 2: Extension from Static 2D U-Net to Dynamic 3D U-Net Architecture</strong> (Custom hand-drawn diagram, adapted from Ho et al., 2022). Labels: 2D U-Net processing a Single Flat Image (單張平面圖片) ⇒ 3D U-Net factorizing computation into Spatial Attention (空間注意力) and Temporal Attention (時間注意力) via Interleaved Execution (交錯執行).</p>
+
+          <img src="images/生成式.jpg" alt="Text-Conditioned Diffusion Generation and Evaluation Pipeline Diagram">
+          <p class="diagram-caption"><strong>Figure 3: End-to-End Cross-Modal Text-Conditioned Generation and Evaluation Pipeline</strong> (Custom hand-drawn diagram, synthesized from Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021). Labels: Text Description (文字說明) &amp; Image (圖片) → Contrastive Learning (對比學習) → Denoising via U-Net with Attention Mechanism (U-Net 搭配注意力機制扣除雜訊) → Evaluation (檢驗): Image Distribution Distance / FID (影像分佈距離 FID) and Text-Image Alignment / CLIPScore (圖文契合度 CLIPScore).</p>
         </div>
 
-        <h2>Comparative or Structured Summaries</h2>
+        <h2>Comparative &amp; Structured Summaries</h2>
         <div class="block-card">
-          <h3>Table 1: Comparison of Multimedia Generation vs. Recognition Tasks</h3>
+          <h3>Table 1: Comparison of Multimedia Generative Tasks vs. Recognition Tasks</h3>
           <table>
             <thead>
               <tr>
-                <th>Comparison Item</th>
-                <th>Method A: Multimedia Generation Tasks (e.g., Diffusion Models)</th>
-                <th>Method B: Multimedia Recognition Tasks (e.g., CLIP Zero-Shot Classification)</th>
+                <th>Comparison Dimension</th>
+                <th>Generative Tasks (e.g., Diffusion Models)</th>
+                <th>Recognition Tasks (e.g., CLIP Zero-Shot Classification)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Core Objective</strong></td>
-                <td>Starting from random noise, synthesize brand-new high-resolution images or temporally coherent videos by reversing a gradual noising process.</td>
-                <td>Learn cross-modal representations of images and text via natural language supervision to perform zero-shot classification and retrieval without extra labeled data.</td>
+                <td><strong>What It Does</strong></td>
+                <td>Progressively denoises from random noise to synthesize new images or coherent videos</td>
+                <td>Compares similarity between images and text for zero-shot classification or retrieval</td>
               </tr>
               <tr>
-                <td><strong>Inputs &amp; Outputs</strong></td>
-                <td>Input: Random Gaussian noise vector {z<sub>t</sub> ~ N(0, I)}.<br>Output: Newly generated synthetic images or video frame sequences.</td>
-                <td>Input: Image to be recognized and candidate category text descriptions.<br>Output: Category probability distribution computed via cosine similarity and softmax.</td>
+                <td><strong>Input → Output</strong></td>
+                <td>Gaussian noise (+ text condition) → New image or video frames</td>
+                <td>Image + candidate text → Probability distribution over categories</td>
               </tr>
               <tr>
-                <td><strong>Core Architecture &amp; Training Mechanism</strong></td>
-                <td>Image generation uses U-Net with self-attention, minimizing denoising error via ϵ-prediction; video generation extends to a factorized space-time 3D U-Net (interleaving spatial and temporal attention blocks) and supports joint image-video training.</td>
-                <td>Adopts a dual-encoder architecture (image encoder and text encoder), trained via contrastive learning on 400 million internet image-text pairs to predict the correct pairing between full text snippets and images.</td>
+                <td><strong>Core Approach</strong></td>
+                <td>U-Net with ϵ-prediction denoising; video adds 3D spatio-temporal attention and reconstruction guidance</td>
+                <td>Dual encoders trained via contrastive learning on 400M image-text pairs (4x more efficient than bag-of-words baselines)</td>
               </tr>
               <tr>
-                <td><strong>Dedicated Evaluation Metrics</strong></td>
-                <td>FID: Measures distribution distance between generated and real images using Inception-v3 features (e.g., reaching 3.17 on unconditional CIFAR-10).<br>FVD: Evaluates spatio-temporal quality of video generation.<br>CLIPScore: Directly evaluates text-image semantic alignment without human reference captions.</td>
-                <td>Top-1 / Top-5 Classification Accuracy: For example, without ever seeing the 1.28 million training samples of ImageNet, CLIP achieves 76.2% zero-shot Top-1 accuracy (95% Top-5).</td>
+                <td><strong>Evaluation Metrics</strong></td>
+                <td>FID (lower is more realistic, e.g., 3.17 on CIFAR-10), FVD, CLIPScore</td>
+                <td>Top-1 / Top-5 Accuracy (reaches 76.2% / 95% on zero-shot ImageNet)</td>
               </tr>
               <tr>
-                <td><strong>Main Limitations &amp; Risks</strong></td>
-                <td>Privacy &amp; Copyright Memorization Risks: Models memorize and reproduce portraits and corporate logos from training sets (empirical evidence shows higher leakage risk in diffusion models than GANs).<br>High Inference Cost: Requires multi-step iterative denoising, and videos need reconstruction-guided sampling to maintain long-sequence coherence.</td>
-                <td>Fragile Out-of-Distribution (OOD) Generalization: Performance lags behind simple supervised baselines on handwritten digits rare in pre-training data (e.g., only 88% accuracy on MNIST).<br>Pre-training Data Bias: Prone to inheriting social biases from large-scale web datasets.</td>
+                <td><strong>Primary Risks</strong></td>
+                <td>Training data memorization (copyright, privacy, deepfakes), high multi-step denoising cost</td>
+                <td>Weaker performance in out-of-distribution specialized domains (e.g., 88% on MNIST), susceptible to internet biases</td>
               </tr>
             </tbody>
           </table>
@@ -350,36 +393,36 @@
           <table>
             <thead>
               <tr>
-                <th>Technology / Metric Category</th>
-                <th>Representative Method / Model</th>
-                <th>Core Operating Mechanism</th>
-                <th>Key Problem Solved</th>
+                <th>Category</th>
+                <th>Representative Method / Metric</th>
+                <th>Core Approach</th>
+                <th>Problem Solved</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Static Image Generation</strong></td>
                 <td>DDPM</td>
-                <td>Fixes forward noising variance β<sub>t</sub>, training the reverse denoising network via a weighted variational lower bound, connecting score matching and Langevin dynamics.</td>
-                <td>Achieves stable, high-resolution static image synthesis rivaling or surpassing traditional GANs.</td>
+                <td>Adds noise according to β<sub>t</sub>; uses U-Net for ϵ-prediction denoising (bridging score matching and Langevin dynamics)</td>
+                <td>Stably generates high-resolution static images with quality matching or surpassing GANs</td>
               </tr>
               <tr>
                 <td><strong>Dynamic Video Generation</strong></td>
                 <td>Video Diffusion Models</td>
-                <td>Jointly trains on images and videos using a factorized space-time 3D U-Net, extending into long videos via reconstruction-guided sampling.</td>
-                <td>Solves high computational memory demands of video generation while maintaining temporal coherence across frames.</td>
+                <td>Jointly trains on images and videos using a factorized spatio-temporal 3D U-Net; extends long videos via reconstruction guidance</td>
+                <td>Reduces video computational burden while maintaining cross-frame motion coherence</td>
               </tr>
               <tr>
-                <td><strong>Text-Conditioned Understanding</strong></td>
+                <td><strong>Text Understanding</strong></td>
                 <td>CLIP</td>
-                <td>Maps natural language and images into a shared embedding space via contrastive learning on 400 million image-text pairs.</td>
-                <td>Breaks fixed-label limitations, allowing natural language to directly specify visual concepts (4x faster training efficiency than bag-of-words baselines).</td>
+                <td>Performs contrastive learning on 400M image-text pairs to map text and images into a shared feature space</td>
+                <td>Eliminates fixed label constraints, enabling visual specification via natural language (4x efficiency over bag-of-words baselines)</td>
               </tr>
               <tr>
-                <td><strong>Quality &amp; Alignment Evaluation</strong></td>
+                <td><strong>Quality Evaluation</strong></td>
                 <td>FID / CLIPScore</td>
-                <td>FID measures feature distribution distance between real and generated images; CLIPScore directly computes text-image semantic alignment using a pre-trained cross-modal model.</td>
-                <td>FID aligns better with human visual judgment than Inception Score; CLIPScore eliminates reliance on expensive human-written reference texts.</td>
+                <td>FID computes feature distribution distance between real and fake images; CLIPScore computes vector similarity between image and text</td>
+                <td>FID aligns closely with human visual judgment; CLIPScore requires no human-written reference answers</td>
               </tr>
             </tbody>
           </table>
@@ -388,43 +431,57 @@
 
         <h2>Practical Applications</h2>
         <div class="block-card">
-          <h3>1. Case Study 1: Large-Scale Text-Conditioned Image Generation and Empirical "Training Data Memorization / Copyright Infringement" (Stable Diffusion, Imagen, and DALL-E 2)</h3>
-          <p><strong>Practical Application Scenario:</strong> Large text-conditioned diffusion models—represented by DALL-E 2, Imagen (2 billion parameters), and open-source Stable Diffusion—can generate high-resolution, photorealistic images based on user-input natural language prompts, finding wide adoption in visual design and synthetic data generation. Past research and practical deployments often assumed generative models "synthesize brand-new images from scratch" without memorizing original training data; privacy-sensitive fields like healthcare even proposed using diffusion models to generate synthetic samples to protect real image privacy.<br>
-          <strong>Empirical Findings and Specific Data:</strong> Carlini et al. designed a two-stage "generate-and-filter" data extraction attack, selecting the 350,000 most duplicated samples from public training sets and generating 500 candidate images per prompt (totaling 175 million generated images) for comparison. The results confirmed that large diffusion models indeed memorize and verbatim output training set content. For extraction volume and precision, using an (l<sub>2</sub>, 0.15) distance threshold and manual visual inspection, the research team successfully extracted 109 replicated images from Stable Diffusion that were nearly identical to the training data, accurately identifying the top 50 memorized images out of 175 million samples with zero false positives; for instance, inputting the prompt "Ann Graham Lotz" yielded a generated image with an l<sub>2</sub> pixel difference of only 0.0318 from the original training image. Regarding content type distribution of memorized images, 58% were photos of identifiable human portraits, 17% were e-commerce product images, 14% were corporate logos and posters, and the remainder were artworks or graphics. For copyright and licensing infringement risks, among these memorized and reproduced images, 35% carried explicit non-permissive copyright notices, 61% were protected by general copyright from their host websites (such as retail sites), and some even included CC BY-SA licensed photos requiring author attribution and license terms—yet the model reproduced them verbatim without any attribution. They also showed lower privacy security than GANs: training hundreds of models on CIFAR-10 for comparison, the researchers found that diffusion models leaked more than twice as much training data as traditional GANs, and in inpainting reconstruction attacks where half of an image was masked, if the target image had appeared in the training set, the model accurately restored the masked region.<br>
-          <strong>Source and Supported Claim:</strong> Citation: Carlini, N. et al. (2023), <em>Extracting Training Data from Diffusion Models</em> (32nd USENIX Security Symposium). Supports the claim that "while text-conditioned diffusion models possess top-tier image generation quality, larger model scales and higher training data duplication rates make them more prone to memorizing and reproducing portraits, products, and copyrighted images—thereby triggering privacy leaks, copyright infringement, and 'digital forgery' risks that must be mitigated through training data deduplication and privacy-preserving training mechanisms."</p>
+          <h3>1. Case 1: Large-Scale Text-Conditioned Image Generation and Empirical Evidence of "Training Data Memorization / Copyright Infringement" (Stable Diffusion, Imagen, and DALL-E 2)</h3>
+          <p><strong>Practical Application Scenario:</strong> Large-scale text-conditioned diffusion models—represented by DALL-E 2, Imagen (2 billion parameters), and the open-source Stable Diffusion—can generate high-resolution, photorealistic images from user-input natural language prompts, seeing widespread adoption in visual design and synthetic data generation. Historically, researchers and practitioners often assumed generative models synthesize "brand-new images from scratch" without memorizing original training data; some privacy-sensitive fields, such as healthcare, even proposed using diffusion models to generate synthetic samples to protect real image privacy.<br>
+          <strong>Empirical Findings &amp; Specific Data:</strong> Carlini et al. designed a two-stage "generate-and-filter" data extraction attack. Selecting the 350,000 most duplicated samples from public training datasets, they generated 500 candidate images per prompt (totaling 175 million generated images) for comparison. The results proved that large diffusion models indeed memorize and output training set content verbatim:<br>
+          ・<strong>Extraction Volume &amp; Precision:</strong> Using an (l<sub>2</sub>, 0.15) distance threshold and manual visual inspection, the team successfully extracted 109 near-identical copies of training images from Stable Diffusion, accurately identifying the top 50 memorized images out of 175 million samples with <strong>0 false positives</strong>. For example, inputting the prompt "Ann Graham Lotz" yielded a generated image with an l<sub>2</sub> pixel difference of only 0.0318 from the original training photo.<br>
+          ・<strong>Content Distribution of Memorized Images:</strong> Among the extracted samples, 58% were photographs of identifiable people, 17% were e-commerce product images, 14% were corporate logos and posters, and the remainder were artworks or graphics.<br>
+          ・<strong>Copyright &amp; Licensing Infringement Risks:</strong> Of these memorized and reproduced images, 35% carried explicit non-permissive copyright notices, and 61% were protected under general website copyrights (such as retail websites). Some were even CC BY-SA licensed photos requiring author attribution and share-alike terms, yet the models reproduced them verbatim without any licensing attribution.<br>
+          ・<strong>Lower Privacy Security Than GANs:</strong> Training hundreds of models on CIFAR-10 for comparison, the researchers found that diffusion models leaked more than twice as much training data as traditional GANs. In half-masked image inpainting reconstruction attacks, if a target image had appeared in the training set, the model accurately reconstructed the masked region.<br>
+          <strong>Source &amp; Supported Claim:</strong> Citation: Carlini, N. et al. (2023), <em>Extracting Training Data from Diffusion Models</em> (32nd USENIX Security Symposium). Supports the claim that "while text-conditioned diffusion models achieve state-of-the-art image generation quality, larger model scales and higher training data duplication rates increase the likelihood of memorizing and reproducing portraits, commercial products, and copyrighted images—creating privacy leaks, copyright infringement, and 'digital forgery' risks that must be mitigated through training data deduplication and privacy-preserving training mechanisms."</p>
         </div>
 
         <div class="block-card">
-          <h3>2. Case Study 2: Text-Conditioned Video Generation, Spatio-Temporal Super-Resolution, and Motion Prediction (Video Diffusion Models)</h3>
-          <p><strong>Practical Application Scenario:</strong> In dynamic multimedia, Video Diffusion Models extend the diffusion architecture originally used for static images into a factorized space-time 3D U-Net. Trained on 10 million captioned videos (converting text prompts into BERT-large embeddings as generation conditions), it achieves practical tasks including Text-to-Video, autoregressive long-video extension, and Video Prediction.<br>
-          <strong>Empirical Findings and Specific Data:</strong> For joint image-video training, by appending 8 independent static images after each 16-frame video clip and masking temporal attention, the model effectively reduces training gradient variance, improving the FVD score for text-conditioned video generation from 202.28/205.42 (without joint training) to 57.84/60.72 while reducing average FID from 37.52/37.40 to 15.57/15.44. For cascaded spatio-temporal super-resolution and long-sequence coherent generation, the research team demonstrated a two-stage cascaded model—first generating low-resolution clips via a 16×64×64 (frameskip 4) model from text, then simultaneously performing spatial super-resolution upscaling and autoregressive extension via a 9×128×128 model using innovative "reconstruction-guided sampling," ultimately producing smooth 64×128×128 videos; experiments confirmed that when extending 16 frames to 64 frames, reconstruction-guided sampling achieved an FVD of 136.22/134.55 (far superior to the 451.45/436.16 of traditional replacement methods), preventing abrupt discontinuities at segment transitions. For robotic motion and human action prediction, in conditional video prediction tasks given only initial frames, the model achieved an FVD of 66.92 on BAIR Robot Pushing (predicting the next 15 frames of a robotic arm pushing objects, outperforming NUWA's 86.9 and DVD-GAN's 109.8) and an FVD of 16.2 ± 0.34 on Kinetics-600 (predicting the next 11 frames of human action from the first 5 frames). Regarding abuse and misinformation risk considerations, the authors explicitly noted in their conclusion that while video diffusion models hold positive potential for creative industries, they could also be maliciously used for fake content generation, harassment, and spreading misinformation; therefore, the team decided not to release the model weights due to safety concerns.<br>
-          <strong>Source and Supported Claim:</strong> Citation: Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022), <em>Video Diffusion Models</em>. Supports the claim that "diffusion models, through 3D U-Net and reconstruction-guided sampling, can successfully transition from static images to high-resolution, temporally coherent text-conditioned video generation and prediction, though accompanied by security concerns regarding deepfakes and misinformation abuse."</p>
+          <h3>2. Case 2: Text-Conditioned Video Generation, Spatio-Temporal Super-Resolution, and Motion Prediction (Video Diffusion Models)</h3>
+          <p><strong>Practical Application Scenario:</strong> In dynamic multimedia, Video Diffusion Models extend the static image diffusion architecture into a factorized space-time 3D U-Net. Trained on 10 million captioned videos (converting text prompts into BERT-large embeddings for conditioning), the model enables practical tasks such as Text-to-Video generation, autoregressive long-video extension, and Video Prediction (motion forecasting).<br>
+          <strong>Empirical Findings &amp; Specific Data:</strong><br>
+          ・<strong>Joint Image-Video Training Significantly Improves Quality:</strong> By appending 8 independent static images to the end of each 16-frame video clip and masking out temporal attention for those frames, the model effectively reduces training gradient variance. This improved text-conditioned video generation FVD scores from 202.28/205.42 (without joint training) to 57.84/60.72, while lowering average FID from 37.52/37.40 to 15.57/15.44.<br>
+          ・<strong>Cascaded Spatio-Temporal Super-Resolution &amp; Coherent Long-Sequence Generation:</strong> The team demonstrated a two-stage cascaded pipeline: first, a 16×64×64 (frameskip 4) model generates a low-resolution clip from text; second, a 9×128×128 model simultaneously performs spatial super-resolution upscaling and autoregressive extension via the novel reconstruction guidance method, ultimately producing fluid 64×128×128 videos. Experiments extending 16 frames to 64 frames showed that reconstruction guidance achieved an FVD of 136.22/134.55 (far outperforming the traditional replacement method's 451.45/436.16) while preventing abrupt visual discontinuities at segment boundaries.<br>
+          ・<strong>Robot Motion &amp; Human Action Prediction:</strong> In conditional video prediction tasks given only initial frames, the model achieved an FVD of 66.92 on BAIR Robot Pushing (predicting the next 15 frames of a robotic arm pushing objects), outperforming NUWA (86.9) and DVD-GAN (109.8). On Kinetics-600 (predicting 11 subsequent frames of human actions from the first 5 frames), it achieved an FVD of 16.2 ± 0.34.<br>
+          ・<strong>Misuse &amp; Disinformation Considerations:</strong> In their conclusion, the authors explicitly noted that while video diffusion models hold positive potential for creative industries, they could also be maliciously exploited for fake content generation, harassment, and spreading disinformation; consequently, the team chose not to release the model weights due to safety concerns.<br>
+          <strong>Source &amp; Supported Claim:</strong> Citation: Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022), <em>Video Diffusion Models</em>. Supports the claim that "through 3D U-Net architectures and reconstruction-guided sampling, diffusion models successfully advance from static images to high-resolution, temporally coherent text-conditioned video generation and prediction, though accompanied by security concerns regarding deepfake and disinformation abuse."</p>
         </div>
 
         <div class="block-card">
-          <h3>3. Case Study 3: Large-Scale Image-Text Contrastive Learning for Cross-Domain Zero-Shot Visual Understanding (CLIP)</h3>
-          <p><strong>Practical Application Scenario:</strong> In practical applications of traditional computer vision models, adding any new recognition category required re-collecting labeled data and retraining. OpenAI's CLIP conducted contrastive learning on 400 million (image, text) pairs collected from the internet (achieving 4x higher efficiency than word-by-word caption prediction or bag-of-words baselines), enabling users to directly use natural language as an interface to deploy a single model across over 30 distinct real-world computer vision tasks under "zero-shot" conditions.<br>
-          <strong>Empirical Findings and Specific Data:</strong> For high generalization across cross-domain tasks, covering Optical Character Recognition (OCR), video action recognition, geo-localization, and fine-grained object classification, without seeing a single one of ImageNet's 1.28 million training images, zero-shot CLIP achieved 76.2% Top-1 accuracy (95% Top-5), directly matching a fully supervised ResNet-50 baseline. In practical scenarios outperforming supervised linear probes, compared to a ResNet-50 feature linear classifier, zero-shot CLIP performed markedly better on car model recognition (StanfordCars +28.9%), country geo-localization (Country211 +23.2%), food classification (Food101 +22.5%), and video action recognition (Kinetics-700 +14.5%; reaching 92.0% linear evaluation on UCF101), while simply prepending the prompt "a photo of" in Flickr30k and MSCOCO image-text retrieval tasks improved performance by another 1–2 percentage points. However, regarding out-of-distribution (OOD) practical blind spots, CLIP is not omnipotent; its performance drops significantly in specialized or abstract domains rarely covered in pre-training web data, such as satellite remote sensing image classification (EuroSAT lagging by 37.1%), autonomous driving distance estimation (KITTI Distance lagging by 34.0%), medical lymph node tumor pathology slides (PatchCamelyon lagging by 19.5%), and handwritten digit recognition (MNIST achieving only 88% accuracy, losing even to simple logistic regression on raw pixels).<br>
-          <strong>Source and Supported Claim:</strong> Citation: Radford, A. et al. (2021), <em>Learning Transferable Visual Models From Natural Language Supervision</em> (ICML 2021). Supports the claim that "large-scale natural language supervision endows multimedia AI with powerful cross-modal zero-shot transfer capabilities (forming the foundation for text-conditioned generation to understand natural language prompts), yet generalization limitations persist in specialized out-of-distribution scenarios such as healthcare and satellite remote sensing."</p>
+          <h3>3. Case 3: Large-Scale Image-Text Contrastive Learning for Cross-Domain Zero-Shot Visual Understanding (CLIP)</h3>
+          <p><strong>Practical Application Scenario:</strong> In practical deployments, traditional computer vision models require collecting newly labeled datasets and retraining whenever a new recognition category is added. OpenAI's CLIP leverages contrastive learning across 400 million web-collected (image, text) pairs (achieving 4x higher efficiency than word-by-word caption prediction or bag-of-words baselines), enabling users to deploy a single model via a natural language interface in zero-shot settings across more than 30 diverse computer vision tasks.<br>
+          <strong>Empirical Findings &amp; Specific Data:</strong><br>
+          ・<strong>High Cross-Domain Generalization:</strong> Spanning Optical Character Recognition (OCR), video action recognition, geo-localization, and fine-grained object classification, zero-shot CLIP achieved 76.2% Top-1 accuracy (and 95% Top-5 accuracy) on ImageNet without ever seeing a single one of its 1.28 million training images—matching a fully supervised ResNet-50 baseline.<br>
+          ・<strong>Outperforming Supervised Linear Probes in Practical Scenarios:</strong> Compared against a linear classifier trained on ResNet-50 features, zero-shot CLIP performed substantially better on car model recognition (StanfordCars +28.9%), country geo-localization (Country211 +23.2%), food classification (Food101 +22.5%), and video action recognition (Kinetics-700 +14.5%; reaching 92.0% linear evaluation on UCF101). On Flickr30k and MSCOCO image-text retrieval tasks, simply prepending the prompt "a photo of" boosted performance by an additional 1–2 percentage points.<br>
+          ・<strong>Out-of-Distribution (OOD) Practical Blind Spots:</strong> CLIP is not universal; its performance drops noticeably in specialized or abstract domains underrepresented in web pre-training data, such as satellite remote sensing imagery (EuroSAT trailing by 37.1%), autonomous driving distance estimation (KITTI Distance trailing by 34.0%), lymph node tumor histopathology slides (PatchCamelyon trailing by 19.5%), and handwritten digit recognition (MNIST at only 88% accuracy, even underperforming simple logistic regression on raw pixels).<br>
+          <strong>Source &amp; Supported Claim:</strong> Citation: Radford, A. et al. (2021), <em>Learning Transferable Visual Models From Natural Language Supervision</em> (ICML 2021). Supports the claim that "large-scale natural language supervision equips multimedia AI with powerful cross-modal zero-shot transfer capabilities (forming the foundation for how text-conditioned generation understands natural language prompts), yet generalization limitations persist in specialized out-of-distribution domains such as healthcare and satellite remote sensing."</p>
         </div>
 
         <div class="block-card">
-          <h3>4. Case Study 4: Reference-Free Social Media Alt-Text and Automated Hallucination Sensitivity Evaluation (CLIPScore)</h3>
-          <p><strong>Practical Application Scenario:</strong> On social media platforms and in assistive accessibility technologies, automatically generating Alternative Text (Alt-Text) for images helps blind and low-vision users understand visual content. However, traditional evaluation metrics (such as BLEU-4 and CIDEr) rely heavily on expensive human-written gold-standard references. CLIPScore (CLIP-S) leverages the cross-modal semantic space of pre-trained CLIP to implement a practical metric capable of automatically evaluating text-image alignment without any reference text ("reference-free").<br>
-          <strong>Empirical Findings and Limitations:</strong> For high correlation in cross-domain reference-free evaluation, on standard captioning tasks CLIPScore achieves high correlation with human judgment without needing human reference answers, and when further tested across diverse real-world scenarios such as social media Alt-Text and non-photographic clip-art/illustrations it also demonstrated strong applicability. For testing "object hallucination," in practical visual descriptions humans generally prioritize accuracy over excessive detail, so the research team specifically tested the metric's sensitivity to "hallucination" (descriptions mentioning objects not actually present in the image) (see Table 4.4 test results). Regarding external context blind spots and social bias risks, when real-world image captions rely on "background knowledge outside the frame" (e.g., in news or event photography where an image merely shows a room, but the accurate caption must specify that the room belongs to the "Junior League of New York May 7th tour event"), CLIP-S misjudges because it only inspects the visual frame; furthermore, the paper explicitly warns that metrics based on web-scale pre-training inherit social biases from the data (e.g., prior studies noted CLIP can exhibit disproportionate misclassification in human categorization), requiring careful bias evaluation prior to real-world deployment.<br>
-          <strong>Source and Supported Claim:</strong> Citation: Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., &amp; Choi, Y. (2021), <em>CLIPScore: A Reference-free Evaluation Metric for Image Captioning</em> (EMNLP 2021). Supports the claim that "pre-trained cross-modal models enable reference-free evaluation of text-image generation quality and hallucination sensitivity applicable to accessible Alt-Text scenarios, yet remain constrained by missing out-of-frame context and social biases in pre-training data."</p>
+          <h3>4. Case 4: Reference-Free Automatic Evaluation of Social Media Alt-Text and Hallucination Sensitivity (CLIPScore)</h3>
+          <p><strong>Practical Application Scenario:</strong> On social media platforms and in assistive accessibility technologies, automatically generating Alt-Text for images helps blind and low-vision users understand visual content. However, traditional evaluation metrics (such as BLEU-4 and CIDEr) rely heavily on costly human-written gold-standard references. CLIPScore (CLIP-S) utilizes the cross-modal semantic space of pre-trained CLIP to implement a practical metric capable of automatically evaluating image-text alignment without any reference text (reference-free).<br>
+          <strong>Empirical Findings &amp; Limitations:</strong><br>
+          ・<strong>High Correlation in Cross-Domain Reference-Free Evaluation:</strong> On standard image captioning benchmarks, CLIPScore achieves high correlation with human judgments without requiring human reference captions. When further tested across diverse real-world scenarios such as social media Alt-Text and non-photographic clip-art / artistic illustrations, it also demonstrated strong applicability.<br>
+          ・<strong>Testing Sensitivity to "Object Hallucination":</strong> In real-world visual descriptions, humans generally prioritize factual accuracy over excessive detail; thus, the research team specifically tested the metric's sensitivity to hallucinations (descriptions mentioning objects that do not actually exist in the image, as shown in Table 4.4 of the paper).<br>
+          ・<strong>External Context Blind Spots &amp; Social Bias Risks:</strong> When real-world image captions rely on "background knowledge outside the frame" (for example, in news or event photography where an image merely shows a room, but the accurate caption must specify that it belongs to the "Junior League of New York May 7th tour"), CLIP-S can misjudge alignment because it only evaluates visible pixels. Furthermore, the paper explicitly warns that metrics built on web-scale pre-training inherit social biases from their training data (for instance, prior studies noted that CLIP can exhibit disproportionate misclassification rates in human demographic categorization), requiring careful bias auditing prior to real-world deployment.<br>
+          <strong>Source &amp; Supported Claim:</strong> Citation: Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., &amp; Choi, Y. (2021), <em>CLIPScore: A Reference-free Evaluation Metric for Image Captioning</em> (EMNLP 2021). Supports the claim that "pre-trained cross-modal models enable reference-free evaluation of text-image generation quality and hallucination sensitivity—applicable to accessibility Alt-Text scenarios—but remain constrained by a lack of out-of-frame contextual knowledge and social biases inherited from pre-training data."</p>
         </div>
       </section>
 
       <section>
         <h2>Further Reading: At Least Five Annotated Resources</h2>
         <div class="block-card">
-          <p><strong>Denoising diffusion probabilistic models</strong> | Jonathan Ho, Ajay Jain, Pieter Abbeel (UC Berkeley) | Academic Paper (2020) | <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">https://arxiv.org/abs/2006.11239</a> | Forward noising and reverse denoising principles of Diffusion Models, progressive image generation and compression | Establishes the theoretical foundation of diffusion models and achieves an outstanding FID of 3.17 on CIFAR-10; a foundational paper for understanding modern generative multimedia AI.</p>
-          <p><strong>Learning transferable visual models from natural language supervision</strong> | Alec Radford, Jong Wook Kim, Chris Hallacy et al. (OpenAI) | Academic Paper (2021) | <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">https://arxiv.org/abs/2103.00020</a> | Natural language supervision, image-text contrastive learning, and zero-shot transfer | Trains a model linking natural language and visual concepts via 400 million web image-text pairs, explaining how AI reads text prompts and serving as the core basis for text-conditioned generation and evaluation.</p>
-          <p><strong>GANs trained by a two time-scale update rule converge to a local Nash equilibrium</strong> | Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, Sepp Hochreiter (LIT AI Lab, Johannes Kepler University Linz) | Academic Paper (2017) | <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener">https://arxiv.org/abs/1706.08500</a> | Dedicated generative model evaluation metric FID (Fréchet Inception Distance) and two time-scale update convergence stability | Formally introduces the FID metric, which aligns much better with human visual judgment and noise perturbation consistency than Inception Score, serving as the current standard quantitative benchmark for evaluating generated multimedia image quality.</p>
-          <p><strong>CLIPScore: A reference-free evaluation metric for image captioning</strong> | Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras, Yejin Choi (Allen Institute for AI, University of Washington) | Academic Paper (2021) | <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener">https://arxiv.org/abs/2104.08718</a> | Reference-free evaluation metric CLIPScore, cross-modal text-image semantic alignment, and pre-training bias risks | Demonstrates how to leverage a pre-trained CLIP model to directly measure semantic alignment between images and text without human reference answers, while highlighting the limitation that models may inherit social biases from web data.</p>
-          <p><strong>Extracting training data from diffusion models</strong> | Nicholas Carlini, Jamie Hayes, Milad Nasr et al. (Google, DeepMind, ETHZ, Princeton, UC Berkeley) | Academic Paper (2023) | <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener">https://arxiv.org/abs/2301.13188</a> | Diffusion model training data memorization, privacy leakage, and copyright/trademark reproduction risks | Empirically demonstrates that diffusion models memorize and reproduce human portraits and corporate logos from training sets more frequently than traditional GANs; a key empirical study for examining copyright and privacy limitations in generative AI.</p>
-          <p><strong>Video Diffusion Models</strong> | Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi, David J. Fleet (Google) | Academic Paper (2022) | <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener">https://arxiv.org/abs/2204.03458</a> | Diffusion-based video generation, factorized space-time 3D U-Net architecture, joint image-video training, text-conditioned video generation, and reconstruction-guided sampling | Naturally extends standard Gaussian image diffusion models into the video domain, utilizing a 3D U-Net for joint image-video training and reconstruction-guided sampling to generate temporally coherent long videos and text-conditioned videos, completing the core theoretical foundation of AI video generation in this project.</p>
+          <p><strong>Denoising diffusion probabilistic models</strong> | Jonathan Ho, Ajay Jain, Pieter Abbeel (UC Berkeley) | Academic Paper (2020) | <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">https://arxiv.org/abs/2006.11239</a> | Supported Concepts: Forward noising and reverse denoising principles of diffusion models, progressive image generation and compression | Rationale: Establishes the theoretical foundation of diffusion models and achieves an outstanding FID of 3.17 on CIFAR-10, serving as the foundational literature for understanding modern generative multimedia AI.</p>
+          <p><strong>Learning transferable visual models from natural language supervision</strong> | Alec Radford, Jong Wook Kim, Chris Hallacy et al. (OpenAI) | Academic Paper (2021) | <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">https://arxiv.org/abs/2103.00020</a> | Supported Concepts: Natural language supervision, image-text contrastive learning, and zero-shot transfer | Rationale: Trains a model on 400 million web image-text pairs to link natural language with visual concepts, explaining how AI interprets text instructions and providing the core foundation for text-conditioned generation and evaluation.</p>
+          <p><strong>GANs trained by a two time-scale update rule converge to a local Nash equilibrium</strong> | Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, Sepp Hochreiter (LIT AI Lab, Johannes Kepler University Linz) | Academic Paper (2017) | <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener">https://arxiv.org/abs/1706.08500</a> | Supported Concepts: Fréchet Inception Distance (FID) evaluation metric for generative models and two time-scale update convergence stability | Rationale: Formally introduces the FID metric, which aligns much better with human visual perception and noise perturbation sensitivity than the Inception Score, serving as the standard quantitative benchmark for evaluating generated multimedia image quality.</p>
+          <p><strong>CLIPScore: A reference-free evaluation metric for image captioning</strong> | Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras, Yejin Choi (Allen Institute for AI, University of Washington) | Academic Paper (2021) | <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener">https://arxiv.org/abs/2104.08718</a> | Supported Concepts: Reference-free evaluation metric CLIPScore, cross-modal image-text semantic alignment, and pre-training bias risks | Rationale: Demonstrates how to leverage a pre-trained CLIP model to directly measure image-text semantic alignment without human reference captions, while highlighting the limitation that models may inherit social biases from web data.</p>
+          <p><strong>Extracting training data from diffusion models</strong> | Nicholas Carlini, Jamie Hayes, Milad Nasr et al. (Google, DeepMind, ETHZ, Princeton, UC Berkeley) | Academic Paper (2023) | <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener">https://arxiv.org/abs/2301.13188</a> | Supported Concepts: Training data memorization in diffusion models, privacy leakage, and copyright/trademark reproduction risks | Rationale: Empirically proves that diffusion models memorize and reproduce portraits and corporate logos from training sets more frequently than traditional GANs, making it a critical empirical study for examining copyright and privacy limitations in generative AI.</p>
+          <p><strong>Video Diffusion Models</strong> | Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi, David J. Fleet (Google) | Academic Paper (2022) | <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener">https://arxiv.org/abs/2204.03458</a> | Supported Concepts: Diffusion-based video generation, factorized spatio-temporal 3D U-Net architecture, joint image-video training, text-conditioned video generation, and reconstruction-guided sampling | Rationale: Naturally extends standard Gaussian image diffusion models to the video domain using a 3D U-Net for joint image-video training and reconstruction-guided sampling to generate temporally coherent long and text-conditioned videos, rounding out the core theoretical foundation for AI video generation in this project.</p>
         </div>
       </section>
 
