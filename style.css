@@ -9,9 +9,9 @@ body {
 
 /* 頁首與導覽列 */
 header {
-  background: #173460;
+  background: #5d688a;
   color: white;
-  padding: 2rem max(5%, calc((100% - 1000px) / 2));
+  padding: 2rem max(5%, calc((100% - 1000px)/2));
 }
 
 header a {
