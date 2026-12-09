@@ -1,5 +1,21 @@
 <!doctype html>
 <html lang="zh-Hant">
+ <style>
+.conn-grid { display: grid; gap: 18px; }
+.conn-card { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: center; border: 1px solid #dbe3ef; border-radius: 14px; padding: 18px; background: #fbfcfe; }
+.conn-card svg { width: 100%; height: auto; display: block; }
+.conn-chip { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; color: #fff; }
+.conn-title { margin: 8px 0 4px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.conn-key { margin: 0 0 10px; font-size: 15px; color: #334155; }
+.conn-key b { color: #18243b; }
+.conn-btn { display: inline-block; padding: 7px 16px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; margin-right: 6px; }
+.conn-btn:hover { opacity: .85; }
+.conn-card details { margin-top: 10px; font-size: 14px; color: #475569; }
+.conn-card summary { cursor: pointer; font-weight: 600; color: #165fba; }
+.conn-card details p { margin: 6px 0 0; }
+.c1 { background: #173460; } .c2 { background: #165fba; } .c5 { background: #c2410c; }
+@media (max-width: 700px) { .conn-card { grid-template-columns: 1fr; } }
+</style>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
