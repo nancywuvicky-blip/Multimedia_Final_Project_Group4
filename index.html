@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="en">
+
+  <style>
+.mindmap { width: 100%; height: auto; display: block; }
+.mindmap a rect { transition: stroke-width .15s, fill .15s; }
+.mindmap a:hover rect { stroke-width: 4; fill: #f4f8ff; }
+.mindmap text { font-family: system-ui, sans-serif; }
+.map-list { display: none; }
+@media (max-width: 640px) { .mindmap { display: none; } .map-list { display: block; } }
+</style>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
