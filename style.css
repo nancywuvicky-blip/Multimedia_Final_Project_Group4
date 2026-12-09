@@ -82,3 +82,41 @@ footer {
 .notice {
   border-left: 4px solid #e6a23c;
 }
+
+/* 筆記本樣式區塊 */
+section.notebook-note {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 18px 24px 18px 52px;
+  border-radius: 14px;
+  background-color: #ffffff;
+  background-image: linear-gradient(to bottom, transparent 35px, #bfdbfe 35px, #bfdbfe 36px);
+  background-size: 100% 36px;
+  background-position: 0 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+/* 左側紅色邊界線 */
+section.notebook-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 38px;
+  width: 1.5px;
+  background-color: rgba(239, 68, 68, 0.55);
+}
+
+section.notebook-note .notebook-lines {
+  list-style: disc;
+  margin: 0;
+  padding-left: 16px;
+  color: #1e293b;
+}
+
+section.notebook-note .notebook-lines li {
+  line-height: 36px;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
