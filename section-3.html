@@ -191,16 +191,101 @@ Video row from the SAM 2 video predictor notebook (Meta FAIR, 2024),
 <!-- ===== 7–9. 章節連結、反思（第 3 週再填）、AI 聲明 ===== -->
 <section>
 <h2>Connections</h2>
-<ul>
-<li><a href="section-2.html">Chapter 2 (Image Classification and Object Detection)</a>: Object detection puts a box around each object, but the box still contains background pixels. Segmentation goes one step further and labels the exact pixels of each object. The two tasks are closely linked: Mask R-CNN, a common instance segmentation model, is built on Faster R-CNN from Chapter 2 and adds one extra branch that predicts a mask for each box
-<span style="font-size: 14px;">(He et al., 2017, <a href="https://arxiv.org/abs/1703.06870" target="_blank" rel="noopener">arXiv:1703.06870</a>)</span>.</li>
+<div class="conn-grid">
 
-<li><a href="section-5.html">Chapter 5 (Generative AI for Multimedia)</a>: U-Net appears in both chapters but does a different job. In my chapter, U-Net outputs a mask that labels every pixel. In diffusion models, U-Net predicts the noise in an image so it can be removed step by step
-<span style="font-size: 14px;">(Ho et al., 2020, <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">arXiv:2006.11239</a>)</span>. Both chapters also move from images to video: SAM 2 tracks a mask through the frames, and video diffusion models extend the 2D U-Net to a 3D U-Net.</li>
+  <!-- ===== Chapter 1 ===== -->
+  <div class="conn-card">
+    <svg viewBox="0 0 330 170" role="img" aria-label="A foundation model is pre-trained once, then reused; SAM is one example">
+      <rect x="10" y="45" width="120" height="80" rx="12" fill="#173460"/>
+      <text x="70" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Foundation</text>
+      <text x="70" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">model</text>
+      <text x="70" y="113" text-anchor="middle" font-size="10" fill="#c7d4ea">pre-trained once</text>
+      <text x="70" y="146" text-anchor="middle" font-size="11" fill="#173460">Chapter 1</text>
+      <path d="M130,85 C165,85 165,30 200,30" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <path d="M130,85 L200,85" fill="none" stroke="#165fba" stroke-width="3"/>
+      <path d="M130,85 C165,85 165,140 200,140" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="200" y="14" width="120" height="32" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="260" y="35" text-anchor="middle" font-size="12" fill="#64748b">other task</text>
+      <rect x="200" y="62" width="120" height="46" rx="8" fill="#eaf2fd" stroke="#165fba" stroke-width="2"/>
+      <text x="260" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#165fba">SAM</text>
+      <text x="260" y="98" text-anchor="middle" font-size="10" fill="#165fba">Chapter 3 example</text>
+      <rect x="200" y="124" width="120" height="32" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="260" y="145" text-anchor="middle" font-size="12" fill="#64748b">other task</text>
+    </svg>
+    <div>
+      <span class="conn-chip c1">CHAPTER 1</span>
+      <p class="conn-title">SAM is a foundation model</p>
+      <p class="conn-key"><b>1.1 billion masks</b> to train once → segments <b>new objects</b> with no extra training.</p>
+      <a class="conn-btn c1" href="section-1.html">Open Chapter 1 →</a>
+      <details>
+        <summary>Why they connect</summary>
+        <p>Chapter 1 explains foundation models, which are pre-trained once on large data and then reused for many tasks. SAM is an example from my chapter: it is trained on more than 1.1 billion masks and can then segment new objects without extra training. Source: Meta AI (2023), <a href="https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/" target="_blank" rel="noopener">Introducing Segment Anything</a>.</p>
+      </details>
+    </div>
+  </div>
 
-<li><a href="section-1.html">Chapter 1 (Fundamentals of Multimedia AI)</a>: Chapter 1 explains foundation models, which are pre-trained once on large data and then reused for many tasks. SAM is an example from my chapter: it is trained on more than 1.1 billion masks and can then segment new objects without extra training.</li>
-</ul>
+  <!-- ===== Chapter 2 ===== -->
+  <div class="conn-card">
+    <svg viewBox="0 0 330 170" role="img" aria-label="Chapter 2 draws a box around the object; Chapter 3 colours the exact pixels">
+      <rect x="10" y="20" width="125" height="110" rx="10" fill="#eef2f7"/>
+      <ellipse cx="72" cy="82" rx="34" ry="26" fill="#94a3b8"/>
+      <circle cx="98" cy="58" r="14" fill="#94a3b8"/>
+      <rect x="34" y="40" width="80" height="70" fill="none" stroke="#165fba" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="72" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#165fba">Ch 2: box</text>
+      <path d="M145,75 L178,75" stroke="#165fba" stroke-width="3"/>
+      <path d="M176,67 L188,75 L176,83 z" fill="#165fba"/>
+      <text x="166" y="62" text-anchor="middle" font-size="9" fill="#165fba">+ mask</text>
+      <text x="166" y="96" text-anchor="middle" font-size="9" fill="#165fba">branch</text>
+      <rect x="195" y="20" width="125" height="110" rx="10" fill="#eef2f7"/>
+      <ellipse cx="257" cy="82" rx="34" ry="26" fill="#165fba"/>
+      <circle cx="283" cy="58" r="14" fill="#165fba"/>
+      <text x="257" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#165fba">Ch 3: pixel mask</text>
+    </svg>
+    <div>
+      <span class="conn-chip c2">CHAPTER 2</span>
+      <p class="conn-title">From boxes to exact shapes</p>
+      <p class="conn-key"><b>Mask R-CNN</b> = Faster R-CNN (Chapter 2) <b>+ one mask branch</b>.</p>
+      <a class="conn-btn c2" href="section-2.html">Open Chapter 2 →</a>
+      <details>
+        <summary>Why they connect</summary>
+        <p>Object detection puts a box around each object, but the box still contains background pixels. Segmentation goes one step further and labels the exact pixels of each object. Mask R-CNN, a common instance segmentation model, is built on Faster R-CNN from Chapter 2 and adds one extra branch that predicts a mask for each box. Source: He et al. (2017), <a href="https://arxiv.org/abs/1703.06870" target="_blank" rel="noopener">arXiv:1703.06870</a>.</p>
+      </details>
+    </div>
+  </div>
 
+  <!-- ===== Chapter 5 ===== -->
+  <div class="conn-card">
+    <svg viewBox="0 0 330 170" role="img" aria-label="The same U-Net outputs a mask in Chapter 3 and removes noise in Chapter 5">
+      <path d="M135,30 L135,50 L148,50 L148,70 L161,70 L161,92 L169,92 L169,70 L182,70 L182,50 L195,50 L195,30" fill="none" stroke="#18243b" stroke-width="4" stroke-linejoin="round"/>
+      <text x="165" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#18243b">U-Net</text>
+      <path d="M128,60 L102,60" stroke="#165fba" stroke-width="3"/><path d="M104,52 L92,60 L104,68 z" fill="#165fba"/>
+      <rect x="10" y="22" width="78" height="76" rx="8" fill="#eef2f7"/>
+      <ellipse cx="49" cy="62" rx="24" ry="18" fill="#165fba"/>
+      <text x="49" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#165fba">Ch 3: mask</text>
+      <path d="M202,60 L228,60" stroke="#c2410c" stroke-width="3"/><path d="M226,52 L238,60 L226,68 z" fill="#c2410c"/>
+      <rect x="242" y="22" width="78" height="76" rx="8" fill="#fff4ed"/>
+      <g fill="#fdba74">
+        <rect x="250" y="30" width="8" height="8"/><rect x="266" y="34" width="8" height="8"/><rect x="300" y="30" width="8" height="8"/>
+        <rect x="254" y="80" width="8" height="8"/><rect x="302" y="78" width="8" height="8"/><rect x="290" y="44" width="6" height="6"/>
+      </g>
+      <ellipse cx="281" cy="62" rx="22" ry="16" fill="#c2410c"/>
+      <text x="281" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">Ch 5: denoise</text>
+      <rect x="40" y="136" width="250" height="26" rx="13" fill="#f1f5f9"/>
+      <text x="165" y="153" text-anchor="middle" font-size="11" fill="#475569">Both → video: SAM 2 · 3D U-Net</text>
+    </svg>
+    <div>
+      <span class="conn-chip c5">CHAPTER 5</span>
+      <p class="conn-title">Same U-Net, different job</p>
+      <p class="conn-key">Chapter 3: U-Net <b>draws a mask</b>. Chapter 5: U-Net <b>predicts noise</b> to clean an image.</p>
+      <a class="conn-btn c5" href="section-5.html">Open Chapter 5 →</a>
+      <details>
+        <summary>Why they connect</summary>
+        <p>U-Net appears in both chapters but does a different job. In my chapter, U-Net outputs a mask that labels every pixel. In diffusion models, U-Net predicts the noise in an image so it can be removed step by step. Both chapters also move from images to video: SAM 2 tracks a mask through the frames, and video diffusion models extend the 2D U-Net to a 3D U-Net. Source: Ho et al. (2020), <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">arXiv:2006.11239</a>.</p>
+      </details>
+    </div>
+  </div>
+
+</div>
 <h2>Reflection</h2>
 <p>待填（Week 3）：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
 
