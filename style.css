@@ -83,18 +83,33 @@ footer {
   border-left: 4px solid #e6a23c;
 }
 
-/* 筆記本樣式區塊 */
+/* 筆記本樣式區塊（直角 + 活頁孔 + 微皺紙張） */
 section.notebook-note {
   position: relative;
   margin-top: 1.5rem;
-  padding: 18px 24px 18px 52px;
-  border-radius: 14px;
-  background-color: #ffffff;
-  background-image: linear-gradient(to bottom, transparent 35px, #bfdbfe 35px, #bfdbfe 36px);
-  background-size: 100% 36px;
-  background-position: 0 14px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  border: 1px solid #e2e8f0;
+  padding: 20px 24px 20px 68px;
+  border-radius: 0;
+  background-color: #fcfcfa;
+  background-image:
+    linear-gradient(to bottom, transparent 35px, rgba(147, 197, 253, 0.65) 35px, rgba(147, 197, 253, 0.65) 36px),
+    radial-gradient(circle at 22% 18%, rgba(120, 113, 108, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 78% 34%, rgba(87, 83, 78, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 35% 76%, rgba(120, 113, 108, 0.05) 0%, transparent 48%),
+    radial-gradient(circle at 82% 84%, rgba(255, 255, 255, 0.75) 0%, transparent 45%);
+  background-size:
+    100% 36px,
+    240px 220px,
+    280px 260px,
+    260px 240px,
+    220px 200px;
+  background-position:
+    0 16px,
+    0 0,
+    40px 20px,
+    15px 60px,
+    50px 30px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid #d6d3d1;
 }
 
 /* 左側紅色邊界線 */
@@ -103,9 +118,22 @@ section.notebook-note::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 38px;
+  left: 50px;
   width: 1.5px;
   background-color: rgba(239, 68, 68, 0.55);
+}
+
+/* 最左側活頁打孔 */
+section.notebook-note::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 14px;
+  width: 14px;
+  background-image: radial-gradient(circle, #f4f6fb 5.5px, #cbd5e1 6px, transparent 6.5px);
+  background-size: 14px 48px;
+  background-repeat: repeat-y;
 }
 
 section.notebook-note .notebook-lines {
