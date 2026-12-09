@@ -1,4 +1,3 @@
-/* body{margin:0;background:#f4f6fb;color:#18243b;font:16px/1.7 system-ui,sans-serif}header{background:#173460;color:white;padding:2rem max(5%,calc((100% - 1000px)/2))}header a{color:#fff}nav{display:flex;gap:1rem;flex-wrap:wrap}main{max-width:1000px;margin:auto;padding:2rem 5%}section,.card{background:white;border-radius:12px;padding:1.4rem;margin:1rem 0;box-shadow:0 3px 15px #192b4810}a{color:#165fba}h1,h2,h3{line-height:1.25}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:.6rem;text-align:left}code{background:#e9eef7;padding:.1rem .3rem}footer{padding:2rem;text-align:center;color:#52627b}.tag{color:#536787}.notice{border-left:4px solid #e6a23c} */
 /* 全域與基礎設定 */
 body {
   margin: 0;
@@ -80,7 +79,7 @@ footer {
 }
 
 .notice {
-  border-left: 4px solid #e6a23c;
+  border-left: 4px solid #ffd886;
 }
 
 /* 筆記本樣式區塊（直角 + 活頁孔 + 微皺紙張） */
@@ -89,6 +88,7 @@ section.notebook-note {
   margin-top: 1.5rem;
   padding: 20px 24px 20px 68px;
   border-radius: 0;
+  border: 2px solid #f7a5a5;
   background-color: #fcfcfa;
   background-image:
     linear-gradient(to bottom, transparent 35px, rgba(147, 197, 253, 0.65) 35px, rgba(147, 197, 253, 0.65) 36px),
