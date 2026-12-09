@@ -31,19 +31,90 @@
   <main>
 
     <section>
-      <h2>About This Project</h2>
-      <p>Photos, videos, speech and music make up most of the data we share every day. This website explains how AI understands and creates this kind of multimedia content. We start with the basic ideas behind multimedia AI, then look at how machines recognise images, find the exact shape of objects, understand speech and sound, and finally generate new images and videos.</p>
-      <h3>Learning Objectives</h3>
-      <p>After reading this website, you will be able to:</p>
-      <ul>
-        <li>Explain how AI turns images and sound into features that a computer can learn from.</li>
-        <li>Tell the difference between image classification, object detection and image segmentation.</li>
-        <li>Describe how AI models recognise speech and everyday sounds.</li>
-        <li>Explain the basic idea behind generative models such as diffusion models, and their risks.</li>
-      </ul>
-      <p><b>Group:</b> Group 4｜<b>Members:</b> 吳佳穎 (1130352), 宮若瑀 (1130304), 劉適筠 (1130339), 莊景聿 (1130314), 張錦傳 (1140321)</p>
-    </section>
+  <h2>Learning Map: Five Chapters</h2>
+  <p>Start from Chapter 1 in the centre, then follow a branch. Click a box to open the chapter. Dashed lines show ideas that connect two chapters.</p>
 
+  <svg class="mindmap" viewBox="0 0 960 560" role="img" aria-label="Mind map of the five chapters">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#165fba"/></marker>
+    </defs>
+
+    <!-- branches from the centre -->
+    <path d="M355,280 C310,280 340,92 300,92" fill="none" stroke="#165fba" stroke-width="3"/>
+    <path d="M605,280 C650,280 620,92 660,92" fill="none" stroke="#0f8b8d" stroke-width="3"/>
+    <path d="M605,280 C650,280 620,468 660,468" fill="none" stroke="#c2410c" stroke-width="3"/>
+
+    <!-- sub-branch: Chapter 2 -> Chapter 3 -->
+    <line x1="170" y1="142" x2="170" y2="414" stroke="#165fba" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="95" y="262" width="150" height="40" rx="8" fill="#eaf2fd" stroke="#165fba"/>
+    <text x="170" y="279" text-anchor="middle" font-size="13" fill="#165fba" font-weight="600">box → pixel mask</text>
+    <text x="170" y="295" text-anchor="middle" font-size="11" fill="#165fba">(Mask R-CNN)</text>
+
+    <!-- cross link: Chapter 3 - Chapter 5 -->
+    <line x1="300" y1="468" x2="660" y2="468" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+    <rect x="405" y="452" width="150" height="30" rx="8" fill="#ffffff" stroke="#64748b"/>
+    <text x="480" y="472" text-anchor="middle" font-size="13" fill="#475569" font-weight="600">both use U-Net</text>
+
+    <!-- branch labels -->
+    <text x="320" y="190" text-anchor="end" font-size="12" font-weight="700" fill="#165fba" letter-spacing="1.5">SEE</text>
+    <text x="622" y="190" text-anchor="end" font-size="12" font-weight="700" fill="#0f8b8d" letter-spacing="1.5">HEAR</text>
+    <text x="622" y="378" text-anchor="end" font-size="12" font-weight="700" fill="#c2410c" letter-spacing="1.5">CREATE</text>
+
+    <!-- Chapter 1 (centre) -->
+    <a href="section-1.html">
+      <rect x="355" y="228" width="250" height="104" rx="14" fill="#173460" stroke="#173460" stroke-width="2"/>
+      <text x="480" y="254" text-anchor="middle" font-size="12" fill="#c7d4ea" letter-spacing="1">CHAPTER 1 · CORE</text>
+      <text x="480" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Fundamentals of</text>
+      <text x="480" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Multimedia AI</text>
+      <text x="480" y="320" text-anchor="middle" font-size="13" fill="#c7d4ea">吳佳穎</text>
+    </a>
+
+    <!-- Chapter 2 -->
+    <a href="section-2.html">
+      <rect x="40" y="42" width="260" height="100" rx="14" fill="#ffffff" stroke="#165fba" stroke-width="2"/>
+      <text x="170" y="66" text-anchor="middle" font-size="12" fill="#165fba" letter-spacing="1">CHAPTER 2</text>
+      <text x="170" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">Image Classification</text>
+      <text x="170" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">and Object Detection</text>
+      <text x="170" y="129" text-anchor="middle" font-size="13" fill="#52627b">宮若瑀</text>
+    </a>
+
+    <!-- Chapter 3 -->
+    <a href="section-3.html">
+      <rect x="40" y="418" width="260" height="100" rx="14" fill="#ffffff" stroke="#165fba" stroke-width="2"/>
+      <text x="170" y="442" text-anchor="middle" font-size="12" fill="#165fba" letter-spacing="1">CHAPTER 3</text>
+      <text x="170" y="465" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">Image Segmentation and</text>
+      <text x="170" y="484" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">Visual Understanding</text>
+      <text x="170" y="505" text-anchor="middle" font-size="13" fill="#52627b">劉適筠</text>
+    </a>
+
+    <!-- Chapter 4 -->
+    <a href="section-4.html">
+      <rect x="660" y="42" width="260" height="100" rx="14" fill="#ffffff" stroke="#0f8b8d" stroke-width="2"/>
+      <text x="790" y="66" text-anchor="middle" font-size="12" fill="#0f8b8d" letter-spacing="1">CHAPTER 4</text>
+      <text x="790" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">Speech and</text>
+      <text x="790" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">Audio Intelligence</text>
+      <text x="790" y="129" text-anchor="middle" font-size="13" fill="#52627b">莊景聿</text>
+    </a>
+
+    <!-- Chapter 5 -->
+    <a href="section-5.html">
+      <rect x="660" y="418" width="260" height="100" rx="14" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+      <text x="790" y="442" text-anchor="middle" font-size="12" fill="#c2410c" letter-spacing="1">CHAPTER 5</text>
+      <text x="790" y="465" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">Generative AI</text>
+      <text x="790" y="484" text-anchor="middle" font-size="15" font-weight="700" fill="#18243b">for Multimedia</text>
+      <text x="790" y="505" text-anchor="middle" font-size="13" fill="#52627b">張錦傳</text>
+    </a>
+  </svg>
+
+  <!-- shown on phones instead of the mind map -->
+  <ol class="map-list">
+    <li><a href="section-1.html">Chapter 1｜Fundamentals of Multimedia AI</a> — 吳佳穎 (1130352)</li>
+    <li><a href="section-2.html">Chapter 2｜Image Classification and Object Detection</a> — 宮若瑀 (1130304)</li>
+    <li><a href="section-3.html">Chapter 3｜Image Segmentation and Visual Understanding</a> — 劉適筠 (1130339)<br><small>Builds on Chapter 2: from boxes to pixel masks.</small></li>
+    <li><a href="section-4.html">Chapter 4｜Speech and Audio Intelligence</a> — 莊景聿 (1130314)</li>
+    <li><a href="section-5.html">Chapter 5｜Generative AI for Multimedia</a> — 張錦傳 (1140321)<br><small>Shares U-Net with Chapter 3.</small></li>
+  </ol>
+</section>
     <section>
       <h2>Learning Map: Five Chapters</h2>
       <p>Read the chapters in order, from basic concepts to applications.</p>
