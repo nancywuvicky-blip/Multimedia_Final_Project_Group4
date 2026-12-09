@@ -11,7 +11,7 @@
     <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
     <h1 style="color: #bae6fd;">Chapter 1｜Fundamentals of Multimedia AI</h1>
     <nav>
-      <a href="index.html" >Home</a>
+      <a href="index.html">Home</a>
       <a href="requirements.html">Requirements</a>
       <a href="github-guide.html">GitHub Guide</a>
       <a href="resources.html">Resources</a>
@@ -22,21 +22,28 @@
   <main>
     <h2>Topic and Producer</h2>
     <section class="notice">
-      <!-- &lt;&gt;是<> -->
-      <p>&lt;chapter 1&gt; Fundamentals of Multimedia AI</p> 
-      <p>student ID：1130352</p>
-      <p>student name：吳佳穎</p>
+      <p>&lt;Chapter 1&gt; Fundamentals of Multimedia AI</p> 
+      <p>Student ID: 1130352</p>
+      <p>Student Name: 吳佳穎</p>
     </section>
     
-    <h2 style="margin-top: 2.5rem;"> Overview & Keywords</h2>
+    <h2 style="margin-top: 2.5rem;">Overview &amp; Keywords</h2>
     <section>
       <p>
-        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Multimodal AI</span>
-        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Representation Learning</span>
-        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;">Multimedia</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Multimodal AI</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Representation Learning</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Multimedia</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Pretrained Models</span>
       </p>
-      <p>最後統整一段文字。</p>
-      <p>插入自製圖與圖說，註明使用的素材來源。</p>
+      <p>
+        Modern digital communication relies on rich multimedia signals—including text, images, audio, and video—rather than plain numbers alone. Fundamentals of Multimedia AI explores how machines learn directly from raw perceptual data, extract meaningful feature representations, and generalize across tasks. Mastering these building blocks provides the essential foundation for understanding vision, speech, and cross-modal generation in later chapters.
+      </p>
+      <figure style="margin-top: 16px;">
+        <img src="section1-diagram.jpg" alt="Overview diagram showing how raw multimedia inputs (image, audio, text) pass through representation learning and pretrained models to solve downstream tasks" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+        <figcaption style="font-size: 14px; margin-top: 8px;">
+          Figure 1: End-to-end workflow of Multimedia AI, from raw multimodal inputs to feature representations and downstream predictions. Original diagram drawn by the author; conceptual framework adapted from <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Goodfellow et al. (2016), Deep Learning</a>.
+        </figcaption>
+      </figure>
     </section>
 
     <h2 style="margin-top: 2.5rem;">Definition of Multimedia AI</h2>
@@ -44,17 +51,27 @@
       <ul>
         <li>
           <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Multimedia</mark></strong> 
-          <p>Multimedia is a form of communication that uses a combination of different content forms.
+          <p>
+            <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"Multimedia is a form of communication that uses a combination of different content forms"</mark> such as text, audio, images, animations, or video into a single interactive presentation.
             <mark style="background-color: color-mix(in srgb, #e6a23c 20%, transparent); padding: 1px 5px; border-radius: 3px;">
-              <a href="https://en.wikipedia.org/wiki/Multimedia" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Wikipedia, "Multimedia")</a></mark></p>
+              <a href="https://en.wikipedia.org/wiki/Multimedia" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Wikipedia, "Multimedia")</a>
+            </mark>
+          </p>
         </li>
-        <li>
-          <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Artificial intelligence (AI)</mark></strong> 
-          <p>Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making.<mark style="background-color: color-mix(in srgb, #e6a23c 20%, transparent); padding: 1px 5px; border-radius: 3px;">(Wikipedia, "Artificial intelligence")</mark></p>
+        <li style="margin-top: 12px;">
+          <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Artificial Intelligence (AI)</mark></strong> 
+          <p>
+            <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making."</mark>
+            <mark style="background-color: color-mix(in srgb, #e6a23c 20%, transparent); padding: 1px 5px; border-radius: 3px;">
+              <a href="https://en.wikipedia.org/wiki/Artificial_intelligence" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Wikipedia, "Artificial intelligence")</a>
+            </mark>
+          </p>
         </li>
-        <li>
+        <li style="margin-top: 12px;">
           <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Artificial Intelligence for Multimedia</mark></strong> 
-          <p>並沒有明確的定義，但結合上述兩者的內容，我們可以簡單定義為...因此</p>
+          <p>
+            Combining both concepts, <b>Multimedia AI</b> refers to intelligent computational models designed to perceive, analyze, align, and generate unstructured perceptual signals across single or multiple media modalities (vision, sound, and language).
+          </p>
         </li>
       </ul>
     </section>
@@ -66,74 +83,184 @@
         <li>
           <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Multimodal AI</mark></strong> 
           <p>Artificial intelligence systems capable of simultaneously understanding, aligning, or bridging multiple data modalities (such as images, text, and audio).
-              <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-5.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 5 CLIP, Contrastive Learning, Text-to-Image/Video)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-5.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 5 CLIP, Contrastive Learning, Text-to-Image/Video)</a></mark>
           </p>
         </li>
-        <li>
+        <li style="margin-top: 10px;">
           <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Representation Learning</mark></strong> 
           <p>The process by which a model automatically learns meaningful feature vectors or spatial structures from raw data to support downstream recognition, retrieval, or generation tasks.
             <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-2.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 2 CNN / ViT features)</a></mark>
-            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-4.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 4 Mel-Spectrogram & Acoustic Embeddings)</a></mark>
-            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-5.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 5 Shared Embedding Space)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-4.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 4 Mel-Spectrogram &amp; Acoustic Embeddings)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-5.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 5 Shared Embedding Space)</a></mark>
           </p>
         </li>
-        <li>
+        <li style="margin-top: 10px;">
           <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Pretrained Model</mark></strong> 
           <p>A model architecture trained in advance on massive datasets that can be directly applied or fine-tuned for specific downstream tasks.
             <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-2.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 2 ResNet)</a></mark>
-            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-3.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 3 SAM)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-3.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 3 SAM)</a></mark>
             <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-4.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 4 Whisper/YAMNet)</a></mark>
-            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-5.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 5 Diffusion Models)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-5.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 5 Diffusion Models)</a></mark>
           </p>
         </li>
       </ul>
-
     </section>
 
     <section style="margin-top: 2.5rem;" class="notebook-note">
       <ul class="notebook-lines">
-        <h3> What You Will Learn in Chapter 1 </h3>
-        <li> How does AI learn? (ML & DL)</li>
-        <li> What materials does it learn from? (Datasets)</li>
-        <li> What types of problems can it solve? (Supervised tasks) </li>
-        <li> How are models built and used? (Training vs. Inference) </li>
-        <li> What prior work can we build upon? (Pretrained models) </li>
+        <h3>What You Will Learn in Chapter 1</h3>
+        <li>How does AI learn? (ML &amp; DL)</li>
+        <li>What materials does it learn from? (Datasets)</li>
+        <li>What types of problems can it solve? (Supervised tasks)</li>
+        <li>How are models built and used? (Training vs. Inference)</li>
+        <li>What prior work can we build upon? (Pretrained models)</li>
       </ul>
     </section>
     
-    <h2> Chapter 1 Core Concepts </h2>
+    <h2 style="margin-top: 2.5rem;">Chapter 1 Core Concepts</h2>
     <section>
-      <h3>Machine Learning & Deep Learning</h3>
-      <h3>Datasets</h3>
-      <h3>supervised tasks</h3>
-      <h3>training vs inference</h3>
-      <h3>pretrained models</h3>
+      <h3>1. Machine Learning &amp; Deep Learning</h3>
+      <p>
+        Traditional <b>Machine Learning (ML)</b> relies on human experts to manually design features (such as color histograms or edge filters) before feeding them into classifiers. In contrast, <b>Deep Learning (DL)</b> stacks multiple neural network layers to learn hierarchical representations directly from raw pixels or audio waveforms. As LeCun et al. (2015) state, <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"Deep learning allows computational models that are composed of multiple processing layers to learn representations of data with multiple levels of abstraction."</mark><br>
+        <span style="font-size: 14px;">Source: LeCun, Bengio, &amp; Hinton (2015), Nature, <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener noreferrer">DOI: 10.1038/nature14539</a>.</span>
+      </p>
+
+      <hr>
+
+      <h3>2. Datasets</h3>
+      <p>
+        Data-driven multimedia models require large, diverse, and accurately annotated datasets to generalize to real-world environments. Benchmark datasets—such as <b>ImageNet</b> (millions of labelled images across 1,000 categories) and <b>MS COCO</b> (images with object bounding boxes and captions)—provide standard training grounds and fair evaluation benchmarks across research teams.<br>
+        <span style="font-size: 14px;">Source: Deng et al. (2009), ImageNet, CVPR 2009, <a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CVPR.2009.5206848</a>.</span>
+      </p>
+
+      <hr>
+
+      <h3>3. Supervised Tasks</h3>
+      <p>
+        In <b>supervised learning</b>, models learn from input–label pairs $(X, Y)$ to map raw multimedia inputs to target outputs. Depending on the label format, common multimedia tasks include <b>classification</b> (assigning a category label), <b>regression</b> (predicting continuous coordinates like bounding boxes), and <b>sequence/pixel prediction</b> (transcribing speech or segmenting object masks).<br>
+        <span style="font-size: 14px;">Source: <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Goodfellow et al. (2016), Deep Learning, Ch. 5</a>.</span>
+      </p>
+
+      <hr>
+
+      <h3>4. Training vs. Inference</h3>
+      <p>
+        Building and deploying an AI system involves two distinct phases:<br>
+        • <b>Training:</b> The model processes batches of labelled data, calculates prediction errors via a loss function, and iteratively updates millions of internal weights using backpropagation and gradient descent (computationally intensive, typically run on GPUs).<br>
+        • <b>Inference:</b> Once trained, the model weights are frozen and applied to unseen real-world inputs to produce fast predictions on servers or edge devices (like smartphones).<br>
+        <span style="font-size: 14px;">Source: <a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n Course Notes</a>.</span>
+      </p>
+
+      <hr>
+
+      <h3>5. Pretrained Models</h3>
+      <p>
+        Training large neural networks from scratch requires massive datasets and weeks of GPU computation. Instead, practitioners use <b>transfer learning</b> by taking a <b>pretrained model</b> already trained on a large general dataset (such as ImageNet) and fine-tuning it on a smaller, specialized dataset—dramatically reducing training time while improving accuracy.<br>
+        <span style="font-size: 14px;">Source: Pan &amp; Yang (2010), A Survey on Transfer Learning, IEEE TKDE, <a href="https://doi.org/10.1109/TKDE.2009.191" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TKDE.2009.191</a>.</span>
+      </p>
+
+      <h3 style="margin-top: 20px;">Summary Table: Traditional ML vs. Deep Learning in Multimedia</h3>
+      <table>
+        <tr>
+          <th>Aspect</th>
+          <th>Traditional Machine Learning</th>
+          <th>Deep Learning (Modern Multimedia AI)</th>
+        </tr>
+        <tr>
+          <td>Feature extraction</td>
+          <td>Hand-crafted by domain experts</td>
+          <td>Learned automatically from raw pixels/waveforms</td>
+        </tr>
+        <tr>
+          <td>Data requirement</td>
+          <td>Works well on small tabular datasets</td>
+          <td>Scales with large multimodal datasets (e.g., ImageNet)</td>
+        </tr>
+        <tr>
+          <td>Transferability</td>
+          <td>Limited; features are task-specific</td>
+          <td>High; pretrained backbones transfer across tasks</td>
+        </tr>
+      </table>
     </section>
     
-    <h2 style="margin-top: 2.5rem;"> Practical Applications </h2>
+    <h2 style="margin-top: 2.5rem;">Practical Applications</h2>
     <section>
+      <ol>
+        <li>
+          <b>Cloud Photo Organization &amp; Visual Search (Representation Learning).</b><br>
+          Consumer photo apps use pretrained deep visual encoders to convert every uploaded picture into compact feature vectors, allowing users to search personal albums by keywords (e.g., "beach" or "dog") without manual tagging.<br>
+          <span style="font-size: 14px;">Source: LeCun et al. (2015), Nature (<a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener noreferrer">DOI: 10.1038/nature14539</a>).</span>
+        </li>
+        <li style="margin-top: 12px;">
+          <b>Cross-Modal Content Moderation &amp; Accessibility (Multimodal AI).</b><br>
+          Social platforms combine vision and language models to automatically detect harmful multimedia uploads and generate descriptive alt-text captions for visually impaired users.<br>
+          <span style="font-size: 14px;">Source: Baltrušaitis et al. (2019), "Multimodal Machine Learning: A Survey and Taxonomy", IEEE TPAMI (<a href="https://doi.org/10.1109/TPAMI.2018.2798607" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TPAMI.2018.2798607</a>; free version: <a href="https://arxiv.org/abs/1705.09406" target="_blank" rel="noopener noreferrer">arXiv:1705.09406</a>).</span>
+        </li>
+      </ol>
     </section>
 
-    <h2 style="margin-top: 2.5rem;"> Cited Source & References</h2>
+    <h2 style="margin-top: 2.5rem;">Annotated Further Reading</h2>
     <section>
+      <ol>
+        <li>
+          <b>Deep Learning</b>｜Y. LeCun, Y. Bengio, G. Hinton｜Review article, <i>Nature</i>, 2015｜DOI: <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener noreferrer">10.1038/nature14539</a><br>
+          <b>Supports:</b> hierarchical representation learning across vision, speech, and text.<br>
+          <b>Why open it:</b> Written by the three Turing Award pioneers, this landmark review explains how multi-layer neural networks replaced manual feature engineering.
+        </li>
+        <li style="margin-top: 12px;">
+          <b>ImageNet: A Large-Scale Hierarchical Image Database</b>｜J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, L. Fei-Fei｜Conference paper, CVPR 2009｜DOI: <a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener noreferrer">10.1109/CVPR.2009.5206848</a><br>
+          <b>Supports:</b> the role of large-scale labelled datasets in training generalizable visual models.<br>
+          <b>Why open it:</b> Explains how scaling dataset size and category diversity catalyzed modern deep learning breakthroughs.
+        </li>
+        <li style="margin-top: 12px;">
+          <b>Multimodal Machine Learning: A Survey and Taxonomy</b>｜T. Baltrušaitis, C. Ahuja, L.-P. Morency｜Journal paper, <i>IEEE TPAMI</i>, 2019｜DOI: <a href="https://doi.org/10.1109/TPAMI.2018.2798607" target="_blank" rel="noopener noreferrer">10.1109/TPAMI.2018.2798607</a> (free version: <a href="https://arxiv.org/abs/1705.09406" target="_blank" rel="noopener noreferrer">arXiv:1705.09406</a>)<br>
+          <b>Supports:</b> core challenges of multimodal AI (representation, translation, alignment, and fusion).<br>
+          <b>Why open it:</b> Provides a clear taxonomy for understanding how models combine vision, audio, and language signals.
+        </li>
+        <li style="margin-top: 12px;">
+          <b>A Survey on Transfer Learning</b>｜S. J. Pan, Q. Yang｜Journal paper, <i>IEEE TKDE</i>, 2010｜DOI: <a href="https://doi.org/10.1109/TKDE.2009.191" target="_blank" rel="noopener noreferrer">10.1109/TKDE.2009.191</a><br>
+          <b>Supports:</b> mathematical and conceptual foundations of reusing pretrained models across domains.<br>
+          <b>Why open it:</b> Clarifies when and why knowledge learned on a source dataset improves performance on a target task.
+        </li>
+        <li style="margin-top: 12px;">
+          <b>Deep Learning (Adaptive Computation and Machine Learning Series)</b>｜I. Goodfellow, Y. Bengio, A. Courville｜MIT Press textbook, 2016｜<a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">deeplearningbook.org</a><br>
+          <b>Supports:</b> supervised learning, loss functions, training vs. inference, and neural network architectures.<br>
+          <b>Why open it:</b> Free online authoritative textbook; Chapters 5 and 6 clearly explain the core mechanics of training deep models.
+        </li>
+      </ol>
     </section>
 
-    <h2 style="margin-top: 2.5rem;"> Annotated Further Reading </h2>
+    <h2 style="margin-top: 2.5rem;">Connections to Other Chapters</h2>
     <section>
+      <ul>
+        <li>
+          <a href="section-2.html">Chapter 2 (Image Classification &amp; Object Detection)</a>: Applies the supervised learning pipelines, ImageNet/COCO datasets, and pretrained CNN/ViT backbones introduced here to recognize and localize visual objects.
+        </li>
+        <li style="margin-top: 8px;">
+          <a href="section-4.html">Chapter 4 (Speech &amp; Audio Processing)</a>: Extends representation learning from 2D image pixels to 1D acoustic waveforms and time–frequency spectrograms.
+        </li>
+        <li style="margin-top: 8px;">
+          <a href="section-5.html">Chapter 5 (Multimodal AI &amp; Cross-Modal Generation)</a>: Builds directly on multimodal alignment to bridge vision, audio, and natural language in unified embedding spaces.
+        </li>
+      </ul>
     </section>
 
-    <h2 style="margin-top: 2.5rem;"> Connections to Other Chapters </h2>
-    <section>
+    <section style="margin-top: 2.5rem;">
+      <h2>Reflection</h2>
+      <p>
+        Preparing Chapter 1 showed me that modern Multimedia AI succeeds not because of isolated algorithms, but because three pillars work together: large annotated datasets, hierarchical representation learning, and reusable pretrained models.<br><br>
+        A common misconception among beginners is that building an AI application requires training a huge neural network completely from scratch on massive servers; in reality, transfer learning allows us to fine-tune pretrained backbones with modest data and compute.<br><br>
+        Verifying Deng et al. (2009) on ImageNet (<a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CVPR.2009.5206848</a>) also confirmed that the dataset contains over 14 million annotated images organized according to the WordNet hierarchy, demonstrating why data scale was the true catalyst behind deep learning's rise.
+      </p>
     </section>
 
-    <section>
-      <h2>學習反思</h2>
-      <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
-    </section>
-
-    <section>
+    <section style="margin-top: 2.5rem;">
       <h2>AI and Source Use</h2>
-      <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
+      <p>
+        Prepared with help from Google Gemini to organize the English explanations, format the HTML sections, and structure the comparison table.<br>
+        All technical definitions, dataset statistics, and verbatim quotes were verified directly against the cited <i>Nature</i>, CVPR, IEEE papers, Wikipedia articles, and the MIT Press <i>Deep Learning</i> textbook.
+      </p>
     </section>
   </main>
 
@@ -147,7 +274,7 @@
   </div>
 
   <footer>
-    看要寫甚麼
+    Introduction to Multimedia Communications · Final Project Learning Site · Chapter 1 (吳佳穎 1130352)
   </footer>
 </body>
 </html>
