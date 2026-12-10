@@ -25,7 +25,7 @@
     .diagram-caption {
       font-size: 0.9rem;
       color: #4b5563;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.5rem;
     }
     .note-box {
       background: #f9fafb;
@@ -60,7 +60,7 @@
         <div class="block-card diagram-box">
           <p>This chapter focuses on Generative AI for Multimedia, starting from how diffusion models reconstruct images from noise and extend to video generation, then explaining how CLIP enables natural language to guide visual generation, clarifying the differences between generation and recognition tasks, introducing evaluation methods such as FID and CLIPScore, and finally examining practical risks including copyright memorization, deepfakes, and hallucination.</p>
           <img src="section-5 總覽.jpeg" alt="Chapter 5 Generative AI for Multimedia Overview Mind Map">
-          <p class="diagram-caption"><strong>Chapter Overview Map:</strong> Visualizes the six core pillars of Generative AI for Multimedia—(1) Diffusion Models, (2) Image &amp; Video Generation, (3) CLIP Text Prompts, (4) Recognition vs. Generation Paradigms, (5) Evaluating Output Quality (FID &amp; CLIPScore), and (6) Hidden Risks.</p>
+          <p class="diagram-caption"><strong>Chapter Overview Mind Map:</strong> Visualizes the six core pillars of Generative AI for Multimedia—(1) Diffusion Models, (2) Image &amp; Video Generation, (3) CLIP Text Prompts, (4) Recognition vs. Generation Paradigms, (5) Evaluating Output Quality (FID &amp; CLIPScore), and (6) Hidden Risks.</p>
         </div>
 
         <h2>Core Concepts</h2>
@@ -68,14 +68,18 @@
           <p>We can explore this section through six core concepts:</p>
         </div>
 
-        <div class="block-card">
+        <div class="block-card diagram-box">
           <h3>1. Core Principle of Diffusion Models: Reconstructing Images from Noise</h3>
           <p>The core idea of a Diffusion Model is to first gradually add Gaussian noise to an originally clean image during the Forward Process according to a predefined noise schedule β<sub>t</sub> (which controls the amount of noise added at each step), until the entire image becomes pure noise with no recognizable contours. Next, during the Reverse Process, a neural network—commonly a U-Net architecture (which downsamples and then upsamples representations while incorporating self-attention mechanisms)—predicts the noise added at each step and subtracts it. That is, the model identifies which noise ϵ was mixed in at a given step and removes it, rather than guessing the entire clean image all at once; this approach is called noise prediction (ϵ-prediction), which helps stabilize training and progressively restore a clear image. Jonathan Ho et al. demonstrated mathematically that this training and sampling mechanism aligns with Denoising Score Matching (a mathematical method that learns the gradient of the data distribution—the direction pointing toward higher-probability regions—to guide noisy samples back toward the true data distribution) and Langevin Dynamics (a sampling method that combines moving toward high-probability directions with adding random perturbations so samples step from noise toward the true data distribution), ultimately achieving an FID of 3.17 (where lower scores indicate a distribution closer to real images) on the widely used 32×32 color image benchmark CIFAR-10 (Jonathan Ho, Ajay Jain, &amp; Pieter Abbeel, 2020).</p>
+          <img src="section-5擴散模型.jpeg" alt="Diffusion Process Overview Diagram">
+          <p class="diagram-caption"><strong>Diffusion Process Overview:</strong> Shows the Forward Process (adding Gaussian Noise via Noise Schedule β<sub>t</sub> from Original Image (1) → (⋯) → (t) → (t+1)) and Reverse Process (via Noise Prediction ϵ-prediction U-Net block, linked to (1) Denoising Score Matching and (2) Langevin Dynamics).</p>
         </div>
 
-        <div class="block-card">
+        <div class="block-card diagram-box">
           <h3>2. Image and Video Generation in Practice: From Static to Dynamic</h3>
           <p>In static image generation, diffusion models first capture global structure and contours, then progressively fill in and sharpen details, producing highly realistic images on both the high-resolution portrait dataset CelebA-HQ (a dataset focused on high-quality celebrity face images) and the large-scale scene dataset LSUN (a large dataset covering bedrooms, living rooms, kitchens, and various indoor/outdoor scenes) (Ho, J., Jain, A., &amp; Abbeel, P., 2020). When extending this technology to video generation, Video Diffusion Models upgrade a 2D U-Net—which processes only single planar images—into a 3D U-Net that handles both spatial planes and the time axis simultaneously, interleaving spatial attention (an attention mechanism focusing on relationships and details within a single frame) and temporal attention (an attention mechanism focusing on motion continuity across frames) to substantially reduce computational cost. This design not only allows joint training on static images and dynamic videos for smoother training and faster convergence, but also incorporates reconstruction guidance (a technique during extended or autoregressive video generation that guides the model using its reconstruction of conditioning/prior frames to maintain temporal coherence) so motion flows smoothly across frames without abrupt jumps (Ho, J., 2022).</p>
+          <img src="section-5 U-NET.jpeg" alt="2D U-Net vs. 3D U-Net Diagram">
+          <p class="diagram-caption"><strong>2D U-Net vs. 3D U-Net:</strong> Contrasts a 2D U-Net (Single Planar Image) with a 3D U-Net featuring Temporal Attention and Spatial Attention executed in an Interleaved Execution manner.</p>
         </div>
 
         <div class="block-card">
@@ -128,9 +132,11 @@
           <p>Table Sources: Ho et al. (2020), Radford et al. (2021), Heusel et al. (2017), Hessel et al. (2021), and Carlini et al. (2023).</p>
         </div>
 
-        <div class="block-card">
+        <div class="block-card diagram-box">
           <h3>5. Quantitative Standards for Evaluating Generation Quality: FID and CLIPScore</h3>
           <p>Because images generated by generative AI do not have a single fixed ground-truth answer like a multiple-choice question, researchers use dedicated metrics to score them. <strong>FID (Fréchet Inception Distance)</strong> measures visual realism and fidelity: it extracts visual features from real photos and AI-generated images using a pre-trained Inception-v3 network (a convolutional neural network commonly used for visual feature extraction) and computes the statistical distance—the Fréchet distance (a distance metric between two multidimensional probability distributions)—between their feature distributions. Lower values mean closer alignment with real-world images, and blur or noise immediately worsens the score, aligning better with human visual perception than earlier metrics (Heusel et al., 2017). <strong>CLIPScore</strong> evaluates image–text alignment—whether the visual matches the prompt rather than going off-topic—as a reference-free metric (requiring no human-written reference captions). Using a pre-trained CLIP model, it maps both the generated image and the text prompt into vectors, computes their similarity, and multiplies by a scaling factor (such as w = 2.5, a multiplier that rescales the score range). Higher scores indicate stronger adherence to the prompt, much like how a mismatch between ambitious ad copy and an unrelated product yields a low alignment score (Hessel et al., 2021).</p>
+          <img src="section-5 生成式.jpeg" alt="End-to-End Cross-Modal Generation and Evaluation Pipeline Diagram">
+          <p class="diagram-caption"><strong>End-to-End Cross-Modal Generation &amp; Evaluation Pipeline:</strong> Shows Text Description and Image entering Contrastive Learning, passing through U-Net with Attention Mechanisms: Subtracting Noise across progressive denoising steps, and being evaluated via Image Distribution Distance (FID) and Image–Text Alignment (CLIP Score).</p>
         </div>
 
         <div class="block-card">
@@ -138,18 +144,6 @@
           <p>While text-to-image and cross-modal tools bring major convenience to everyday life and industry, they carry two major categories of risk.<br>
           <strong>Training Data Memorization, Copyright, and Digital Forgery:</strong> (Deepfake / Digital Forgery, creating highly realistic fake images, face-swapped videos, or fabricated media via generative techniques). Using two-stage data extraction attacks (methods that attempt to recover or extract original training examples from a trained model) on Stable Diffusion and Imagen, Carlini et al. extracted over a hundred generated images nearly identical to public web training images—including recognizable human faces, corporate logos, and even CC BY-SA licensed images (Creative Commons Attribution-ShareAlike, which permits reproduction and adaptation provided proper attribution is given and derivatives use the same license) reproduced without license attribution—and demonstrated that diffusion models leak/memorize more than twice as much training data as traditional GANs (Generative Adversarial Networks, another major class of generative models). In practice, this can mean an AI inadvertently outputs a near-copy of an illustrator's commercial artwork and exposes a poster publisher to plagiarism or copyright disputes, while face-swapped deepfakes or fake celebrity endorsements represent common everyday harms of high-fidelity generation (Carlini et al., 2023).<br>
           <strong>Hallucination and Data Bias:</strong> Hallucination (when a model generates or describes objects or details that are not actually present in the input image) and data bias (skewed outputs favoring certain groups due to imbalanced training data or embedded stereotypes). Analyzing CLIPScore, Hessel et al. note that cross-modal models can exhibit hallucinations—confidently describing things absent from the scene—and inherit social biases and stereotypes present in unfiltered internet training data. For instance, if an AI tool generates or captions a presentation image showing a woman standing in a laboratory, training stereotypes can trigger a hallucinated assumption that labels her a nurse rather than an engineer (Hessel et al., 2021).</p>
-        </div>
-
-        <h2>Self-Made Concept Diagrams</h2>
-        <div class="block-card diagram-box">
-          <img src="section-5擴散模型.jpeg" alt="Diffusion Process Overview Diagram">
-          <p class="diagram-caption"><strong>Diffusion Process Overview:</strong> Shows Forward Process (adding Gaussian Noise via Noise Schedule β<sub>t</sub> from Original Image (1) → (⋯) → (t) → (t+1)) and Reverse Process (via Noise Prediction ϵ-prediction U-Net block, linked to (1) Denoising Score Matching and (2) Langevin Dynamics).</p>
-
-          <img src="section-5 U-NET.jpeg" alt="2D U-Net vs. 3D U-Net Diagram">
-          <p class="diagram-caption"><strong>2D U-Net vs. 3D U-Net:</strong> Contrasts a 2D U-Net (Single Planar Image) with a 3D U-Net featuring Temporal Attention and Spatial Attention executed in an Interleaved Execution manner.</p>
-
-          <img src="section-5 生成式.jpeg" alt="End-to-End Cross-Modal Generation and Evaluation Pipeline Diagram">
-          <p class="diagram-caption"><strong>End-to-End Cross-Modal Generation &amp; Evaluation Pipeline:</strong> Shows Text Description and Image entering Contrastive Learning, passing through U-Net with Attention Mechanisms: Subtracting Noise across progressive denoising steps, and being evaluated via Image Distribution Distance (FID) and Image–Text Alignment (CLIP Score).</p>
         </div>
 
         <h2>Comparison and Structured Summary</h2>
@@ -298,7 +292,7 @@
         <div class="note-box">
           <p><strong>Use of AI Tools and Content Organization:</strong> Gemini Notebook was used as a study and drafting aid to clarify technical concepts such as diffusion models (DDPM, Video Diffusion), CLIP contrastive learning, and FID/CLIPScore evaluation metrics, and to structure the six-step outline, comparison tables, and conceptual workflow diagrams in accordance with course guidelines.<br>
           <strong>Fact-Checking and Content Verification:</strong> All technical claims, quantitative figures, and real-world examples were verified directly against the six primary English research papers (Ho et al., 2020; Ho et al., 2022; Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021; Carlini et al., 2023) and official arXiv sources, then synthesized in the author's own words after confirming accuracy.<br>
-          <strong>Translation and Language Polishing:</strong> Gemini was used to translate the author's Chinese text into English and refine phrasing; after translation, key terminology (such as denoising score matching, reconstruction guidance, and Fréchet Inception Distance) was checked against the original English papers to ensure accuracy and fidelity to the sources.</p>
+          <strong>Translation and Visual Localization:</strong> Gemini was used to translate the author's original Chinese text and self-made Chinese concept diagrams into English; after translation, both the text and the visual labels in the four diagrams (overview mind map, diffusion process, 2D vs. 3D U-Net, and cross-modal evaluation pipeline) were verified against the original English papers to ensure terminological accuracy and fidelity to the sources.</p>
         </div>
       </section>
     </div>
