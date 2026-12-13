@@ -157,9 +157,10 @@ mark.hl-topic {
 }
 
 mark.hl-quote {
-  background-color: #f7a5a5;
-  padding: 2px 5px;
-  border-radius: 3px;
+  background-color: transparent;
+  color: #64748b;
+  font-style: italic;
+  padding: 0;
 }
 
 mark.hl-source {
