@@ -163,6 +163,14 @@ mark.hl-quote {
   padding: 0;
 }
 
+mark.hl-quote::before {
+  content: "“";
+}
+
+mark.hl-quote::after {
+  content: "”";
+}
+
 mark.hl-source {
   background-color: color-mix(in srgb, #e6a23c 20%, transparent);
   padding: 1px 5px;
