@@ -295,11 +295,65 @@
       <hr>
 
       <h3>2. Datasets</h3>
+      <h4>1.2.1 Definition of a Dataset &amp; Multimedia Data Formats</h4>
       <p>
-        Data-driven multimedia models require large, diverse, and accurately annotated datasets to generalize to real-world environments. Benchmark datasets—such as <b>ImageNet</b> (millions of labelled images across 1,000 categories) and <b>MS COCO</b> (images with object bounding boxes and captions)—provide standard training grounds and fair evaluation benchmarks across research teams.<br>
-        <span style="font-size: 14px;">Source: Deng et al. (2009), ImageNet, CVPR 2009, <a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CVPR.2009.5206848</a>.</span>
+        In Machine Learning and Multimedia AI, a dataset is the foundational fuel from which models learn patterns and representations 
+        <mark class="hl-source">(Sources: Goodfellow, Bengio, &amp; Courville, <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener">Deep Learning</a>, Ch. 5 &amp; <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener">Ch. 9</a>; Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a>, 3rd Ed.)</mark>:
       </p>
-
+      <ul>
+        <li>
+          <strong>Basic Composition:</strong> A dataset is a collection of <em>examples</em> (or data points), where each example consists of a set of quantitatively measured <em>features</em>—for instance, the pixel values of a digital image. In raw storage, structured tabular datasets are commonly organized as spreadsheets or CSV files.
+        </li>
+        <li>
+          <strong>Representing Heterogeneous Multimedia Data:</strong> While structured data is mathematically represented as a fixed-dimension <em>design matrix</em>, multimedia examples—such as photographs of varying resolutions or audio recordings of different durations—cannot be expressed as fixed-length vectors and are instead described as sets of variable-sized examples. Viewed as grid topologies, multimedia datasets typically span <strong>1-D audio waveforms</strong>, <strong>2-D audio spectrograms</strong>, <strong>2-D color images</strong> ($\text{height} \times \text{width} \times \text{RGB channels}$), and <strong>3-D color video volumes</strong> ($\text{time} \times \text{height} \times \text{width}$).
+        </li>
+        <li>
+          <strong>Labeled vs. Unlabeled Examples:</strong>
+          <ul style="margin-top: 0.4rem;">
+            <li><strong>Labeled Examples:</strong> Contain both input features and a corresponding target answer or <em>label</em> (e.g., an object category tag for a photo or a text transcript for a speech clip), primarily used for supervised training.</li>
+            <li><strong>Unlabeled Examples:</strong> Contain only input features without ground-truth labels, used in unsupervised learning, self-supervised pre-training, or during real-world model <em>inference</em>.</li>
+          </ul>
+        </li>
+      </ul>
+      
+      <h4>1.2.2 Why Dataset Scale Ignited the Multimedia Deep Learning Boom</h4>
+      <p>
+        Although artificial neural networks were explored as early as the 1950s, they became transformative only in recent decades largely due to societal digitization and the rise of "Big Data," which enabled exponential growth in benchmark dataset scale 
+        <mark class="hl-source">(Sources: Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener">Deep Learning</a>, Ch. 1 &amp; <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener">Ch. 5</a>; Li, Drew, &amp; Liu, <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener">Fundamentals of Multimedia</a>, 3rd Ed.; Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a>, 3rd Ed.)</mark>:
+      </p>
+      <ul>
+        <li>
+          <strong>Empirical Rules of Thumb for Data Volume:</strong> According to empirical guidelines in <em>Deep Learning</em>, a supervised deep learning algorithm generally requires roughly <strong>5,000 labeled examples per category</strong> to achieve acceptable performance, and at least <strong>10 million labeled examples</strong> to match or exceed human-level performance. In general, increasing the training set size systematically lowers a model's expected <em>generalization error</em>.
+        </li>
+        <li>
+          <strong>Evolution of Representative Multimedia Benchmark Datasets:</strong>
+          <ul style="margin-top: 0.4rem;">
+            <li><strong>Early Foundational Benchmarks:</strong> Classical tabular datasets like <em>Iris</em> (1936, 150 botanical measurements) gave way to image benchmarks such as <em>MNIST</em> (~60,000 handwritten digit images, famously dubbed the "fruit fly of machine learning" by Geoffrey Hinton) and <em>CIFAR-10</em>.</li>
+            <li><strong>Million-Scale Multimedia Datasets:</strong> The late 2000s and early 2010s introduced large-scale datasets including <em>SVHN</em> (Street View House Numbers), <em>ImageNet / ILSVRC</em> (covering over 1,000 object categories and catalyzing modern CNN breakthroughs), and <em>Sports-1M</em> (over one million sports videos).</li>
+            <li><strong>Specialized Retrieval &amp; Digital Archive Datasets:</strong> Domain-specific benchmarks include <em>TRECVID</em> for video retrieval evaluation, <em>Oxford</em>, <em>Holidays</em>, <em>NUS-WIDE</em>, <em>SUN</em>, and <em>Landmarks</em> for Content-Based Image Retrieval (CBIR), as well as the <em>Newspaper Navigator Dataset</em>, which extracts visual content from 16 million historic newspaper pages.</li>
+          </ul>
+        </li>
+      </ul>
+      
+      <h4>1.2.3 Dataset Splitting: Training, Validation, and Test Sets</h4>
+      <p>
+        What distinguishes machine learning from pure numerical optimization is the requirement that a model perform well on <strong>new, previously unseen inputs</strong>—minimizing <em>generalization error</em> (test error) rather than merely training error. To evaluate this reliably, a dataset is strictly partitioned into three non-overlapping subsets 
+        <mark class="hl-source">(Sources: Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener">Deep Learning</a>, Ch. 5; Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a>, 3rd Ed.)</mark>:
+      </p>
+      <ol>
+        <li>
+          <strong>Training Set (~80% of development data):</strong> The subset read directly by the learning algorithm to optimize internal model parameters (weights).
+        </li>
+        <li>
+          <strong>Validation Set (~20% of development data):</strong> Held out from parameter updates and used during or after training for preliminary quality checks, tuning <strong>hyperparameters</strong>, and preventing <em>overfitting</em>.
+        </li>
+        <li>
+          <strong>Test Set (Strictly Isolated Holdout):</strong> Kept completely separate from both training and hyperparameter selection, used only once after the final model is locked in to obtain an unbiased estimate of real-world generalization performance.
+        </li>
+        <li>
+          <strong>Practical Considerations ($k$-Fold Cross-Validation &amp; Benchmark Staleness):</strong> When a dataset is too small for a single split to be statistically reliable, <strong>$k$-fold cross-validation</strong> partitions the data into $k$ subsets and averages performance across $k$ rotated trials (at the cost of higher computation). Furthermore, if the research community repeatedly tunes algorithms against the same public test set over many years, the benchmark can become <em>stale</em> and yield overly optimistic scores—requiring the continuous creation of newer, more challenging datasets.
+        </li>
+      </ol>
       <hr>
 
       <h3>3. Supervised Tasks</h3>
