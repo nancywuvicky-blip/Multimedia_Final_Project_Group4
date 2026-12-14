@@ -1096,16 +1096,55 @@
   </footer>
 </body>
 
-<!-- 自動生成左側固定大綱（不影響其他組員頁面） -->
+<!-- 自動生成左側固定大綱 + 頂部捲動固定標題列（不影響其他組員頁面） -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const main = document.querySelector("main");
+  const header = document.querySelector("header");
   if (!main) return;
 
   // 1. 動態插入專屬 CSS 樣式
   const style = document.createElement("style");
   style.textContent = `
     html { scroll-behavior: smooth; }
+
+    /* 捲動後出現的輕薄頂部固定列 */
+    .sticky-chapter-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #1e3a5f;
+      color: #bae6fd;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transform: translateY(-100%);
+      transition: transform 0.25s ease;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .sticky-chapter-bar.visible {
+      transform: translateY(0);
+    }
+    .sticky-chapter-bar a {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+    .sticky-chapter-bar a:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 桌面版雙欄排版：左側目錄 + 右側主內容 */
     .auto-toc-wrapper {
       display: flex;
       align-items: flex-start;
@@ -1116,10 +1155,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     .auto-toc-sidebar {
       position: sticky;
-      top: 24px;
+      top: 56px; /* 預留上方固定標題列的高度，避免被遮住 */
       width: 250px;
       flex-shrink: 0;
-      max-height: calc(100vh - 48px);
+      max-height: calc(100vh - 76px);
       overflow-y: auto;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -1157,11 +1196,25 @@ document.addEventListener("DOMContentLoaded", () => {
     @media (max-width: 960px) {
       .auto-toc-wrapper { display: block; padding: 0 12px; }
       .auto-toc-sidebar { display: none; }
+      .sticky-chapter-bar { padding: 8px 16px; font-size: 0.88rem; }
     }
   `;
   document.head.appendChild(style);
 
-  // 2. 自動用容器包住現有的 <main>，並在左側建立目錄欄
+  // 2. 建立頂部輕薄固定標題列（自動讀取頁面的 h1 標題）
+  const pageTitle = header && header.querySelector("h1")
+    ? header.querySelector("h1").textContent.trim()
+    : "Chapter 1｜Fundamentals of Multimedia AI";
+
+  const stickyBar = document.createElement("div");
+  stickyBar.className = "sticky-chapter-bar";
+  stickyBar.innerHTML = `
+    <span>${pageTitle}</span>
+    <a href="#" title="回到頂部導覽列">Top ↑</a>
+  `;
+  document.body.prepend(stickyBar);
+
+  // 3. 自動用容器包住現有的 <main>，並在左側建立目錄欄
   const wrapper = document.createElement("div");
   wrapper.className = "auto-toc-wrapper";
   main.parentNode.insertBefore(wrapper, main);
@@ -1174,7 +1227,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wrapper.appendChild(aside);
   wrapper.appendChild(main);
 
-  // 3. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題，以及 Practical Applications 底下的 h3）
+  // 4. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題與 Practical Applications 底下的 h3）
   const headings = main.querySelectorAll("h2, h3");
   const links = [];
   let skipH3 = false;
@@ -1183,13 +1236,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (h.closest(".notebook-note") || h.closest(".notebook-card")) return;
 
     const titleText = h.textContent.trim();
-
-    // 遇到 H2 時，判斷是否為 Practical Applications
     if (h.tagName === "H2") {
       skipH3 = (titleText === "Practical Applications");
     }
-
-    // 若在 Practical Applications 底下，跳過所有 H3
     if (h.tagName === "H3" && skipH3) return;
 
     if (!h.id) h.id = "toc-sec-" + index;
@@ -1205,8 +1254,15 @@ document.addEventListener("DOMContentLoaded", () => {
     links.push({ id: h.id, el: h, link: a });
   });
 
-  // 4. 捲動時自動高亮當前章節
+  // 5. 捲動偵測：控制頂部標題列顯示時機 + 左側大綱高亮
   window.addEventListener("scroll", () => {
+    // 當原本的 <header> 完全捲出畫面外時，顯示頂部輕薄標題列
+    if (header) {
+      const headerBottom = header.offsetTop + header.offsetHeight;
+      stickyBar.classList.toggle("visible", window.scrollY > headerBottom);
+    }
+
+    // 左側大綱自動高亮當前閱讀章節
     let current = "";
     links.forEach(({ id, el }) => {
       if (window.scrollY >= el.offsetTop - 130) current = id;
