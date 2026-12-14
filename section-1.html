@@ -660,24 +660,92 @@
 
       <hr>
 
-      <h3>5. Pretrained Models</h3>
+      <h3>1.5 Pretrained Models</h3>
+      <h4>1.5.1 Paradigm Shift: From Training from Scratch to Pre-Training &amp; Fine-Tuning</h4>
       <p>
-        Training large neural networks from scratch requires massive datasets and weeks of GPU computation. Instead, practitioners use <b>transfer learning</b> by taking a <b>pretrained model</b> already trained on a large general dataset (such as ImageNet) and fine-tuning it on a smaller, specialized dataset—dramatically reducing training time while improving accuracy.<br>
-        <span style="font-size: 14px;">Source: Pan &amp; Yang (2010), A Survey on Transfer Learning, IEEE TKDE, <a href="https://doi.org/10.1109/TKDE.2009.191" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TKDE.2009.191</a>.</span>
+        Modern Multimedia AI has shifted away from training isolated task-specific models from scratch toward adapting general-purpose <strong>Foundation Models</strong>:
+        <mark class="hl-source">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 4.1, 4.4–4.7 &amp; Glossary)
+          </a>
+        </mark>
       </p>
+      <ul>
+        <li>
+          <strong>Foundation Models &amp; Fine-Tuning:</strong> A <em>foundation model</em> is defined as <em>"starting points for creating more specialized machine learning models,"</em> while <em>fine-tuning</em> refers to <em>"taking a pre-trained model and adjusting its parameters slightly to adapt to a new but related task."</em>
+        </li>
+        <li>
+          <strong>Two-Stage Adaptation Pipeline:</strong> Previously, building separate translation, classification, or recognition systems required training dedicated networks from scratch using costly, manually labeled datasets. Modern workflows instead pre-train a general <em>base model</em> on massive data, then adapt it to downstream tasks via lightweight fine-tuning, prompt engineering, or model distillation. As Andrej Karpathy observed, <em>"the whole setting of training a neural network from scratch on some target task (like digit recognition) is quickly becoming outdated due to finetuning, especially with the emergence of foundation models like GPT."</em>
+        </li>
+        <li>
+          <strong>Cross-Chapter Connection:</strong> This two-stage paradigm explains why downstream multimedia architectures in later chapters—such as U-Net and SAM (Ch. 3), Whisper and YAMNet (Ch. 4), and CLIP and diffusion models (Ch. 5)—build directly upon pre-trained backbones rather than collecting labeled data from zero.
+        </li>
+      </ul>
+      <h4>1.5.2 Two Core Pre-Training Pathways Across Vision, Audio, and Multimodal AI</h4>
+      <p>
+        Depending on the media modality and supervision signal, pre-training follows two primary technical trajectories:
+        <mark class="hl-source">
+          <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+            Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (Ch. 21.5.5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.6.4, 4.3–4.5 &amp; 5.1)
+          </a>
+        </mark>
+      </p>
+      <ol>
+        <li>
+          <strong>Visual Supervised Pre-Training &amp; Feature Extraction (ImageNet CNNs):</strong> In computer vision and Content-Based Image Retrieval (CBIR), convolutional networks (such as AlexNet, VGGNet, GoogLeNet, and ResNet) are first pre-trained on large labeled benchmarks like ImageNet and reused in two ways:
+          <ul style="margin-top: 0.4rem;">
+            <li><strong>Generic Feature Extractor:</strong> Feeding new images into the frozen pre-trained CNN and extracting high-level fully connected activations (<em>neural codes</em>) for object recognition or similarity retrieval.</li>
+            <li><strong>Transfer Fine-Tuning:</strong> Initializing a target network with ImageNet weights and re-training on domain-specific images (e.g., landmarks or medical scans) to adapt to shifted visual distributions—serving as the backbone for Ch. 2 object detectors and Ch. 3 segmentation encoders (e.g., U-Net).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Self-Supervised &amp; Multimodal Pre-Training (Transformers &amp; LMMs):</strong> <strong>Self-Supervised Learning (SSL)</strong> eliminates manual labeling by automatically deriving <em>pseudo-labels</em> from the intrinsic structure of raw data (such as masked token prediction in BERT or next-token prediction in GPT). Combining parallelizable Transformers with SSL produced Large Language Models and <strong>Large Multimodal Models (LMMs)</strong> (e.g., GPT-4V/4o, Claude, Gemini). Unlike early systems that relied on text as an intermediate bridge, modern LMMs are <em>natively</em> trained across images, audio, and video—a paradigm that also powers audio foundation models like Whisper and YAMNet (Ch. 4) as well as contrastive vision–language models like CLIP (Ch. 5, trained on 400 million web image–text pairs).
+        </li>
+      </ol>
 
-      <h3 style="margin-top: 20px;">Summary Table: Traditional ML vs. Deep Learning in Multimedia</h3>
-      <table>
-        <tr>
-          <th>Aspect</th>
-          <th>Traditional Machine Learning</th>
-          <th>Deep Learning (Modern Multimedia AI)</th>
-        </tr>
-        <tr>
-          <td>Feature extraction</td>
-          <td>Hand-crafted by domain experts</td>
-        </tr>
-      </table>
+      <h4>1.5.3 Downstream Adaptation Without Retraining: Prompting, RLHF, and RAG</h4>
+      <p>
+        Large pre-trained models can be steered toward new multimedia tasks at inference time without updating core weights:
+        <mark class="hl-source">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.6.6, 4.5.2, 4.7, 5.3.5, 5.11.6, B.2 &amp; Glossary)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Zero-Shot &amp; Few-Shot Prompting:</strong> In <em>zero-shot prompting</em>, <em>"no demonstrations are allowed and only an instruction in natural language is given to the model"</em> (Brown et al., 2020), whereas <em>few-shot prompting</em> provides a handful of input–output examples inside the prompt context so the model adapts on the fly.
+        </li>
+        <li>
+          <strong>Multimodal Visual Pointing:</strong> Vision-enabled LMMs allow users to combine text instructions with spatial visual prompts—such as clicking points, drawing arrows, or sketching bounding boxes directly on an image—anticipating promptable segmentation in SAM (Ch. 3) and text-guided image generation in Ch. 5.
+        </li>
+        <li>
+          <strong>Alignment (RLHF) &amp; External Knowledge (RAG):</strong> Base models are typically aligned via <strong>Reinforcement Learning from Human Feedback (RLHF)</strong> to follow human intent safely, and paired with <strong>Retrieval-Augmented Generation (RAG)</strong> to ground responses in up-to-date external databases without retraining billions of parameters.
+        </li>
+      </ul>
+      
+      <h4>1.5.4 Access Ecosystem &amp; Practical Risks</h4>
+      <p>
+        While foundation models dramatically lower downstream development effort, their creation and deployment introduce distinct structural trade-offs and risks:
+        <mark class="hl-source">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.2, 1.7, 4.8, B.2.4 &amp; Glossary)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>High Pre-Training Barrier &amp; Dual Access Channels:</strong> Training frontier foundation models from scratch requires tens to hundreds of millions of dollars, months of GPU compute, and web-scale corpora—restricting creation to major organizations. Practitioners instead access them either via commercial APIs (e.g., OpenAI GPT models) or by downloading open-weight models from repositories like Hugging Face (e.g., Meta LLaMA, Google Flan-T5, Whisper, YAMNet, and SAM) for local fine-tuning and deployment.
+        </li>
+        <li>
+          <strong>Systemic Risks of Pre-Trained Models:</strong> Probabilistic generation can yield fluent yet factually fabricated <em>hallucinations</em>; internet-scale SSL corpora may encode copyrighted material, private data, and social biases; massive parameter counts create opaque <em>black boxes</em>; and powerful multimodal synthesis enables realistic <em>deepfakes</em> across image, video, and voice—risks examined in greater depth under multimedia generation in Chapter 5 (Section 5.6, Hidden Risks).
+        </li>
+      </ul>
       
     </section>
 
