@@ -490,13 +490,112 @@
 
       <hr>
 
-      <h3>4. Training vs. Inference</h3>
+      <h3>1.4 Training vs. Inference</h3>
+      <h4>1.4.1 Core Definitions &amp; Machine Learning Lifecycle</h4>
       <p>
-        Building and deploying an AI system involves two distinct phases:<br>
-        • <b>Training:</b> The model processes batches of labelled data, calculates prediction errors via a loss function, and iteratively updates millions of internal weights using backpropagation and gradient descent (computationally intensive, typically run on GPUs).<br>
-        • <b>Inference:</b> Once trained, the model weights are frozen and applied to unseen real-world inputs to produce fast predictions on servers or edge devices (like smartphones).<br>
-        <span style="font-size: 14px;">Source: <a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n Course Notes</a>.</span>
+        Deploying a Multimedia AI system involves two distinct operational phases—<strong>Training</strong> and <strong>Inference</strong>—embedded within an end-to-end engineering workflow:
+        <mark class="hl-source">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Glossary)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.schandpublishing.com/books/tech-professional/computer-science/python-with-machine-learning/9789352835102/" target="_blank" rel="noopener noreferrer">
+            Mohan &amp; Karunakar, <i>Python with Machine Learning</i>
+          </a>
+        </mark>
       </p>
+      <ul>
+        <li>
+          <strong>Training (Parameter Optimization):</strong> Defined as <em>"the process of determining the ideal parameters comprising a model. During training, a system reads in examples and gradually adjusts parameters."</em> This phase relies on <strong>labeled examples</strong> (<em>"A labeled example consists of one or more features and a label. Labeled examples are used during training"</em>).
+        </li>
+        <li>
+          <strong>Inference (Real-World Prediction):</strong> Defined as <em>"the process of making predictions by applying a trained model to unlabeled examples."</em> Here, the model processes <strong>unlabeled examples</strong> (<em>"An unlabeled example consists of one or more features but no label. Unlabeled examples are used during inference and use"</em>) without altering its learned weights.
+        </li>
+        <li>
+          <strong>End-to-End ML Lifecycle:</strong> Following the standard roadmap for constructing machine learning systems, data moves sequentially through four stages: <strong>Preprocessing</strong> (cleaning and splitting raw features and labels into training and test sets) &rarr; <strong>Learning</strong> (fitting the model on training data) &rarr; <strong>Evaluation</strong> (benchmarking generalization on the test set) &rarr; <strong>Prediction</strong> (deploying the model for inference on new data).
+        </li>
+      </ul>
+
+        <h4>1.4.2 Forward Propagation vs. Back-Propagation</h4>
+        <p>
+          At the neural network execution level, inference and training differ fundamentally in data flow direction and memory overhead:
+          <mark class="hl-source">
+            <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener noreferrer">
+              Goodfellow et al., <i>Deep Learning</i> (Ch. 6.5)
+            </a>
+          </mark>
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
+              Goodfellow et al., <i>Deep Learning</i> (Ch. 9.8)
+            </a>
+          </mark>
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+              Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.2 &amp; 4.8.7)
+            </a>
+          </mark>
+        </p>
+        <ul>
+          <li>
+            <strong>Inference Requires Only Forward Propagation:</strong> An input vector <em>x</em> flows forward through successive hidden layers to produce a prediction <em>&ycirc;</em>. Because no loss function or weight update is computed, applying a pre-trained model during inference does not require retraining.
+          </li>
+          <li>
+            <strong>Training Requires Loss Computation &amp; Back-Propagation:</strong> During training, forward propagation continues onward to compute a scalar cost <em>J</em>(<em>&theta;</em>) measuring the discrepancy between <em>&ycirc;</em> and the ground truth. The <strong>back-propagation</strong> algorithm then propagates this cost information backward through the network to compute gradients, which optimization algorithms (such as gradient descent) use to update parameters.
+          </li>
+          <li>
+            <strong>Asymmetric Memory &amp; Compute Demands:</strong> Training demands substantially higher memory and compute because intermediate activations from every hidden layer must be cached until back-propagation returns. In contrast, inference executes only the forward pass, prioritizing fast execution speed and low resource footprint during deployment.
+          </li>
+        </ul>
+
+      <h4>1.4.3 Static (Offline) vs. Dynamic (Online) Execution Modes</h4>
+      <p>
+        Depending on application latency and data update frequency, training and inference operate in either batch or real-time modes:
+        <mark class="hl-source">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Glossary)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Static / Offline Inference:</strong> Where <em>static</em> means <em>"done once rather than continuously,"</em> static inference is defined as <em>"a process in which a model generates a batch of predictions at a time"</em>—well suited for offline batch indexing of video archives or large document collections.
+        </li>
+        <li>
+          <strong>Dynamic / Online Inference &amp; Training:</strong> Online inference is defined as <em>"generating predictions on demand"</em> (essential for interactive voice assistants and real-time object detection), while <em>dynamic training</em> refers to <em>"the process of training frequently or continuously"</em> as fresh streaming data arrives.
+        </li>
+      </ul>
+      
+      <h4>1.4.4 Compute Cost, Latency (QoS), and Sequence Discrepancies in Multimedia Systems</h4>
+      <p>
+        Deploying Multimedia AI across networks introduces critical engineering trade-offs between computation cost, communication latency, and sequential stability:
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 9.8 &amp; <a href="https://www.deeplearningbook.org/contents/rnn.html" target="_blank" rel="noopener noreferrer">Ch. 10.2.1</a>)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+            Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (Ch. 1.4 &amp; Ch. 18)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 3.10 &amp; 4.8.7)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Upfront Training Cost vs. Long-Term Inference Scale:</strong> While pre-training large models requires intensive GPU clusters running for weeks or months, <em>Deep Learning</em> highlights that <em>"in the commercial setting, it is typical to devote more resources to deployment of a network than to its training."</em> Serving continuous inference queries to millions of users incurs substantial long-term energy and infrastructure costs.
+        </li>
+        <li>
+          <strong>Strict Latency (QoS) &amp; Cloud–Edge Offloading:</strong> Interactive multimedia applications such as AR/VR and cloud gaming enforce stringent Quality of Service (QoS) latency budgets—often requiring responses within 100–200 ms or even under 10 ms. Centralized cloud servers connected over the wide-area internet typically introduce hundred-millisecond delays alongside bandwidth and privacy concerns. Combining <strong>computation offloading</strong> (overcoming mobile battery and compute limits) with <strong>edge computing</strong> (placing inference closer to end users) reduces response latency, conserves bandwidth, and keeps sensitive media local.
+        </li>
+        <li>
+          <strong>Train–Inference Discrepancy in Sequence Models (Teacher Forcing):</strong> Sequential multimedia tasks (such as speech recognition or caption generation) frequently use <em>teacher forcing</em> during training—feeding the ground-truth target <em>y</em><sup>(<em>t</em>)</sup> directly as the next time-step input. At inference time, ground truth is unavailable and the model must run in <em>free-running mode</em> on its own prior predictions, which can cause distribution shift if early prediction errors accumulate.
+        </li>
+      </ul>
 
       <hr>
 
