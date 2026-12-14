@@ -596,6 +596,67 @@
           <strong>Train–Inference Discrepancy in Sequence Models (Teacher Forcing):</strong> Sequential multimedia tasks (such as speech recognition or caption generation) frequently use <em>teacher forcing</em> during training—feeding the ground-truth target <em>y</em><sup>(<em>t</em>)</sup> directly as the next time-step input. At inference time, ground truth is unavailable and the model must run in <em>free-running mode</em> on its own prior predictions, which can cause distribution shift if early prediction errors accumulate.
         </li>
       </ul>
+      <div style="overflow-x: auto; margin: 1.5rem 0;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+          <thead>
+            <tr style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Dimension</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Training Phase</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Inference Phase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Primary Goal</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Determine ideal model parameters (weights) from experience.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Apply the trained model to generate predictions on new data.</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Data Input</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Labeled examples</strong> (features + ground-truth target).</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Unlabeled examples</strong> (features only, no ground truth).</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Computation Flow</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Forward propagation + loss computation + <strong>back-propagation</strong>.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Forward propagation only</strong> (weights remain frozen).</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Memory &amp; Compute</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">High memory &amp; GPU compute (must cache intermediate hidden states).</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Optimized for low latency, fast execution, and edge efficiency.</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Execution Modes</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Batch offline training or continuous <em>dynamic training</em>.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><em>Static (offline)</em> batch indexing or <em>dynamic (online)</em> on-demand predictions.</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Cost &amp; QoS Focus</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Upfront GPU cluster time &amp; energy (weeks/months for large models).</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Long-term commercial scale &amp; strict QoS latency (&lt;10–200 ms for AR/VR).</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 0.5rem; font-size: 0.88rem; color: #52627b;">
+          <strong>Table 1:</strong> Key engineering and operational differences between Training and Inference in Multimedia AI.
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener noreferrer">
+              Goodfellow et al., <i>Deep Learning</i> (Ch. 6.5 &amp; Ch. 9.8)
+            </a>
+          </mark>
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+              Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Glossary &amp; Ch. 4.8.7)
+            </a>
+          </mark>
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+              Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (Ch. 18)
+            </a>
+          </mark>
+        </p>
+      </div>
 
       <hr>
 
@@ -617,6 +678,7 @@
           <td>Hand-crafted by domain experts</td>
         </tr>
       </table>
+      
     </section>
 
      <h2 style="margin-top: 2.5rem;"> Practical Applications </h2>
