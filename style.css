@@ -175,8 +175,6 @@ mark.hl-source {
   background-color: color-mix(in srgb, #e6a23c 20%, transparent);
   padding: 1px 5px;
   border-radius: 3px;
-  text-decoration: underline;
-  color: inherit;
 }
 
 mark.hl-source a {
