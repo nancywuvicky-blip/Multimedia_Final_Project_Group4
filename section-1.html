@@ -1095,4 +1095,114 @@
     看要寫甚麼
   </footer>
 </body>
+
+<!-- 自動生成左側固定大綱（不影響其他組員頁面） -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  // 1. 動態插入專屬 CSS 樣式
+  const style = document.createElement("style");
+  style.textContent = `
+    html { scroll-behavior: smooth; }
+    .auto-toc-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .auto-toc-sidebar {
+      position: sticky;
+      top: 24px;
+      width: 250px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.86rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .auto-toc-sidebar h4 {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      border-bottom: 2px solid #bae6fd;
+      padding-bottom: 6px;
+    }
+    .auto-toc-sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .auto-toc-sidebar li { margin-bottom: 5px; }
+    .auto-toc-sidebar li.toc-h3 {
+      padding-left: 14px;
+      border-left: 2px solid #e2e8f0;
+      margin-left: 4px;
+      font-size: 0.82rem;
+    }
+    .auto-toc-sidebar a {
+      display: block;
+      color: #475569;
+      text-decoration: none;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .auto-toc-sidebar a:hover { background: #e0f2fe; color: #0369a1; }
+    .auto-toc-sidebar a.active { background: #bae6fd; color: #0c4a6e; font-weight: 700; }
+    .auto-toc-wrapper main { flex: 1; min-width: 0; margin: 0; }
+    @media (max-width: 960px) {
+      .auto-toc-wrapper { display: block; padding: 0 12px; }
+      .auto-toc-sidebar { display: none; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 2. 自動用容器包住現有的 <main>，並在左側建立目錄欄
+  const wrapper = document.createElement("div");
+  wrapper.className = "auto-toc-wrapper";
+  main.parentNode.insertBefore(wrapper, main);
+
+  const aside = document.createElement("aside");
+  aside.className = "auto-toc-sidebar";
+  aside.innerHTML = "<h4>Page Outline</h4><ul></ul>";
+  const ul = aside.querySelector("ul");
+
+  wrapper.appendChild(aside);
+  wrapper.appendChild(main);
+
+  // 3. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題）
+  const headings = main.querySelectorAll("h2, h3");
+  const links = [];
+
+  headings.forEach((h, index) => {
+    if (h.closest(".notebook-note") || h.closest(".notebook-card")) return;
+    if (!h.id) h.id = "toc-sec-" + index;
+
+    const li = document.createElement("li");
+    if (h.tagName === "H3") li.className = "toc-h3";
+
+    const a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = h.textContent.trim();
+    li.appendChild(a);
+    ul.appendChild(li);
+    links.push({ id: h.id, el: h, link: a });
+  });
+
+  // 4. 捲動時自動高亮當前章節
+  window.addEventListener("scroll", () => {
+    let current = "";
+    links.forEach(({ id, el }) => {
+      if (window.scrollY >= el.offsetTop - 130) current = id;
+    });
+    links.forEach(({ id, link }) => {
+      link.classList.toggle("active", id === current);
+    });
+  });
+});
+</script>
 </html>
