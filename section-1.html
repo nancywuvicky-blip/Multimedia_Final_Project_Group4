@@ -1174,12 +1174,24 @@ document.addEventListener("DOMContentLoaded", () => {
   wrapper.appendChild(aside);
   wrapper.appendChild(main);
 
-  // 3. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題）
+  // 3. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題，以及 Practical Applications 底下的 h3）
   const headings = main.querySelectorAll("h2, h3");
   const links = [];
+  let skipH3 = false;
 
   headings.forEach((h, index) => {
     if (h.closest(".notebook-note") || h.closest(".notebook-card")) return;
+
+    const titleText = h.textContent.trim();
+
+    // 遇到 H2 時，判斷是否為 Practical Applications
+    if (h.tagName === "H2") {
+      skipH3 = (titleText === "Practical Applications");
+    }
+
+    // 若在 Practical Applications 底下，跳過所有 H3
+    if (h.tagName === "H3" && skipH3) return;
+
     if (!h.id) h.id = "toc-sec-" + index;
 
     const li = document.createElement("li");
@@ -1187,7 +1199,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const a = document.createElement("a");
     a.href = "#" + h.id;
-    a.textContent = h.textContent.trim();
+    a.textContent = titleText;
     li.appendChild(a);
     ul.appendChild(li);
     links.push({ id: h.id, el: h, link: a });
