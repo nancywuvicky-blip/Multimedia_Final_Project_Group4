@@ -749,8 +749,63 @@
       
     </section>
 
-     <h2 style="margin-top: 2.5rem;"> Practical Applications </h2>
-    <section>
+    <h2>Practical Applications</h2>
+    <p>
+      In real-world systems, Multimedia AI rarely relies on a single isolated modality. Instead, practical applications integrate visual, auditory, and textual perception within end-to-end pipelines—connecting the foundational concepts of Chapter 1 to the specialized architectures explored in Chapters 2 through 5:
+      <mark class="hl-source">
+        <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+          Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (Ch. 1 &amp; Ch. 21)
+        </a>
+      </mark>
+      <mark class="hl-source" style="margin-left: 6px;">
+        <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+          Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 11 &amp; Ch. 14)
+        </a>
+      </mark>
+    </p>
+    
+    <h3>1. Smart Healthcare &amp; Computer-Aided Diagnosis</h3>
+    <p>
+      <strong>Application Scenario:</strong> Modern clinical workflows combine medical imaging modalities (such as X-ray, MRI, and ultrasound) with physicians' spoken diagnostic notes to improve diagnostic accuracy and efficiency.
+    </p>
+    <ul>
+      <li>
+        <strong>Visual Screening &amp; Localization:</strong> Image classifiers and object detectors screen scans for anomalies and localize target organs (<em>&rarr; See Chapter 2: Image Classification &amp; Object Detection</em>).
+      </li>
+      <li>
+        <strong>Pixel-Level Lesion Segmentation:</strong> Semantic segmentation models delineate exact tumor boundaries and measure lesion area for quantitative treatment planning (<em>&rarr; See Chapter 3: Image Segmentation &amp; U-Net</em>).
+      </li>
+      <li>
+        <strong>Clinical Speech Transcription:</strong> Automatic speech recognition (ASR) transcribes physicians' verbal observations into structured electronic health records (<em>&rarr; See Chapter 4: Speech &amp; Audio Intelligence</em>).
+      </li>
+    </ul>
+
+    <section style="margin-top: 2.5rem;" class="notebook-note">
+    <h3>2. Autonomous Driving &amp; Intelligent Cockpits</h3>
+    <p>
+      <strong>Application Scenario:</strong> Self-driving vehicles and smart cockpits operate under strict millisecond-level latency (QoS) constraints, requiring simultaneous perception of road geometry and interior/exterior acoustic cues via low-latency edge inference.
+    </p>
+    <ul>
+      <li>
+        <strong>Real-Time Scene &amp; Obstacle Perception:</strong> Exterior cameras continuously detect surrounding vehicles, pedestrians, and traffic signals (<em>&rarr; See Chapter 2</em>), while semantic and panoptic segmentation distinguish drivable road surfaces, sidewalks, and obstacle contours (<em>&rarr; See Chapter 3</em>).
+      </li>
+      <li>
+        <strong>In-Cabin Voice &amp; Environmental Audio Awareness:</strong> Microphone arrays process natural-language driver voice commands alongside environmental sound classification—such as detecting emergency sirens or collision alerts—demonstrating real-time multimodal fusion (<em>&rarr; See Chapter 4</em>).
+      </li>
+    </ul>
+    
+    <h3>3. Digital Content Creation &amp; Accessible Interactive Media</h3>
+    <p>
+      <strong>Application Scenario:</strong> Media production and accessibility tools—ranging from automated video editing and multilingual live captioning to visual narration assistants for visually impaired users and text-to-media creative platforms—rely on seamless cross-modal understanding and synthesis.
+    </p>
+    <ul>
+      <li>
+        <strong>Cross-Modal Video &amp; Audio Indexing:</strong> Vision models identify key objects and scene transitions (<em>&rarr; See Chapters 2–3</em>), while audio models transcribe dialogue and classify background acoustic events (<em>&rarr; See Chapter 4</em>).
+      </li>
+      <li>
+        <strong>Prompt-Driven Multimodal Generation:</strong> Large Multimodal Models (LMMs) and diffusion architectures synthesize illustrations, inpaint visual frames, or generate dynamic video clips directly from natural-language prompts (<em>&rarr; See Chapter 5: Generative Multimedia AI</em>).
+      </li>
+    </ul>
     </section>
 
     <h2 style="margin-top: 2.5rem;"> Cited Source & References</h2>
