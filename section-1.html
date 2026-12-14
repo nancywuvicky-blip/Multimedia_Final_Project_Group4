@@ -240,10 +240,24 @@
     <h2 style="margin-top: 2.5rem;">Chapter 1 Core Concepts</h2>
     <section>
       <h3>1. Machine Learning &amp; Deep Learning</h3>
+      
+      <h4>1.1.1 Hierarchical Relationship: AI, ML, and DL</h4>
       <p>
-        Traditional <b>Machine Learning (ML)</b> relies on human experts to manually design features (such as color histograms or edge filters) before feeding them into classifiers. In contrast, <b>Deep Learning (DL)</b> stacks multiple neural network layers to learn hierarchical representations directly from raw pixels or audio waveforms. As LeCun et al. (2015) state, <mark style="background-color: #fff3a3; padding: 1px 4px; border-radius: 3px;">"Deep learning allows computational models that are composed of multiple processing layers to learn representations of data with multiple levels of abstraction."</mark><br>
-        <span style="font-size: 14px;">Source: LeCun, Bengio, &amp; Hinton (2015), Nature, <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener noreferrer">DOI: 10.1038/nature14539</a>.</span>
+        Artificial Intelligence, Machine Learning, and Deep Learning form a nested hierarchy of computational capability 
+        <em>(Sources: Goodfellow, Bengio, &amp; Courville, <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener">Deep Learning</a>, Ch. 1; Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a>, 3rd Ed.)</em>:
       </p>
+      <ul>
+        <li>
+          <strong>Artificial Intelligence (AI):</strong> Early AI systems excelled at solving problems governed by formal mathematical rules. However, they struggled with intuitive human tasks that are difficult to formalize explicitly—such as recognizing spoken words or identifying faces in photographs.
+        </li>
+        <li>
+          <strong>Machine Learning (ML):</strong> A subset of AI that enables systems to acquire knowledge directly from raw data (experience) rather than relying on hard-coded instructions, training statistical <em>models</em> to make predictions on unseen inputs.
+        </li>
+        <li>
+          <strong>Deep Learning (DL):</strong> A specialized branch of <strong>Representation Learning</strong> within ML. Inspired by biological neural networks, DL models represent the world as a <em>nested hierarchy of concepts</em>, automatically extracting increasingly abstract features across multiple neural layers.
+        </li>
+      </ul>
+      
       <figure style="margin: 1.5rem 0; text-align: center;">
         <img src="fig2-ai-ml-dl.png" 
              alt="Venn diagram showing the hierarchical connections between Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL)" 
@@ -257,6 +271,27 @@
           (via <a href="https://www.researchgate.net/figure/The-connections-between-AI-ML-and-DL_fig2_374840830" target="_blank" rel="noopener">ResearchGate</a>).
         </figcaption>
       </figure>
+      
+      <h4>1.1.2 Why Multimedia AI Needs Deep Learning: Overcoming Factors of Variation</h4>
+      <p>
+        Raw multimedia signals—such as image pixels and acoustic waveforms—are heavily entangled with <strong>factors of variation</strong> 
+        <em>(Source: Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener">Deep Learning</a>, Ch. 1)</em>:
+      </p>
+      <ul>
+        <li>
+          <strong>The Bottleneck of Hand-Crafted Features:</strong> When analyzing a photograph of a car, pixel values change drastically depending on viewing angle, vehicle color, shadows, and sunlight intensity. Similarly, speech signals vary by speaker age, gender, accent, and vocabulary. Because these factors interact across every observation, manually engineering robust features is nearly impossible for complex multimedia tasks.
+        </li>
+        <li>
+          <strong>Hierarchical Feature Extraction in DL:</strong> Deep networks resolve this bottleneck by decomposing a complex input–output mapping into a sequence of simple, nested representations. For instance, in visual object recognition:
+          <ol style="margin-top: 0.5rem;">
+            <li><strong>Visible (Input) Layer:</strong> Receives raw pixel intensities.</li>
+            <li><strong>1st Hidden Layer:</strong> Compares neighboring pixel brightness to detect basic <strong>edges</strong>.</li>
+            <li><strong>2nd Hidden Layer:</strong> Combines edges into <strong>corners and contours</strong>.</li>
+            <li><strong>3rd Hidden Layer:</strong> Assembles contours into recognizable <strong>object parts</strong>.</li>
+            <li><strong>Output Layer:</strong> Classifies the complete object category (e.g., car, person, or animal).</li>
+          </ol>
+        </li>
+      </ul>
 
       <hr>
 
