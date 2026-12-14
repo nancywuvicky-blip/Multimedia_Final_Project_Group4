@@ -358,11 +358,135 @@
       </ol>
       <hr>
 
-      <h3>3. Supervised Tasks</h3>
+      <h3>1.3 Supervised Tasks</h3>
       <p>
         In <b>supervised learning</b>, models learn from input–label pairs (X, Y) to map raw multimedia inputs to target outputs. Depending on the label format, common multimedia tasks include <b>classification</b> (assigning a category label), <b>regression</b> (predicting continuous coordinates like bounding boxes), and <b>sequence/pixel prediction</b> (transcribing speech or segmenting object masks).<br>
         <span style="font-size: 14px;">Source: <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Goodfellow et al. (2016), Deep Learning, Ch. 5</a>.</span>
       </p>
+      <h4>1.3.1 Core Mechanism: Learning with a Teacher &amp; Discriminative Models</h4>
+      <p>
+        In supervised learning, every dataset example consists of input features paired with a ground-truth target or <em>label</em>, acting as a "teacher" that guides the model to estimate conditional probabilities <em>p</em>(<em>y</em> | <em>x</em>):
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.6.1 &amp; Glossary)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.schandpublishing.com/books/tech-professional/computer-science/python-with-machine-learning/9789352835102/" target="_blank" rel="noopener noreferrer">
+            Mohan &amp; Karunakar, <i>Python with Machine Learning</i>
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Guided Training Paradigm:</strong> As defined in <em>Artificial Intelligence and Librarianship</em>, <em>"Supervised learning is learning with a teacher—a teacher who knows the answers,"</em> while <em>Python with Machine Learning</em> notes that <em>"the training data contains a group of input data and correct responses corresponding to every piece of data."</em>
+        </li>
+        <li>
+          <strong>Discriminative vs. Generative Orientation:</strong> <em>"Most supervised learning models are discriminative models."</em> Rather than synthesizing brand-new media instances (the domain of generative models), discriminative models focus on predicting the correct label or category for unseen inputs (e.g., spam filtering or object labeling).
+        </li>
+      </ul>
+
+      <h4>1.3.2 Four Core Supervised Tasks in Multimedia AI</h4>
+      <p>
+        Supervised tasks in Multimedia AI fall into four primary mathematical formulations, spanning visual, auditory, and textual modalities:
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 5.1.1 &amp; Ch. 10)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+            Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (Ch. 1, 2 &amp; 21)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 9, 11 &amp; 14)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://openlibrary.ecampusontario.ca/item-details/?id=1304e8ee-ece9-4eb4-9627-7e059436173e" target="_blank" rel="noopener noreferrer">
+            Anders Knudby, <i>Remote Sensing</i>
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.schandpublishing.com/books/tech-professional/computer-science/pc-software-it-tools/9788121929691/" target="_blank" rel="noopener noreferrer">
+            <i>PC Software and IT Tools</i>
+          </a>
+        </mark>
+      </p>
+      <ol>
+        <li>
+          <strong>Classification (<em>f</em> : &Ropf;<sup><em>n</em></sup> &rarr; {1, &hellip;, <em>k</em>}):</strong> Assigns an input vector <em>x</em> to one of <em>k</em> discrete categories (or outputs a probability distribution over classes).
+          <ul style="margin-top: 0.4rem;">
+            <li><strong>Visual Recognition Hierarchy:</strong> In object recognition, raw pixel intensities are mapped to numeric class codes. <em>Fundamentals of Multimedia</em> organizes computer vision tasks from coarse to fine granularity via four core questions: <em>"Where has this image been taken?"</em> (scene recognition), <em>"Does the image contain a particular object?"</em> (object classification), <em>"Where is an object of interest?"</em> (object detection), and <em>"Which object does each pixel belong to?"</em> (image segmentation).</li>
+            <li><strong>Historical Archive Detection:</strong> The <em>Newspaper Navigator Dataset</em> uses crowdsourced bounding-box annotations to classify seven visual content categories—headlines, photographs, illustrations, maps, comics, editorial cartoons, and advertisements—across historic newspapers.</li>
+            <li><strong>Video Action Recognition &amp; Supervised Hashing:</strong> Video classifiers categorize broadcast genres (e.g., sports vs. news), detect specific athletic actions (e.g., table tennis strokes or penalty kicks), and analyze hierarchical social roles (attackers vs. defenders). For Content-Based Image Retrieval (CBIR), Deep Incremental Hashing Networks (DIHN) learn compact binary hash codes that preserve semantic similarity for fast database search.</li>
+            <li><strong>Text Classification &amp; Sentiment Analysis:</strong> Categorizes documents into predefined subject taxonomies or classifies user reviews into positive, negative, and neutral sentiments.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Regression (<em>f</em> : &Ropf;<sup><em>n</em></sup> &rarr; &Ropf;):</strong> Predicts a continuous real-valued number rather than a discrete category—such as estimating insurance claim amounts, forecasting financial prices, or predicting continuous user ratings (<em>"Predicts a real value for each object"</em>).
+        </li>
+        <li>
+          <strong>Transcription:</strong> Requires the model to <em>"observe a relatively unstructured representation of some kind of data and transcribe the information into discrete textual form."</em>
+          <ul style="margin-top: 0.4rem;">
+            <li><strong>Optical Character Recognition (OCR):</strong> Converts text embedded within photographs into character sequences (e.g., reading street-view house numbers). As noted in <em>Artificial Intelligence and Librarianship</em>, <em>"From an ML point of view, OCR is an example of a supervised classification problem."</em></li>
+            <li><strong>Speech Recognition (Speech-to-Text):</strong> Maps raw acoustic waveforms to phonemes and word sequences using transcribed audio datasets, powering voice assistants (Alexa, Siri, Google Assistant) as well as early voice-input systems like IBM Talkwriter.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Structured Output:</strong> Produces a multi-element vector or structured sequence where output elements are tightly interdependent:
+          <ul style="margin-top: 0.4rem;">
+            <li><strong>Pixel-Wise Image Segmentation:</strong> Assigns a class label to every individual pixel—such as tracing road networks in aerial imagery or performing supervised per-pixel land-cover classification (Urban, Vegetation, Water) in remote sensing.</li>
+            <li><strong>Image Captioning &amp; Machine Translation:</strong> Translates visual features into grammatically coherent natural language sentences, or maps symbol sequences from one language to another via Encoder–Decoder (Seq2Seq) architectures.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h4>1.3.3 Performance Measures for Evaluation</h4>
+      <p>
+        To quantify how well a trained model generalizes to an unseen <strong>test set</strong>, evaluation metrics must match the task structure:
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+            Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (Ch. 21.4 &amp; 21.10)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Glossary)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://openlibrary.ecampusontario.ca/item-details/?id=1304e8ee-ece9-4eb4-9627-7e059436173e" target="_blank" rel="noopener noreferrer">
+            Anders Knudby, <i>Remote Sensing</i> (Table 9)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Accuracy:</strong> Widely used in classification and transcription; defined simply as <em>"the proportion of examples for which the model produces the correct output."</em>
+        </li>
+        <li>
+          <strong>Precision &amp; Recall:</strong> <em>Precision</em> measures the fraction of predicted positives that are actually correct (TP / (TP + FP)), whereas <em>Recall</em> (True Positive Rate) measures the fraction of all actual positives successfully retrieved (TP / (TP + FN)).
+        </li>
+        <li>
+          <strong>F1 Score:</strong> The harmonic mean of Precision and Recall—<em>F</em><sub>1</sub> = (2 &times; Precision &times; Recall) / (Precision + Recall)—ranging from 0 (worst) to 1 (best), frequently used for single-target detection and class-imbalanced datasets.
+        </li>
+        <li>
+          <strong>Mean Average Precision (MAP) &amp; ROC Curves:</strong> In multimedia retrieval (CBIR), <em>MAP</em> averages precision across multiple queries to capture both retrieval accuracy and ranking quality, while <em>ROC curves</em> plot True Positive Rate against False Positive Rate to evaluate classifier thresholds across operating points.
+        </li>
+      </ul>
 
       <hr>
 
