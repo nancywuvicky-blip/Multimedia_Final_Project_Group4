@@ -149,16 +149,16 @@
           </p>
     
           <p>
-            <b>Spatial &amp; Temporal Grid Processing:</b>
+            <b>Spatial, Temporal &amp; Attention-Based Architectures:</b>
           </p>
           <ul class="sub-list">
             <li>
               <b>Convolutional Neural Networks (CNNs)</b>
               <mark class="hl-quote">
-                process grid-like multimedia topologies, ranging from 1D audio waveforms and 2D Fourier-transformed spectrograms to 2D color images (RGB channels) and 3D video volumes (time × height × width)
+                process grid-like multimedia topologies, ranging from 1D audio waveforms and 2D Fourier-transformed spectrograms (the core Mel-Spectrogram representation used for audio classification <mark class="hl-topic">&rarr; See Chapter 4</mark>) to 2D color images (RGB channels) and 3D video volumes (time &times; height &times; width)
               </mark>
               <mark class="hl-source">
-                <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
                   (Source: Goodfellow et al., <i>Deep Learning</i>, Ch. 9, 2016)
                 </a>
               </mark>.
@@ -173,13 +173,21 @@
             </li>
     
             <li>
-              <b>Sequence Models (RNNs / LSTMs)</b>
+              <b>Sequence Models (RNNs / LSTMs) &amp; Transformers</b>
               <mark class="hl-quote">
-                capture temporal dependencies in sequential media such as speech and text, and enable cross-modal mapping (e.g., translating visual features into natural language descriptions) via Encoder–Decoder architectures
+                capture temporal dependencies in sequential media and enable cross-modal mapping via Encoder–Decoder architectures
               </mark>
               <mark class="hl-source">
-                <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.deeplearningbook.org/contents/rnn.html" target="_blank" rel="noopener noreferrer">
                   (Source: Goodfellow et al., <i>Deep Learning</i>, Ch. 10, 2016)
+                </a>
+              </mark>.
+              <mark class="hl-quote">
+                Building beyond sequential recurrence, modern <strong>Transformer and Attention mechanisms</strong> enable parallel processing and global cross-modal alignment—forming the architectural backbone for promptable segmentation (SAM <mark class="hl-topic">&rarr; See Chapter 3</mark>), speech recognition (Whisper <mark class="hl-topic">&rarr; See Chapter 4</mark>), and vision–language generative models (CLIP &amp; Diffusion <mark class="hl-topic">&rarr; See Chapter 5</mark>)
+              </mark>
+              <mark class="hl-source">
+                <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+                  (Source: Martin Frické, <i>Artificial Intelligence and Librarianship</i>, 3rd Ed.)
                 </a>
               </mark>.
             </li>
@@ -244,8 +252,16 @@
       <h4>1.1.1 Hierarchical Relationship: AI, ML, and DL</h4>
       <p>
         Artificial Intelligence, Machine Learning, and Deep Learning form a nested hierarchy of computational capability: 
-        <mark class="hl-source">Goodfellow, Bengio, &amp; Courville, <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener">Deep Learning</a> (Ch. 1)</mark>
-        <mark class="hl-source">Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a> (3rd Ed.)</mark>
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow, Bengio, &amp; Courville, <i>Deep Learning</i> (Ch. 1)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (3rd Ed.)
+          </a>
+        </mark>
       </p>
       <ul>
         <li>
@@ -266,14 +282,22 @@
         <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">
           <strong>Figure 2:</strong> Hierarchical relationship and connections among Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL). 
           <br />
-          <mark class="hl-source">Raihan, A. (2023), "A comprehensive review of artificial intelligence and machine learning applications in the energy sector," <em>Journal of Technology Innovations and Energy</em>, 2(4), 1–26. <a href="https://doi.org/10.56556/jtie.v2i4.608" target="_blank" rel="noopener">DOI: 10.56556/jtie.v2i4.608</a> (via <a href="https://www.researchgate.net/figure/The-connections-between-AI-ML-and-DL_fig2_374840830" target="_blank" rel="noopener">ResearchGate</a>)</mark>
+          <mark class="hl-source">
+            <a href="https://www.researchgate.net/figure/The-connections-between-AI-ML-and-DL_fig2_374840830" target="_blank" rel="noopener noreferrer">
+              Raihan, A. (2023), "A comprehensive review of artificial intelligence and machine learning applications in the energy sector," <i>Journal of Technology Innovations and Energy</i>, 2(4), 1–26. DOI: 10.56556/jtie.v2i4.608 (via ResearchGate)
+            </a>
+          </mark>
         </figcaption>
       </figure>
       
       <h4>1.1.2 Why Multimedia AI Needs Deep Learning: Overcoming Factors of Variation</h4>
       <p>
         Raw multimedia signals—such as image pixels and acoustic waveforms—are heavily entangled with <strong>factors of variation</strong>: 
-        <mark class="hl-source">Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener">Deep Learning</a> (Ch. 1)</mark>
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 1)
+          </a>
+        </mark>
       </p>
       <ul>
         <li>
@@ -296,8 +320,21 @@
       <h4>1.2.1 Definition of a Dataset &amp; Multimedia Data Formats</h4>
       <p>
         In Machine Learning and Multimedia AI, a dataset is the foundational fuel from which models learn patterns and representations: 
-        <mark class="hl-source">Goodfellow, Bengio, &amp; Courville, <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener">Deep Learning</a> (Ch. 5 &amp; <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener">Ch. 9</a>)</mark>
-        <mark class="hl-source">Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a> (3rd Ed.)</mark>
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow, Bengio, &amp; Courville, <i>Deep Learning</i> (Ch. 5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow, Bengio, &amp; Courville, <i>Deep Learning</i> (Ch. 9)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (3rd Ed.)
+          </a>
+        </mark>
       </p>
       <ul>
         <li>
@@ -318,9 +355,26 @@
       <h4>1.2.2 Why Dataset Scale Ignited the Multimedia Deep Learning Boom</h4>
       <p>
         Although artificial neural networks were explored as early as the 1950s, they became transformative only in recent decades largely due to societal digitization and the rise of "Big Data," which enabled exponential growth in benchmark dataset scale: 
-        <mark class="hl-source">Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener">Deep Learning</a> (Ch. 1 &amp; <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener">Ch. 5</a>)</mark>
-        <mark class="hl-source">Li, Drew, &amp; Liu, <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener">Fundamentals of Multimedia</a> (3rd Ed.)</mark>
-        <mark class="hl-source">Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a> (3rd Ed.)</mark>
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 1)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+            Li, Drew, &amp; Liu, <i>Fundamentals of Multimedia</i> (3rd Ed.)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (3rd Ed.)
+          </a>
+        </mark>
       </p>
       <ul>
         <li>
@@ -339,8 +393,16 @@
       <h4>1.2.3 Dataset Splitting: Training, Validation, and Test Sets</h4>
       <p>
         What distinguishes machine learning from pure numerical optimization is the requirement that a model perform well on <strong>new, previously unseen inputs</strong>—minimizing <em>generalization error</em> (test error) rather than merely training error. To evaluate this reliably, a dataset is strictly partitioned into three non-overlapping subsets: 
-        <mark class="hl-source">Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener">Deep Learning</a> (Ch. 5)</mark>
-        <mark class="hl-source">Martin Frické, <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener">Artificial Intelligence and Librarianship</a> (3rd Ed.)</mark>
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (3rd Ed.)
+          </a>
+        </mark>
       </p>
       <ol>
         <li>
@@ -359,10 +421,6 @@
       <hr>
 
       <h3>1.3 Supervised Tasks</h3>
-      <p>
-        In <b>supervised learning</b>, models learn from input–label pairs (X, Y) to map raw multimedia inputs to target outputs. Depending on the label format, common multimedia tasks include <b>classification</b> (assigning a category label), <b>regression</b> (predicting continuous coordinates like bounding boxes), and <b>sequence/pixel prediction</b> (transcribing speech or segmenting object masks).<br>
-        <span style="font-size: 14px;">Source: <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Goodfellow et al. (2016), Deep Learning, Ch. 5</a>.</span>
-      </p>
       <h4>1.3.1 Core Mechanism: Learning with a Teacher &amp; Discriminative Models</h4>
       <p>
         In supervised learning, every dataset example consists of input features paired with a ground-truth target or <em>label</em>, acting as a "teacher" that guides the model to estimate conditional probabilities <em>p</em>(<em>y</em> | <em>x</em>):
@@ -387,7 +445,7 @@
           <strong>Guided Training Paradigm:</strong> As defined in <em>Artificial Intelligence and Librarianship</em>, <em>"Supervised learning is learning with a teacher—a teacher who knows the answers,"</em> while <em>Python with Machine Learning</em> notes that <em>"the training data contains a group of input data and correct responses corresponding to every piece of data."</em>
         </li>
         <li>
-          <strong>Discriminative vs. Generative Orientation:</strong> <em>"Most supervised learning models are discriminative models."</em> Rather than synthesizing brand-new media instances (the domain of generative models), discriminative models focus on predicting the correct label or category for unseen inputs (e.g., spam filtering or object labeling).
+          <strong>Discriminative vs. Generative Orientation:</strong> <em>"Most supervised learning models are discriminative models."</em> Rather than synthesizing brand-new media instances (the domain of generative models <mark class="hl-topic">&rarr; See Chapter 5</mark>), discriminative models focus on predicting the correct label or category for unseen inputs (e.g., spam filtering or object labeling).
         </li>
       </ul>
 
@@ -424,26 +482,26 @@
         <li>
           <strong>Classification (<em>f</em> : &Ropf;<sup><em>n</em></sup> &rarr; {1, &hellip;, <em>k</em>}):</strong> Assigns an input vector <em>x</em> to one of <em>k</em> discrete categories (or outputs a probability distribution over classes).
           <ul style="margin-top: 0.4rem;">
-            <li><strong>Visual Recognition Hierarchy:</strong> In object recognition, raw pixel intensities are mapped to numeric class codes. <em>Fundamentals of Multimedia</em> organizes computer vision tasks from coarse to fine granularity via four core questions: <em>"Where has this image been taken?"</em> (scene recognition), <em>"Does the image contain a particular object?"</em> (object classification), <em>"Where is an object of interest?"</em> (object detection), and <em>"Which object does each pixel belong to?"</em> (image segmentation).</li>
+            <li><strong>Visual Recognition Hierarchy:</strong> In object recognition, raw pixel intensities are mapped to numeric class codes. <em>Fundamentals of Multimedia</em> organizes computer vision tasks from coarse to fine granularity via four core questions: <em>"Where has this image been taken?"</em> (scene recognition), <em>"Does the image contain a particular object?"</em> (object classification), <em>"Where is an object of interest?"</em> (object detection <mark class="hl-topic">&rarr; See Chapter 2</mark>), and <em>"Which object does each pixel belong to?"</em> (image segmentation <mark class="hl-topic">&rarr; See Chapter 3</mark>).</li>
             <li><strong>Historical Archive Detection:</strong> The <em>Newspaper Navigator Dataset</em> uses crowdsourced bounding-box annotations to classify seven visual content categories—headlines, photographs, illustrations, maps, comics, editorial cartoons, and advertisements—across historic newspapers.</li>
             <li><strong>Video Action Recognition &amp; Supervised Hashing:</strong> Video classifiers categorize broadcast genres (e.g., sports vs. news), detect specific athletic actions (e.g., table tennis strokes or penalty kicks), and analyze hierarchical social roles (attackers vs. defenders). For Content-Based Image Retrieval (CBIR), Deep Incremental Hashing Networks (DIHN) learn compact binary hash codes that preserve semantic similarity for fast database search.</li>
             <li><strong>Text Classification &amp; Sentiment Analysis:</strong> Categorizes documents into predefined subject taxonomies or classifies user reviews into positive, negative, and neutral sentiments.</li>
           </ul>
         </li>
         <li>
-          <strong>Regression (<em>f</em> : &Ropf;<sup><em>n</em></sup> &rarr; &Ropf;):</strong> Predicts a continuous real-valued number rather than a discrete category—such as estimating insurance claim amounts, forecasting financial prices, or predicting continuous user ratings (<em>"Predicts a real value for each object"</em>).
+          <strong>Regression (<em>f</em> : &Ropf;<sup><em>n</em></sup> &rarr; &Ropf;):</strong> Predicts continuous real-valued outputs rather than discrete categories—such as predicting continuous bounding-box coordinates (<em>x, y, w, h</em>) for object localization <mark class="hl-topic">&rarr; See Chapter 2</mark>, estimating insurance claim amounts, or forecasting continuous user ratings (<em>"Predicts a real value for each object"</em>).
         </li>
         <li>
           <strong>Transcription:</strong> Requires the model to <em>"observe a relatively unstructured representation of some kind of data and transcribe the information into discrete textual form."</em>
           <ul style="margin-top: 0.4rem;">
             <li><strong>Optical Character Recognition (OCR):</strong> Converts text embedded within photographs into character sequences (e.g., reading street-view house numbers). As noted in <em>Artificial Intelligence and Librarianship</em>, <em>"From an ML point of view, OCR is an example of a supervised classification problem."</em></li>
-            <li><strong>Speech Recognition (Speech-to-Text):</strong> Maps raw acoustic waveforms to phonemes and word sequences using transcribed audio datasets, powering voice assistants (Alexa, Siri, Google Assistant) as well as early voice-input systems like IBM Talkwriter.</li>
+            <li><strong>Speech Recognition (Speech-to-Text):</strong> Maps raw acoustic waveforms to phonemes and word sequences using transcribed audio datasets, powering voice assistants (Alexa, Siri, Google Assistant) as well as early voice-input systems like IBM Talkwriter <mark class="hl-topic">&rarr; See Chapter 4: Whisper ASR</mark>.</li>
           </ul>
         </li>
         <li>
           <strong>Structured Output:</strong> Produces a multi-element vector or structured sequence where output elements are tightly interdependent:
           <ul style="margin-top: 0.4rem;">
-            <li><strong>Pixel-Wise Image Segmentation:</strong> Assigns a class label to every individual pixel—such as tracing road networks in aerial imagery or performing supervised per-pixel land-cover classification (Urban, Vegetation, Water) in remote sensing.</li>
+            <li><strong>Pixel-Wise Image Segmentation:</strong> Assigns a class label to every individual pixel—such as tracing road networks in aerial imagery or performing supervised per-pixel land-cover classification (Urban, Vegetation, Water) in remote sensing <mark class="hl-topic">&rarr; See Chapter 3: U-Net &amp; SAM</mark>.</li>
             <li><strong>Image Captioning &amp; Machine Translation:</strong> Translates visual features into grammatically coherent natural language sentences, or maps symbol sequences from one language to another via Encoder–Decoder (Seq2Seq) architectures.</li>
           </ul>
         </li>
@@ -517,36 +575,36 @@
         </li>
       </ul>
 
-        <h4>1.4.2 Forward Propagation vs. Back-Propagation</h4>
-        <p>
-          At the neural network execution level, inference and training differ fundamentally in data flow direction and memory overhead:
-          <mark class="hl-source">
-            <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener noreferrer">
-              Goodfellow et al., <i>Deep Learning</i> (Ch. 6.5)
-            </a>
-          </mark>
-          <mark class="hl-source" style="margin-left: 6px;">
-            <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
-              Goodfellow et al., <i>Deep Learning</i> (Ch. 9.8)
-            </a>
-          </mark>
-          <mark class="hl-source" style="margin-left: 6px;">
-            <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
-              Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.2 &amp; 4.8.7)
-            </a>
-          </mark>
-        </p>
-        <ul>
-          <li>
-            <strong>Inference Requires Only Forward Propagation:</strong> An input vector <em>x</em> flows forward through successive hidden layers to produce a prediction <em>&ycirc;</em>. Because no loss function or weight update is computed, applying a pre-trained model during inference does not require retraining.
-          </li>
-          <li>
-            <strong>Training Requires Loss Computation &amp; Back-Propagation:</strong> During training, forward propagation continues onward to compute a scalar cost <em>J</em>(<em>&theta;</em>) measuring the discrepancy between <em>&ycirc;</em> and the ground truth. The <strong>back-propagation</strong> algorithm then propagates this cost information backward through the network to compute gradients, which optimization algorithms (such as gradient descent) use to update parameters.
-          </li>
-          <li>
-            <strong>Asymmetric Memory &amp; Compute Demands:</strong> Training demands substantially higher memory and compute because intermediate activations from every hidden layer must be cached until back-propagation returns. In contrast, inference executes only the forward pass, prioritizing fast execution speed and low resource footprint during deployment.
-          </li>
-        </ul>
+      <h4>1.4.2 Forward Propagation vs. Back-Propagation</h4>
+      <p>
+        At the neural network execution level, inference and training differ fundamentally in data flow direction and memory overhead:
+        <mark class="hl-source">
+          <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 6.5)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 9.8)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://open.umn.edu/opentextbooks/textbooks/artificial-intelligence-and-librarianship" target="_blank" rel="noopener noreferrer">
+            Martin Frické, <i>Artificial Intelligence and Librarianship</i> (Ch. 1.2 &amp; 4.8.7)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Inference Requires Only Forward Propagation:</strong> An input vector <em>x</em> flows forward through successive hidden layers to produce a prediction <em>&ycirc;</em>. Because no loss function or weight update is computed, applying a pre-trained model during inference does not require retraining.
+        </li>
+        <li>
+          <strong>Training Requires Loss Computation &amp; Back-Propagation:</strong> During training, forward propagation continues onward to compute a scalar cost <em>J</em>(<em>&theta;</em>) measuring the discrepancy between <em>&ycirc;</em> and the ground truth. The <strong>back-propagation</strong> algorithm then propagates this cost information backward through the network to compute gradients, which optimization algorithms (such as gradient descent) use to update parameters.
+        </li>
+        <li>
+          <strong>Asymmetric Memory &amp; Compute Demands:</strong> Training demands substantially higher memory and compute because intermediate activations from every hidden layer must be cached until back-propagation returns. In contrast, inference executes only the forward pass, prioritizing fast execution speed and low resource footprint during deployment.
+        </li>
+      </ul>
 
       <h4>1.4.3 Static (Offline) vs. Dynamic (Online) Execution Modes</h4>
       <p>
@@ -571,7 +629,12 @@
         Deploying Multimedia AI across networks introduces critical engineering trade-offs between computation cost, communication latency, and sequential stability:
         <mark class="hl-source">
           <a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">
-            Goodfellow et al., <i>Deep Learning</i> (Ch. 9.8 &amp; <a href="https://www.deeplearningbook.org/contents/rnn.html" target="_blank" rel="noopener noreferrer">Ch. 10.2.1</a>)
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 9.8)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://www.deeplearningbook.org/contents/rnn.html" target="_blank" rel="noopener noreferrer">
+            Goodfellow et al., <i>Deep Learning</i> (Ch. 10.2.1)
           </a>
         </mark>
         <mark class="hl-source" style="margin-left: 6px;">
@@ -678,7 +741,7 @@
           <strong>Two-Stage Adaptation Pipeline:</strong> Previously, building separate translation, classification, or recognition systems required training dedicated networks from scratch using costly, manually labeled datasets. Modern workflows instead pre-train a general <em>base model</em> on massive data, then adapt it to downstream tasks via lightweight fine-tuning, prompt engineering, or model distillation. As Andrej Karpathy observed, <em>"the whole setting of training a neural network from scratch on some target task (like digit recognition) is quickly becoming outdated due to finetuning, especially with the emergence of foundation models like GPT."</em>
         </li>
         <li>
-          <strong>Cross-Chapter Connection:</strong> This two-stage paradigm explains why downstream multimedia architectures in later chapters—such as U-Net and SAM (Ch. 3), Whisper and YAMNet (Ch. 4), and CLIP and diffusion models (Ch. 5)—build directly upon pre-trained backbones rather than collecting labeled data from zero.
+          <strong>Cross-Chapter Connection:</strong> This two-stage paradigm explains why downstream multimedia architectures in later chapters—such as U-Net and SAM <mark class="hl-topic">&rarr; See Chapter 3</mark>, Whisper and YAMNet <mark class="hl-topic">&rarr; See Chapter 4</mark>, and CLIP and diffusion models <mark class="hl-topic">&rarr; See Chapter 5</mark>—build directly upon pre-trained backbones rather than collecting labeled data from zero.
         </li>
       </ul>
       <h4>1.5.2 Two Core Pre-Training Pathways Across Vision, Audio, and Multimodal AI</h4>
@@ -700,11 +763,11 @@
           <strong>Visual Supervised Pre-Training &amp; Feature Extraction (ImageNet CNNs):</strong> In computer vision and Content-Based Image Retrieval (CBIR), convolutional networks (such as AlexNet, VGGNet, GoogLeNet, and ResNet) are first pre-trained on large labeled benchmarks like ImageNet and reused in two ways:
           <ul style="margin-top: 0.4rem;">
             <li><strong>Generic Feature Extractor:</strong> Feeding new images into the frozen pre-trained CNN and extracting high-level fully connected activations (<em>neural codes</em>) for object recognition or similarity retrieval.</li>
-            <li><strong>Transfer Fine-Tuning:</strong> Initializing a target network with ImageNet weights and re-training on domain-specific images (e.g., landmarks or medical scans) to adapt to shifted visual distributions—serving as the backbone for Ch. 2 object detectors and Ch. 3 segmentation encoders (e.g., U-Net).</li>
+            <li><strong>Transfer Fine-Tuning:</strong> Initializing a target network with ImageNet weights and re-training on domain-specific images (e.g., landmarks or medical scans) to adapt to shifted visual distributions—serving as the backbone for object detectors <mark class="hl-topic">&rarr; See Chapter 2</mark> and segmentation encoders such as U-Net <mark class="hl-topic">&rarr; See Chapter 3</mark>.</li>
           </ul>
         </li>
         <li>
-          <strong>Self-Supervised &amp; Multimodal Pre-Training (Transformers &amp; LMMs):</strong> <strong>Self-Supervised Learning (SSL)</strong> eliminates manual labeling by automatically deriving <em>pseudo-labels</em> from the intrinsic structure of raw data (such as masked token prediction in BERT or next-token prediction in GPT). Combining parallelizable Transformers with SSL produced Large Language Models and <strong>Large Multimodal Models (LMMs)</strong> (e.g., GPT-4V/4o, Claude, Gemini). Unlike early systems that relied on text as an intermediate bridge, modern LMMs are <em>natively</em> trained across images, audio, and video—a paradigm that also powers audio foundation models like Whisper and YAMNet (Ch. 4) as well as contrastive vision–language models like CLIP (Ch. 5, trained on 400 million web image–text pairs).
+          <strong>Self-Supervised &amp; Multimodal Pre-Training (Transformers &amp; LMMs):</strong> <strong>Self-Supervised Learning (SSL)</strong> eliminates manual labeling by automatically deriving <em>pseudo-labels</em> from the intrinsic structure of raw data (such as masked token prediction in BERT or next-token prediction in GPT). Combining parallelizable Transformers with SSL produced Large Language Models and <strong>Large Multimodal Models (LMMs)</strong> (e.g., GPT-4V/4o, Claude, Gemini). Unlike early systems that relied on text as an intermediate bridge, modern LMMs are <em>natively</em> trained across images, audio, and video—a paradigm that also powers audio foundation models like Whisper and YAMNet <mark class="hl-topic">&rarr; See Chapter 4</mark> as well as contrastive vision–language models like CLIP <mark class="hl-topic">&rarr; See Chapter 5</mark>.
         </li>
       </ol>
 
@@ -722,7 +785,7 @@
           <strong>Zero-Shot &amp; Few-Shot Prompting:</strong> In <em>zero-shot prompting</em>, <em>"no demonstrations are allowed and only an instruction in natural language is given to the model"</em> (Brown et al., 2020), whereas <em>few-shot prompting</em> provides a handful of input–output examples inside the prompt context so the model adapts on the fly.
         </li>
         <li>
-          <strong>Multimodal Visual Pointing:</strong> Vision-enabled LMMs allow users to combine text instructions with spatial visual prompts—such as clicking points, drawing arrows, or sketching bounding boxes directly on an image—anticipating promptable segmentation in SAM (Ch. 3) and text-guided image generation in Ch. 5.
+          <strong>Multimodal Visual Pointing:</strong> Vision-enabled LMMs allow users to combine text instructions with spatial visual prompts—such as clicking points, drawing arrows, or sketching bounding boxes directly on an image—anticipating promptable segmentation in SAM <mark class="hl-topic">&rarr; See Chapter 3</mark> and text-guided image generation <mark class="hl-topic">&rarr; See Chapter 5</mark>.
         </li>
         <li>
           <strong>Alignment (RLHF) &amp; External Knowledge (RAG):</strong> Base models are typically aligned via <strong>Reinforcement Learning from Human Feedback (RLHF)</strong> to follow human intent safely, and paired with <strong>Retrieval-Augmented Generation (RAG)</strong> to ground responses in up-to-date external databases without retraining billions of parameters.
@@ -743,7 +806,7 @@
           <strong>High Pre-Training Barrier &amp; Dual Access Channels:</strong> Training frontier foundation models from scratch requires tens to hundreds of millions of dollars, months of GPU compute, and web-scale corpora—restricting creation to major organizations. Practitioners instead access them either via commercial APIs (e.g., OpenAI GPT models) or by downloading open-weight models from repositories like Hugging Face (e.g., Meta LLaMA, Google Flan-T5, Whisper, YAMNet, and SAM) for local fine-tuning and deployment.
         </li>
         <li>
-          <strong>Systemic Risks of Pre-Trained Models:</strong> Probabilistic generation can yield fluent yet factually fabricated <em>hallucinations</em>; internet-scale SSL corpora may encode copyrighted material, private data, and social biases; massive parameter counts create opaque <em>black boxes</em>; and powerful multimodal synthesis enables realistic <em>deepfakes</em> across image, video, and voice—risks examined in greater depth under multimedia generation in Chapter 5 (Section 5.6, Hidden Risks).
+          <strong>Systemic Risks of Pre-Trained Models:</strong> Probabilistic generation can yield fluent yet factually fabricated <em>hallucinations</em>; internet-scale SSL corpora may encode copyrighted material, private data, and social biases; massive parameter counts create opaque <em>black boxes</em>; and powerful multimodal synthesis enables realistic <em>deepfakes</em> across image, video, and voice <mark class="hl-topic">&rarr; See Chapter 5: Generative Multimedia AI &amp; Hidden Risks</mark>.
         </li>
       </ul>
       
@@ -819,14 +882,13 @@
       </ul>
     </section>
 
-    <h2 style="margin-top: 2.5rem;"> Cited Source & References</h2>
+    <h2 style="margin-top: 2.5rem;">Cited Source &amp; References</h2>
     <section>
     </section>
 
-    <h2 style="margin-top: 2.5rem;"> Annotated Further Reading </h2>
+    <h2 style="margin-top: 2.5rem;">Annotated Further Reading</h2>
     <section>
     </section>
-
 
     <section>
       <h2>學習反思</h2>
@@ -852,4 +914,4 @@
     看要寫甚麼
   </footer>
 </body>
-</html> 
+</html>
