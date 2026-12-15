@@ -3,291 +3,501 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Chapter 4 | AI Audio Processing &amp; Task Comparison | Multimedia Learning Hub</title>
+  <title>Chapter 4｜Speech and Audio Intelligence｜多媒體學習站</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-  <h1>Chapter 4 | Speech and Audio Intelligence</h1>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="requirements.html">Requirements</a>
-    <a href="github-guide.html">GitHub Guide</a>
-    <a href="resources.html">Resources</a>
-    <a href="contributions.html">Contributions</a>
-  </nav>
-</header>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1 style="color: #bae6fd;">Chapter 4｜Speech and Audio Intelligence</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="requirements.html">Requirements</a>
+      <a href="section-1.html">Chapter 1</a>
+      <a href="section-2.html">Chapter 2</a>
+      <a href="section-3.html">Chapter 3</a>
+      <a href="section-4.html" class="active">Chapter 4</a>
+      <a href="section-5.html">Chapter 5</a>
+      <a href="resources.html">Resources</a>
+      <a href="contributions.html">Contributions</a>
+    </nav>
+  </header>
 
-<main>
-  <section>
-    <h2>Chapter 4 Speech and Audio Intelligence </h2>
-    <p>
-      Topic: Speech and Audio Intelligence | Author: 莊景聿 | Student ID: 1130314
-    </p>
-  </section>
-
-  <h2>Overview &amp; Keywords</h2>
-  <section>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-      <span style="padding: 6px 14px; border: 1px solid #d0d7de; border-radius: 999px; font-size: 0.9em; color: #333; background: #fff;"># Audio AI</span>
-      <span style="padding: 6px 14px; border: 1px solid #d0d7de; border-radius: 999px; font-size: 0.9em; color: #333; background: #fff;"># Mel-Spectrogram</span>
-      <span style="padding: 6px 14px; border: 1px solid #d0d7de; border-radius: 999px; font-size: 0.9em; color: #333; background: #fff;"># Speech vs. Sound Classification</span>
-      <span style="padding: 6px 14px; border: 1px solid #d0d7de; border-radius: 999px; font-size: 0.9em; color: #333; background: #fff;"># Whisper</span>
-      <span style="padding: 6px 14px; border: 1px solid #d0d7de; border-radius: 999px; font-size: 0.9em; color: #333; background: #fff;"># YAMNet</span>
-    </div>
-    <p style="margin-bottom: 0;">
-      This page shows how computers turn raw sound into visual spectrograms to understand audio. It compares two popular models: OpenAI's Whisper for speech-to-text, and Google's YAMNet for identifying everyday sounds. Through hands-on tests with Audacity, MATLAB, and Python, it also shows how volume levels and background music can trip these models up, before wrapping up with real-world uses.
-    </p>
-  </section>
-
-  <section>
-
-    <h2>Covered Domains</h2>
-    <ul>
-      <li>
-        <strong>Speech Recognition:</strong> Converts spoken language into written text for transcription, voice assistants, and real-time subtitling.
-      </li>
-      <li>
-        <strong>Sound Classification:</strong> Identifies non-speech environmental sounds, music, and acoustic events for scene awareness and monitoring.
-      </li>
-      <li>
-        <strong>Speaker Recognition:</strong> Verifies or identifies a person's identity based on unique vocal characteristics for biometric security and speaker diarization.
-      </li>
-      <li>
-        <strong>Spectrograms:</strong> Transforms 1D audio waveforms into 2D time-frequency visual representations so deep learning models can analyze acoustic patterns.
-      </li>
-      <li>
-        <strong>Pretrained Audio Models:</strong> Leverages large-scale trained architectures (such as Whisper and YAMNet) to perform high-accuracy audio tasks with minimal fine-tuning.
-      </li>
-    </ul>
-
-    <h2>Core Concepts</h2>
-    <p><strong>1. Audio AI Processing Pipeline:</strong></p>
-    <ul>
-      <li>
-        <strong>Audio Pre-processing:</strong> Standardizes audio format (e.g., 16 kHz mono) and cleans up raw signals for downstream models.<br>
-        <small style="color: #666;">Techniques: VAD, noise suppression, AEC, amplitude/loudness normalization</small>
-      </li>
-      <li>
-        <strong>Feature Extraction:</strong> Converts 1D time-domain waveforms into 2D time-frequency representations that models can easily learn.<br>
-        <small style="color: #666;">Techniques: Mel / Log-Mel Spectrogram, MFCC, raw waveform/spectral frames</small>
-      </li>
-      <li>
-        <strong>Model Inference:</strong> Feeds extracted acoustic features into task-specific deep learning architectures to compute predictions.<br>
-        <small style="color: #666;">Architectures: CNNs (e.g., YAMNet), Transformers (e.g., Whisper)</small>
-      </li>
-      <li>
-        <strong>Post-processing &amp; Output:</strong> Refines raw model probabilities into structured, human-readable, or playable final outputs.<br>
-        <small style="color: #666;">Techniques: Smoothing, threshold filtering, text formatting, speech synthesis (TTS)</small>
-      </li>
-    </ul>
-    
-    <p><strong>2. Speech vs. Sound Task Comparison:</strong></p>
-    <figure>
-      <img src="Speech vs sound task comparison.jpg" alt="Speech vs. Sound Task Comparison" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-1: Comparison between Speech Recognition (Whisper) and General Sound Classification (YAMNet).</figcaption>
-    </figure>
-    <ul>
-      <li>
-        <strong>Whisper (OpenAI):</strong> A multilingual, multitask speech model trained on 680,000 hours of speech data. It excels at automatic speech recognition (ASR) and translation, demonstrating strong generalization even in zero-shot settings without dataset-specific fine-tuning.
-      </li>
-      <li>
-        <strong>YAMNet (Google):</strong> A pre-trained deep convolutional neural network based on the MobileNetV1 architecture and trained on the large-scale AudioSet dataset to classify 521 audio events. It is commonly utilized as an audio feature extractor to capture robust acoustic representations from complex environments.
-      </li>
-    </ul>
-
-    <h2>Demonstrations</h2>
-
-    <p>
-      <strong>How to Read the 3-Stage Diagnostic Plots:</strong><br>
-      Each MATLAB/YAMNet figure in the following demonstrations is organized into three vertical stages showing how raw audio is transformed and classified:
-    </p>
-    <table>
-      <tr>
-        <th>Subplot Stage</th>
-        <th>Representation</th>
-        <th>Role &amp; Acoustic Purpose</th>
-      </tr>
-      <tr>
-        <td><strong> (Top)</strong><br>Raw Audio Waveform</td>
-        <td>1D Time-Domain Signal<br>(Amplitude vs. Time)</td>
-        <td>Displays volume dynamics and speech pauses over time, allowing us to check signal strength and normalization effects.</td>
-      </tr>
-      <tr>
-        <td><strong> (Middle)</strong><br>Mel-Spectrogram</td>
-        <td>2D Time-Frequency Image<br>(Frequency vs. Time)</td>
-        <td>Applies STFT and a <strong>Mel filterbank</strong> to map frequencies onto the Mel scale—mimicking human ear sensitivity by emphasizing lower frequencies where speech and music energy concentrate.</td>
-      </tr>
-      <tr>
-        <td><strong> (Bottom)</strong><br>Model Prediction</td>
-        <td>Top-5 Confidence Scores<br>(YAMNet Output)</td>
-        <td>Shows the CNN classifier's probability distribution across 521 AudioSet sound categories based on the 2D spectrogram pattern.</td>
-      </tr>
-    </table>
-    <p style="font-size: 0.9em; color: #555; margin-top: 8px;">
-      <strong>Source:</strong> Waveform and Mel-Spectrogram concepts adapted from Zilliz Learn Technical Guide, <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank">Getting Started with Audio Data Processing: Techniques and Key Challenges</a>, medium.com/@zilliz_learn.
-    </p>
-    
-
-    <h3>Demonstration 1: Pure Speech Recognition &amp; Text Normalization ("One, two, three.")</h3>
-    <p>
-      In this experiment, a clean speech recording saying <em>"One, two, three."</em> is analyzed. First, MATLAB visualizes the 1D waveform and 2D Mel-Spectrogram. Next, Whisper (<code>tiny</code>) transcribes the 16 kHz resampled audio into <code>"1, 2, 3."</code>—demonstrating why Text Normalization is essential to avoid false 100% raw WER from strict string matching (<code>"One"</code> vs. <code>"1"</code>), revealing a true WER of 0%.
-    </p>
-    <p>
-      <strong>Audio Sample 1 (Clean Speech):</strong><br>
-      <audio controls style="width: 100%; max-width: 400px; margin-top: 6px;">
-        <source src="counting_5s.wav" type="audio/wav">
-        Your browser does not support the audio element.
-      </audio>
-    </p>
-   <figure>
-      <img src="demo0 YAMNet.png" alt="MATLAB Waveform and Mel-Spectrogram for pure speech" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-2a (Top): MATLAB audio visualization and YAMNet prediction on slow, clean speech ("One, two, three.").</figcaption>
-    </figure>
-    <p style="margin-top: 8px;">
-      <strong>Why did YAMNet predict "Sneeze"?</strong> YAMNet analyzes audio in isolated <strong>0.96-second chunks</strong> without sentence-level context. Because the pauses between "1, 2, 3" are longer than that window, each slow word gets isolated into a sharp, sudden burst of energy—looking just like a sneeze on the spectrogram.
-    </p>
-    <figure>
-      <img src="demo0 Whisper.png" alt="Whisper WER evaluation with Text Normalization" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-2b (Bottom): Whisper transcription and WER evaluation comparing raw string matching (100% WER) vs. Text Normalization (0% True WER).</figcaption>
-    </figure>
-
-    <h3>Demonstration 2: Mixed Speech &amp; Background Music (YAMNet Normalization vs. Whisper)</h3>
-    <p>
-      In this experiment, spoken English mixed with soft background music is evaluated across both models. For <strong>YAMNet</strong> (top pair), amplitude normalization (0.13 &rarr; 0.85) recovers vocal formants from the noise floor, correcting the prediction from <em>"Speech synthesizer"</em> (1.00) to human <em>"Conversation"</em> (0.99), while spectral masking suppresses the soft background music. For <strong>Whisper</strong> (bottom), the <code>tiny</code> model accurately transcribes core domain terms (<code>"classification"</code>) but yields a 50.00% WER due to background music masking low-energy consonants (<code>"with"</code> &rarr; <code>"we"</code>, <code>"sound"</code> &rarr; <code>"some"</code>).
-    </p>
-    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <div style="flex: 1; min-width: 280px;">
-        <p style="margin-bottom: 6px;">
-          <strong>Audio Sample 2a (Unnormalized, Peak 0.13):</strong><br>
-          <audio controls style="width: 100%; margin-top: 4px;">
-            <source src="demo_re1.wav" type="audio/wav">
-            Your browser does not support the audio element.
-          </audio>
-        </p>
-        <figure style="margin: 0;">
-          <img src="demo1 Unnormalized Y.png" alt="YAMNet Unnormalized Result" style="width: 100%; height: auto;">
-          <figcaption>Figure 4-3a (Top Left): Unnormalized YAMNet pipeline (peak 0.13), misclassified as "Speech synthesizer" (1.00).</figcaption>
-        </figure>
-      </div>
-
-      <div style="flex: 1; min-width: 280px;">
-        <p style="margin-bottom: 6px;">
-          <strong>Audio Sample 2b (Normalized, Peak 0.85):</strong><br>
-          <audio controls style="width: 100%; margin-top: 4px;">
-            <source src="demo_1_1.wav" type="audio/wav">
-            Your browser does not support the audio element.
-          </audio>
-        </p>
-        <figure style="margin: 0;">
-          <img src="demo1 Normalized reY.png" alt="YAMNet Normalized Result" style="width: 100%; height: auto;">
-          <figcaption>Figure 4-3b (Top Right): Normalized YAMNet pipeline (peak 0.85), accurately classified as "Conversation" (0.99).</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <figure style="margin-top: 16px;">
-      <img src="demo1 whisper.png" alt="Whisper WER on Speech with Background Music" style="max-width: 100%; height: auto;">
-      <figcaption>Figure 4-3c (Bottom): Whisper transcription and WER result (50.00%) on the normalized speech-with-music recording.</figcaption>
-    </figure>
-   <p style="margin-top: 8px;"><strong>Additional Failure Modes:</strong></p>
-    <ul>
-      <li>
-        <strong>Segmentation Mismatch (<code>"background"</code> &rarr; <code>"back on"</code>):</strong> When background music blurs the middle consonants, Whisper splits a single compound word into two shorter, simpler words.
-      </li>
-      <li>
-        <strong>Autoregressive Drift (<code>"playing"</code> &rarr; <code>"plane"</code>):</strong> Since Whisper predicts words one after another, an early mistake throws off the context and causes it to guess the wrong following word just to make the sentence sound natural.
-      </li>
-    </ul>
-    
-    
-
-    <h2>Practical Applications</h2>
-    <p>
-      Beyond experimental benchmarks, combining speech recognition (Whisper) and environmental sound classification (YAMNet) powers a wide range of real-world multimedia and edge-AI systems:
-    </p>
-    <ul>
-      <li>
-        <strong>1. Automated Meeting Transcription &amp; Multilingual Subtitling (Whisper):</strong><br>
-        Used in video conferencing platforms, lecture recording systems, and media localization to transcribe spoken dialogue into searchable text and translate across languages in real time—even when speakers have regional accents or mild background noise.<br>
-        <small style="color: #555;">
-          <strong>Reference:</strong> Radford et al. (2022), <em>Robust Speech Recognition via Large-Scale Weak Supervision</em> (OpenAI) —
-          <a href="https://arxiv.org/abs/2212.04356" target="_blank">https://arxiv.org/abs/2212.04356</a>
-        </small>
-      </li>
-      <li>
-        <strong>2. Smart Home Security &amp; Assistive Acoustic Monitoring (YAMNet):</strong><br>
-        Deployed in IoT security cameras, smart speakers, and assistive devices for the hearing-impaired to detect critical non-speech audio events—such as glass breaking, smoke alarms, baby crying, or sirens—across 521 everyday sound classes.<br>
-        <small style="color: #555;">
-          <strong>Reference:</strong> Google TensorFlow Hub Official Guide, <em>Sound classification with YAMNet</em> (trained on AudioSet by Gemmeke et al., 2017) —
-          <a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank">https://www.tensorflow.org/hub/tutorials/yamnet</a> |
-          <a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank">https://ieeexplore.ieee.org/document/7952261/</a>
-        </small>
-      </li>
-      <li>
-        <strong>3. Content-Based Multimedia Indexing &amp; Audio Retrieval (Spectrograms &amp; Embeddings):</strong><br>
-        Streaming platforms and video archives convert audio tracks into Mel-spectrograms and deep acoustic embeddings to automatically tag scenes (e.g., applause, music, conversation) for fast search, highlight detection, and content moderation.<br>
-        <small style="color: #555;">
-          <strong>Reference:</strong> Zilliz Learn Technical Guide, <em>Getting Started with Audio Data Processing: Techniques and Key Challenges</em> —
-          <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank">https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163</a>
-        </small>
-      </li>
-    </ul>
+  <main>
+    <h2>Topic and Producer</h2>
+    <section class="notice">
+      <p>&lt;Chapter 4&gt; Speech and Audio Intelligence</p>
+      <p>Student ID: 1130314</p>
+      <p>Student Name: 莊景聿</p>
     </section>
 
- <section>
-    <h2>Annotated Resources</h2>
-    <ol>
-      <li>
-        <strong>Reproducing Whisper-Style Training Using an Open-Source Toolkit and Publicly Available Data</strong> | Yifan Peng et al. | Conference paper, IEEE ASRU 2023 | <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10389676" target="_blank">ieeexplore.ieee.org/document/10389676</a><br>
-        <strong>Supports:</strong> Whisper encoder-decoder Transformer architecture, open-source training pipelines, and Automatic Speech Recognition (ASR) evaluation.<br>
-        <strong>Why open it:</strong> Explains how Whisper-style speech models are built and benchmarked using public datasets, deepening understanding of the ASR pipeline tested in my experiments.
-      </li>
-      <li>
-        <strong>End-to-End Sound Source Localization using YAMNET and Recurrent Neural Network</strong> | E. Bharat Babu, S. Malarkkan | IEEE Conference / Journal Publication, 2025 | <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11335895" target="_blank">ieeexplore.ieee.org/document/11335895</a><br>
-        <strong>Supports:</strong> YAMNet spectral feature extraction combined with temporal modeling for acoustic event analysis.<br>
-        <strong>Why open it:</strong> Demonstrates how YAMNet's convolutional acoustic embeddings extend to end-to-end sound localization tasks in complex environments.
-      </li>
-      <li>
-        <strong>Robust Speech Recognition via Large-Scale Weak Supervision</strong> | Alec Radford et al. (OpenAI) | Conference paper, ICML 2022 | <a href="https://arxiv.org/abs/2212.04356" target="_blank">arxiv.org/abs/2212.04356</a><br>
-        <strong>Supports:</strong> Whisper encoder-decoder Transformer architecture, Log-Mel spectrogram encoding, and zero-shot ASR generalization.<br>
-        <strong>Why open it:</strong> Foundational paper behind the Whisper model evaluated in my experiments and deployed in automated multilingual transcription systems.
-      </li>
-      <li>
-        <strong>Audio Set: An Ontology and Human-Labeled Dataset for Audio Events</strong> | Jort F. Gemmeke et al. (Google Research) | Conference paper, IEEE ICASSP 2017 | DOI: <a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank">10.1109/ICASSP.2017.7952261</a><br>
-        <strong>Supports:</strong> Environmental sound taxonomy across 521 audio event classes used to train YAMNet.<br>
-        <strong>Why open it:</strong> Defines the large-scale dataset and hierarchical ontology that enable YAMNet to power smart home security and assistive acoustic monitoring.
-      </li>
-      <li>
-        <strong>CNN Architectures for Large-Scale Audio Classification</strong> | Shawn Hershey et al. (Google) | Conference paper, IEEE ICASSP 2017 | DOI: <a href="https://ieeexplore.ieee.org/document/7952132/" target="_blank">10.1109/ICASSP.2017.7952132</a><br>
-        <strong>Supports:</strong> Converting 1D waveforms into 2D Mel-spectrograms and extracting deep acoustic embeddings via CNNs.<br>
-        <strong>Why open it:</strong> Establishes the spectrogram-based deep audio representation framework used for multimedia indexing and content-based audio retrieval.
-      </li>
-    </ol>
-    <p>Also cited: Zilliz Learn Technical Guide, "Getting Started with Audio Data Processing: Techniques and Key Challenges," <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank">medium.com/@zilliz_learn</a>.</p>
-  </section>
+    <h2 style="margin-top: 2.5rem;">Overview &amp; Keywords</h2>
+    <section>
+      <p>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Audio AI</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Mel-Spectrogram</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Speech vs. Sound Classification</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Whisper</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># YAMNet</span>
+      </p>
+      <p style="margin-bottom: 0;">
+        This page shows how computers turn raw sound into visual spectrograms to understand audio. It compares two popular models: OpenAI's Whisper for speech-to-text, and Google's YAMNet for identifying everyday sounds. Through hands-on tests with Audacity, MATLAB, and Python, it also shows how volume levels and background music can trip these models up, before wrapping up with real-world uses.
+      </p>
+    </section>
 
-  <section>
-    <h2>Connections to Other Chapters</h2>
-    <ul>
-      <li><a href="section-1.html">Chapter 1</a>: The core concepts of machine learning pipelines, training versus inference, and pretrained models introduced in Chapter 1 directly underpin how I deploy off-the-shelf architectures like Whisper and YAMNet without training from scratch.</li>
-      <li><a href="section-6.html">Chapter 6</a>: My experiments in this chapter provide concrete evidence for the evaluation metrics and system limitations discussed in Chapter 6—specifically showing how task-specific metrics like Word Error Rate (WER) behave under text normalization, and how real-world deployment challenges like background noise, volume differences, and short analysis windows cause distinct failure modes in audio models.</li>
-    </ul>
+    <h2 class="section-heading" style="margin-top: 2.5rem;">Covered Domains</h2>
+    <section>
+      <ul>
+        <li>
+          <strong>Speech Recognition:</strong> Converts spoken language into written text for transcription, voice assistants, and real-time subtitling.
+        </li>
+        <li>
+          <strong>Sound Classification:</strong> Identifies non-speech environmental sounds, music, and acoustic events for scene awareness and monitoring.
+        </li>
+        <li>
+          <strong>Speaker Recognition:</strong> Verifies or identifies a person's identity based on unique vocal characteristics for biometric security and speaker diarization.
+        </li>
+        <li>
+          <strong>Spectrograms:</strong> Transforms 1D audio waveforms into 2D time-frequency visual representations so deep learning models can analyze acoustic patterns.
+        </li>
+        <li>
+          <strong>Pretrained Audio Models:</strong> Leverages large-scale trained architectures (such as Whisper and YAMNet) to perform high-accuracy audio tasks with minimal fine-tuning.
+        </li>
+      </ul>
+    </section>
 
-    <h2>Learning Reflection</h2>
-    <p>
-      Working on this chapter gave me a clearer, hands-on understanding of how Audio AI works behind the scenes. I used Audacity to record my voice, mix in background music, and apply amplitude normalization. On the modeling side, I connected concepts from my Signals and Systems course by using MATLAB to visualize waveforms and Mel-spectrograms and run YAMNet, while using Python to evaluate Whisper. Along the way, I ran into practical workflow challenges—such as balancing the volume ratio between speech and background music in Audacity, keeping sampling rates (16 kHz mono) consistent across MATLAB and Python, and setting up the Python environment for Whisper. Bridging Audacity, MATLAB, and Python showed me that careful audio preparation and cross-tool workflow management are just as important as the AI models themselves.
-    </p>
+    <h2 style="margin-top: 2.5rem;">Core Concepts</h2>
+    <section>
+      <p><strong>1. Audio AI Processing Pipeline:</strong></p>
+      <ul>
+        <li>
+          <strong>Audio Pre-processing:</strong> Standardizes audio format (e.g., 16 kHz mono) and cleans up raw signals for downstream models.<br>
+          <small style="color: #666;">Techniques: VAD, noise suppression, AEC, amplitude/loudness normalization</small>
+        </li>
+        <li>
+          <strong>Feature Extraction:</strong> Converts 1D time-domain waveforms into 2D time-frequency representations that models can easily learn.<br>
+          <small style="color: #666;">Techniques: Mel / Log-Mel Spectrogram, MFCC, raw waveform/spectral frames</small>
+        </li>
+        <li>
+          <strong>Model Inference:</strong> Feeds extracted acoustic features into task-specific deep learning architectures to compute predictions.<br>
+          <small style="color: #666;">Architectures: CNNs (e.g., YAMNet), Transformers (e.g., Whisper)</small>
+        </li>
+        <li>
+          <strong>Post-processing &amp; Output:</strong> Refines raw model probabilities into structured, human-readable, or playable final outputs.<br>
+          <small style="color: #666;">Techniques: Smoothing, threshold filtering, text formatting, speech synthesis (TTS)</small>
+        </li>
+      </ul>
 
-    <h2>AI and Source Use</h2>
-    <p>
-      During the creation of this webpage, a large language model (AI assistant) was used to help organize the Audio AI processing pipeline structure, refine technical comparisons between Whisper and YAMNet, translate and polish English documentation, and format the HTML layout. All academic citations, DOI numbers, model specifications, and technical claims were manually verified against primary sources on arXiv, IEEE Xplore, and official Google TensorFlow Hub documentation.
-    </p>
-  </section>
-</main>
+      <hr>
 
-<footer>Final Project Learning Website · Chapter 4 (Jing-Yu Zhuang, 1130314)</footer>
+      <p><strong>2. Speech vs. Sound Task Comparison:</strong></p>
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="Speech vs sound task comparison.jpg" alt="Speech vs. Sound Task Comparison" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">Figure 4-1: Comparison between Speech Recognition (Whisper) and General Sound Classification (YAMNet).</figcaption>
+      </figure>
+      <ul>
+        <li>
+          <strong>Whisper (OpenAI):</strong> A multilingual, multitask speech model trained on 680,000 hours of speech data. It excels at automatic speech recognition (ASR) and translation, demonstrating strong generalization even in zero-shot settings without dataset-specific fine-tuning.
+        </li>
+        <li>
+          <strong>YAMNet (Google):</strong> A pre-trained deep convolutional neural network based on the MobileNetV1 architecture and trained on the large-scale AudioSet dataset to classify 521 audio events. It is commonly utilized as an audio feature extractor to capture robust acoustic representations from complex environments.
+        </li>
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">Demonstrations</h2>
+    <section>
+      <p>
+        <strong>How to Read the 3-Stage Diagnostic Plots:</strong><br>
+        Each MATLAB/YAMNet figure in the following demonstrations is organized into three vertical stages showing how raw audio is transformed and classified:
+      </p>
+      <div style="overflow-x: auto; margin: 1.5rem 0;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+          <thead>
+            <tr style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Subplot Stage</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Representation</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Role &amp; Acoustic Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong> (Top)</strong><br>Raw Audio Waveform</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">1D Time-Domain Signal<br>(Amplitude vs. Time)</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Displays volume dynamics and speech pauses over time, allowing us to check signal strength and normalization effects.</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong> (Middle)</strong><br>Mel-Spectrogram</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">2D Time-Frequency Image<br>(Frequency vs. Time)</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Applies STFT and a <strong>Mel filterbank</strong> to map frequencies onto the Mel scale—mimicking human ear sensitivity by emphasizing lower frequencies where speech and music energy concentrate.</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong> (Bottom)</strong><br>Model Prediction</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Top-5 Confidence Scores<br>(YAMNet Output)</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Shows the CNN classifier's probability distribution across 521 AudioSet sound categories based on the 2D spectrogram pattern.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 0.88rem; color: #52627b; margin-top: 0.5rem;">
+          <strong>Source:</strong> Waveform and Mel-Spectrogram concepts adapted from Zilliz Learn Technical Guide, <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank" rel="noopener noreferrer">Getting Started with Audio Data Processing: Techniques and Key Challenges</a>, medium.com/@zilliz_learn.
+        </p>
+      </div>
+
+      <hr>
+
+      <h3>Demonstration 1: Pure Speech Recognition &amp; Text Normalization ("One, two, three.")</h3>
+      <p>
+        In this experiment, a clean speech recording saying <em>"One, two, three."</em> is analyzed. First, MATLAB visualizes the 1D waveform and 2D Mel-Spectrogram. Next, Whisper (<code>tiny</code>) transcribes the 16 kHz resampled audio into <code>"1, 2, 3."</code>—demonstrating why Text Normalization is essential to avoid false 100% raw WER from strict string matching (<code>"One"</code> vs. <code>"1"</code>), revealing a true WER of 0%.
+      </p>
+      <p>
+        <strong>Audio Sample 1 (Clean Speech):</strong><br>
+        <audio controls style="width: 100%; max-width: 400px; margin-top: 6px;">
+          <source src="counting_5s.wav" type="audio/wav">
+          Your browser does not support the audio element.
+        </audio>
+      </p>
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="demo0 YAMNet.png" alt="MATLAB Waveform and Mel-Spectrogram for pure speech" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">Figure 4-2a (Top): MATLAB audio visualization and YAMNet prediction on slow, clean speech ("One, two, three.").</figcaption>
+      </figure>
+      <p style="margin-top: 8px;">
+        <strong>Why did YAMNet predict "Sneeze"?</strong> YAMNet analyzes audio in isolated <strong>0.96-second chunks</strong> without sentence-level context. Because the pauses between "1, 2, 3" are longer than that window, each slow word gets isolated into a sharp, sudden burst of energy—looking just like a sneeze on the spectrogram.
+      </p>
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="demo0 Whisper.png" alt="Whisper WER evaluation with Text Normalization" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">Figure 4-2b (Bottom): Whisper transcription and WER evaluation comparing raw string matching (100% WER) vs. Text Normalization (0% True WER).</figcaption>
+      </figure>
+
+      <hr>
+
+      <h3>Demonstration 2: Mixed Speech &amp; Background Music (YAMNet Normalization vs. Whisper)</h3>
+      <p>
+        In this experiment, spoken English mixed with soft background music is evaluated across both models. For <strong>YAMNet</strong> (top pair), amplitude normalization (0.13 &rarr; 0.85) recovers vocal formants from the noise floor, correcting the prediction from <em>"Speech synthesizer"</em> (1.00) to human <em>"Conversation"</em> (0.99), while spectral masking suppresses the soft background music. For <strong>Whisper</strong> (bottom), the <code>tiny</code> model accurately transcribes core domain terms (<code>"classification"</code>) but yields a 50.00% WER due to background music masking low-energy consonants (<code>"with"</code> &rarr; <code>"we"</code>, <code>"sound"</code> &rarr; <code>"some"</code>).
+      </p>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 280px;">
+          <p style="margin-bottom: 6px;">
+            <strong>Audio Sample 2a (Unnormalized, Peak 0.13):</strong><br>
+            <audio controls style="width: 100%; margin-top: 4px;">
+              <source src="demo_re1.wav" type="audio/wav">
+              Your browser does not support the audio element.
+            </audio>
+          </p>
+          <figure style="margin: 0;">
+            <img src="demo1 Unnormalized Y.png" alt="YAMNet Unnormalized Result" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">Figure 4-3a (Top Left): Unnormalized YAMNet pipeline (peak 0.13), misclassified as "Speech synthesizer" (1.00).</figcaption>
+          </figure>
+        </div>
+
+        <div style="flex: 1; min-width: 280px;">
+          <p style="margin-bottom: 6px;">
+            <strong>Audio Sample 2b (Normalized, Peak 0.85):</strong><br>
+            <audio controls style="width: 100%; margin-top: 4px;">
+              <source src="demo_1_1.wav" type="audio/wav">
+              Your browser does not support the audio element.
+            </audio>
+          </p>
+          <figure style="margin: 0;">
+            <img src="demo1 Normalized reY.png" alt="YAMNet Normalized Result" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">Figure 4-3b (Top Right): Normalized YAMNet pipeline (peak 0.85), accurately classified as "Conversation" (0.99).</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <figure style="margin-top: 16px; text-align: center;">
+        <img src="demo1 whisper.png" alt="Whisper WER on Speech with Background Music" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">Figure 4-3c (Bottom): Whisper transcription and WER result (50.00%) on the normalized speech-with-music recording.</figcaption>
+      </figure>
+      <p style="margin-top: 8px;"><strong>Additional Failure Modes:</strong></p>
+      <ul>
+        <li>
+          <strong>Segmentation Mismatch (<code>"background"</code> &rarr; <code>"back on"</code>):</strong> When background music blurs the middle consonants, Whisper splits a single compound word into two shorter, simpler words.
+        </li>
+        <li>
+          <strong>Autoregressive Drift (<code>"playing"</code> &rarr; <code>"plane"</code>):</strong> Since Whisper predicts words one after another, an early mistake throws off the context and causes it to guess the wrong following word just to make the sentence sound natural.
+        </li>
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">Practical Applications</h2>
+    <section>
+      <p>
+        Beyond experimental benchmarks, combining speech recognition (Whisper) and environmental sound classification (YAMNet) powers a wide range of real-world multimedia and edge-AI systems:
+      </p>
+      <ul>
+        <li>
+          <strong>1. Automated Meeting Transcription &amp; Multilingual Subtitling (Whisper):</strong><br>
+          Used in video conferencing platforms, lecture recording systems, and media localization to transcribe spoken dialogue into searchable text and translate across languages in real time—even when speakers have regional accents or mild background noise.<br>
+          <small style="color: #555;">
+            <strong>Reference:</strong> Radford et al. (2022), <em>Robust Speech Recognition via Large-Scale Weak Supervision</em> (OpenAI) —
+            <a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2212.04356</a>
+          </small>
+        </li>
+        <li style="margin-top: 0.75rem;">
+          <strong>2. Smart Home Security &amp; Assistive Acoustic Monitoring (YAMNet):</strong><br>
+          Deployed in IoT security cameras, smart speakers, and assistive devices for the hearing-impaired to detect critical non-speech audio events—such as glass breaking, smoke alarms, baby crying, or sirens—across 521 everyday sound classes.<br>
+          <small style="color: #555;">
+            <strong>Reference:</strong> Google TensorFlow Hub Official Guide, <em>Sound classification with YAMNet</em> (trained on AudioSet by Gemmeke et al., 2017) —
+            <a href="https://www.tensorflow.org/hub/tutorials/yamnet" target="_blank" rel="noopener noreferrer">https://www.tensorflow.org/hub/tutorials/yamnet</a> |
+            <a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/7952261/</a>
+          </small>
+        </li>
+        <li style="margin-top: 0.75rem;">
+          <strong>3. Content-Based Multimedia Indexing &amp; Audio Retrieval (Spectrograms &amp; Embeddings):</strong><br>
+          Streaming platforms and video archives convert audio tracks into Mel-spectrograms and deep acoustic embeddings to automatically tag scenes (e.g., applause, music, conversation) for fast search, highlight detection, and content moderation.<br>
+          <small style="color: #555;">
+            <strong>Reference:</strong> Zilliz Learn Technical Guide, <em>Getting Started with Audio Data Processing: Techniques and Key Challenges</em> —
+            <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank" rel="noopener noreferrer">https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163</a>
+          </small>
+        </li>
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">Annotated Resources</h2>
+    <section>
+      <ol style="line-height: 1.8;">
+        <li>
+          <strong>Reproducing Whisper-Style Training Using an Open-Source Toolkit and Publicly Available Data</strong> | Yifan Peng et al. | Conference paper, IEEE ASRU 2023 | <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10389676" target="_blank" rel="noopener noreferrer">ieeexplore.ieee.org/document/10389676</a><br>
+          <strong>Supports:</strong> Whisper encoder-decoder Transformer architecture, open-source training pipelines, and Automatic Speech Recognition (ASR) evaluation.<br>
+          <strong>Why open it:</strong> Explains how Whisper-style speech models are built and benchmarked using public datasets, deepening understanding of the ASR pipeline tested in my experiments.
+        </li>
+        <li style="margin-top: 0.75rem;">
+          <strong>End-to-End Sound Source Localization using YAMNET and Recurrent Neural Network</strong> | E. Bharat Babu, S. Malarkkan | IEEE Conference / Journal Publication, 2025 | <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11335895" target="_blank" rel="noopener noreferrer">ieeexplore.ieee.org/document/11335895</a><br>
+          <strong>Supports:</strong> YAMNet spectral feature extraction combined with temporal modeling for acoustic event analysis.<br>
+          <strong>Why open it:</strong> Demonstrates how YAMNet's convolutional acoustic embeddings extend to end-to-end sound localization tasks in complex environments.
+        </li>
+        <li style="margin-top: 0.75rem;">
+          <strong>Robust Speech Recognition via Large-Scale Weak Supervision</strong> | Alec Radford et al. (OpenAI) | Conference paper, ICML 2022 | <a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer">arxiv.org/abs/2212.04356</a><br>
+          <strong>Supports:</strong> Whisper encoder-decoder Transformer architecture, Log-Mel spectrogram encoding, and zero-shot ASR generalization.<br>
+          <strong>Why open it:</strong> Foundational paper behind the Whisper model evaluated in my experiments and deployed in automated multilingual transcription systems.
+        </li>
+        <li style="margin-top: 0.75rem;">
+          <strong>Audio Set: An Ontology and Human-Labeled Dataset for Audio Events</strong> | Jort F. Gemmeke et al. (Google Research) | Conference paper, IEEE ICASSP 2017 | DOI: <a href="https://ieeexplore.ieee.org/document/7952261/" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2017.7952261</a><br>
+          <strong>Supports:</strong> Environmental sound taxonomy across 521 audio event classes used to train YAMNet.<br>
+          <strong>Why open it:</strong> Defines the large-scale dataset and hierarchical ontology that enable YAMNet to power smart home security and assistive acoustic monitoring.
+        </li>
+        <li style="margin-top: 0.75rem;">
+          <strong>CNN Architectures for Large-Scale Audio Classification</strong> | Shawn Hershey et al. (Google) | Conference paper, IEEE ICASSP 2017 | DOI: <a href="https://ieeexplore.ieee.org/document/7952132/" target="_blank" rel="noopener noreferrer">10.1109/ICASSP.2017.7952132</a><br>
+          <strong>Supports:</strong> Converting 1D waveforms into 2D Mel-spectrograms and extracting deep acoustic embeddings via CNNs.<br>
+          <strong>Why open it:</strong> Establishes the spectrogram-based deep audio representation framework used for multimedia indexing and content-based audio retrieval.
+        </li>
+      </ol>
+      <p>Also cited: Zilliz Learn Technical Guide, "Getting Started with Audio Data Processing: Techniques and Key Challenges," <a href="https://medium.com/@zilliz_learn/getting-started-with-audio-data-processing-techniques-and-key-challenges-420dc5233163" target="_blank" rel="noopener noreferrer">medium.com/@zilliz_learn</a>.</p>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">Connections to Other Chapters</h2>
+    <section>
+      <ul>
+        <li><a href="section-1.html">Chapter 1</a>: The core concepts of machine learning pipelines, training versus inference, and pretrained models introduced in Chapter 1 directly underpin how I deploy off-the-shelf architectures like Whisper and YAMNet without training from scratch.</li>
+        <li><a href="section-6.html">Chapter 6</a>: My experiments in this chapter provide concrete evidence for the evaluation metrics and system limitations discussed in Chapter 6—specifically showing how task-specific metrics like Word Error Rate (WER) behave under text normalization, and how real-world deployment challenges like background noise, volume differences, and short analysis windows cause distinct failure modes in audio models.</li>
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">Learning Reflection</h2>
+    <section>
+      <p>
+        Working on this chapter gave me a clearer, hands-on understanding of how Audio AI works behind the scenes. I used Audacity to record my voice, mix in background music, and apply amplitude normalization. On the modeling side, I connected concepts from my Signals and Systems course by using MATLAB to visualize waveforms and Mel-spectrograms and run YAMNet, while using Python to evaluate Whisper. Along the way, I ran into practical workflow challenges—such as balancing the volume ratio between speech and background music in Audacity, keeping sampling rates (16 kHz mono) consistent across MATLAB and Python, and setting up the Python environment for Whisper. Bridging Audacity, MATLAB, and Python showed me that careful audio preparation and cross-tool workflow management are just as important as the AI models themselves.
+      </p>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">AI and Source Use</h2>
+    <section>
+      <p>
+        During the creation of this webpage, a large language model (AI assistant) was used to help organize the Audio AI processing pipeline structure, refine technical comparisons between Whisper and YAMNet, translate and polish English documentation, and format the HTML layout. All academic citations, DOI numbers, model specifications, and technical claims were manually verified against primary sources on arXiv, IEEE Xplore, and official Google TensorFlow Hub documentation.
+      </p>
+    </section>
+  </main>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px;">
+    <a href="index.html" style="display: inline-block; background: #5d688a; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px;">
+      ← 回首頁（Home）
+    </a>
+    <a href="section-5.html" style="display: inline-block; background: #1e3a5f; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px;">
+      Chapter 5｜Generative Multimedia AI →
+    </a>
+  </div>
+
+  <footer>
+    Multimedia Learning Hub · Group 4 · Introduction to Multimedia Communications
+  </footer>
 </body>
+
+<!-- 自動生成左側固定大綱 + 頂部捲動固定標題列（不影響其他組員頁面） -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.querySelector("main");
+  const header = document.querySelector("header");
+  if (!main) return;
+
+  // 1. 動態插入專屬 CSS 樣式
+  const style = document.createElement("style");
+  style.textContent = `
+    html { scroll-behavior: smooth; }
+
+    /* 捲動後出現的輕薄頂部固定列 */
+    .sticky-chapter-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #5D688A;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transform: translateY(-100%);
+      transition: transform 0.25s ease;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .sticky-chapter-bar.visible {
+      transform: translateY(0);
+    }
+    .sticky-chapter-bar a {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+    .sticky-chapter-bar a:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 桌面版雙欄排版：左側目錄 + 右側主內容 */
+    .auto-toc-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .auto-toc-sidebar {
+      position: sticky;
+      top: 56px; /* 預留上方固定標題列的高度，避免被遮住 */
+      width: 250px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 76px);
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.86rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .auto-toc-sidebar h4 {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      border-bottom: 2px solid #bae6fd;
+      padding-bottom: 6px;
+    }
+    .auto-toc-sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .auto-toc-sidebar li { margin-bottom: 5px; }
+    .auto-toc-sidebar li.toc-h3 {
+      padding-left: 14px;
+      border-left: 2px solid #e2e8f0;
+      margin-left: 4px;
+      font-size: 0.82rem;
+    }
+    .auto-toc-sidebar a {
+      display: block;
+      color: #475569;
+      text-decoration: none;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .auto-toc-sidebar a:hover { background: #e0f2fe; color: #0369a1; }
+    .auto-toc-sidebar a.active { background: #bae6fd; color: #0c4a6e; font-weight: 700; }
+    .auto-toc-wrapper main { flex: 1; min-width: 0; margin: 0; }
+    @media (max-width: 960px) {
+      .auto-toc-wrapper { display: block; padding: 0 12px; }
+      .auto-toc-sidebar { display: none; }
+      .sticky-chapter-bar { padding: 8px 16px; font-size: 0.88rem; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 2. 建立頂部輕薄固定標題列（自動讀取頁面的 h1 標題）
+  const pageTitle = header && header.querySelector("h1")
+    ? header.querySelector("h1").textContent.trim()
+    : "Chapter 4｜Speech and Audio Intelligence";
+
+  const stickyBar = document.createElement("div");
+  stickyBar.className = "sticky-chapter-bar";
+  stickyBar.innerHTML = `
+    <span>${pageTitle}</span>
+    <a href="#" title="回到頂部導覽列">Top ↑</a>
+  `;
+  document.body.prepend(stickyBar);
+
+  // 3. 自動用容器包住現有的 <main>，並在左側建立目錄欄
+  const wrapper = document.createElement("div");
+  wrapper.className = "auto-toc-wrapper";
+  main.parentNode.insertBefore(wrapper, main);
+
+  const aside = document.createElement("aside");
+  aside.className = "auto-toc-sidebar";
+  aside.innerHTML = "<h4>Page Outline</h4><ul></ul>";
+  const ul = aside.querySelector("ul");
+
+  wrapper.appendChild(aside);
+  wrapper.appendChild(main);
+
+  // 4. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題與 Practical Applications 底下的 h3）
+  const headings = main.querySelectorAll("h2, h3");
+  const links = [];
+  let skipH3 = false;
+
+  headings.forEach((h, index) => {
+    if (h.closest(".notebook-note") || h.closest(".notebook-card")) return;
+
+    const titleText = h.textContent.trim();
+    if (h.tagName === "H2") {
+      skipH3 = (titleText === "Practical Applications");
+    }
+    if (h.tagName === "H3" && skipH3) return;
+
+    if (!h.id) h.id = "toc-sec-" + index;
+
+    const li = document.createElement("li");
+    if (h.tagName === "H3") li.className = "toc-h3";
+
+    const a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = titleText;
+    li.appendChild(a);
+    ul.appendChild(li);
+    links.push({ id: h.id, el: h, link: a });
+  });
+
+  // 5. 捲動偵測：控制頂部標題列顯示時機 + 左側大綱高亮
+  window.addEventListener("scroll", () => {
+    // 當原本的 <header> 完全捲出畫面外時，顯示頂部輕薄標題列
+    if (header) {
+      const headerBottom = header.offsetTop + header.offsetHeight;
+      stickyBar.classList.toggle("visible", window.scrollY > headerBottom);
+    }
+
+    // 左側大綱自動高亮當前閱讀章節
+    let current = "";
+    links.forEach(({ id, el }) => {
+      if (window.scrollY >= el.offsetTop - 130) current = id;
+    });
+    links.forEach(({ id, link }) => {
+      link.classList.toggle("active", id === current);
+    });
+  });
+});
+</script>
 </html>
