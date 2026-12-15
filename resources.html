@@ -1,1 +1,444 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小組資源庫｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>小組資源庫</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section><p>依論文、標準、教學及工具分類整理全組引用資料；相同連結可合併。每位學生的個人頁面仍須有各自的五項資源附註。</p><h2>論文與標準</h2><p>待填：完整標題、作者、年份、DOI／網址與相關章節。</p><h2>教學與技術文件</h2><p>待填。</p><h2>工具與案例</h2><p>待填。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources &amp; References｜Multimedia Learning Hub</title>
+  <style>
+    :root {
+      --primary: #4f637d;
+      --primary-dark: #38495e;
+      --accent: #3b82f6;
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .course-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 0.4rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+      font-weight: 600;
+    }
+
+    main {
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .intro-card,
+    .chapter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .intro-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      color: var(--primary-dark);
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .chapter-link-badge {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .chapter-link-badge:hover {
+      background-color: #dbeafe;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .ref-item {
+      padding-left: 1rem;
+      border-left: 3px solid var(--primary);
+    }
+
+    .ref-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ref-title a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .ref-title a:hover {
+      text-decoration: underline;
+    }
+
+    .ref-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background-color: #f1f5f9;
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="course-label">Introduction to Multimedia Communications</div>
+      <h1>Resources &amp; References</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="requirements.html">Requirements</a>
+        <a href="resources.html" class="active">Resources</a>
+        <a href="contributions.html">Contributions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-card">
+      <h2>Course &amp; Chapter Reference Directory</h2>
+      <p>
+        This page compiles all academic textbooks, research papers, official documentation, and foundational models cited across our five-chapter Multimedia AI learning hub. Each entry clearly indicates the chapter in which it appears along with direct links to both the original source and the corresponding chapter page.
+      </p>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="chapter-card" id="ref-ch1">
+      <div class="chapter-header">
+        <h3>Chapter 1｜Fundamentals of Multimedia AI</h3>
+        <a class="chapter-link-badge" href="section-1.html">Go to Chapter 1 →</a>
+      </div>
+      <ul class="ref-list">
+        <li class="ref-item">
+          <div class="ref-title">
+            Li, Z.-N., Drew, M. S., &amp; Liu, J. (2021).
+            <a href="https://link.springer.com/book/10.1007/978-3-030-62124-7" target="_blank" rel="noopener noreferrer">
+              Fundamentals of Multimedia (3rd Edition)
+            </a>. Springer.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-1.html">Chapter 1</a></span>
+            Defines multimedia integration across modalities, CNN-based Content-Based Image Retrieval (CBIR), in-loop video coding filters, and cloud–edge latency tradeoffs (Ch. 18 &amp; Ch. 21.5.5).
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Frické, M. (2024).
+            <a href="https://ai-and-librarianship.org/" target="_blank" rel="noopener noreferrer">
+              Artificial Intelligence and Librarianship (3rd Edition)
+            </a>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-1.html">Chapter 1</a></span>
+            Provides definitions and conceptual frameworks for modalities, Large Multimodal Models (LMMs), Transformers, supervised vs. self-supervised learning, training vs. inference, and foundation models (Ch. 1, 4, 5 &amp; Glossary).
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016).
+            <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">
+              Deep Learning
+            </a>. MIT Press.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-1.html">Chapter 1</a></span>
+            Covers hierarchical representation learning (<a href="https://www.deeplearningbook.org/contents/intro.html" target="_blank" rel="noopener noreferrer">Ch. 1</a> &amp; <a href="https://www.deeplearningbook.org/contents/ml.html" target="_blank" rel="noopener noreferrer">Ch. 5</a>), forward/back-propagation (<a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener noreferrer">Ch. 6</a>), CNNs for 1D/2D/3D media (<a href="https://www.deeplearningbook.org/contents/convnets.html" target="_blank" rel="noopener noreferrer">Ch. 9</a>), and sequence modeling (<a href="https://www.deeplearningbook.org/contents/rnn.html" target="_blank" rel="noopener noreferrer">Ch. 10</a>).
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            <a href="https://books.google.com/books?id=66n7DwAAQBAJ" target="_blank" rel="noopener noreferrer">
+              PC Software and IT Tools
+            </a>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-1.html">Chapter 1</a></span>
+            Describes computing system integration of static/dynamic images, audio/video hardware, text, and interactive software.
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            <a href="https://link.springer.com/book/10.1007/978-3-031-40356-9" target="_blank" rel="noopener noreferrer">
+              Technology, Media Literacy, and the Human Subject: A Posthuman Approach
+            </a>. Springer.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-1.html">Chapter 1</a></span>
+            Explains digital media encoding as binary bits (0s and 1s) and technological mediation via software rendering and metadata.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="chapter-card" id="ref-ch2">
+      <div class="chapter-header">
+        <h3>Chapter 2｜Image Classification and Object Detection</h3>
+        <a class="chapter-link-badge" href="section-2.html">Go to Chapter 2 →</a>
+      </div>
+      <ul class="ref-list">
+        <li class="ref-item">
+          <div class="ref-title">
+            Stanford University.
+            <a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">
+              CS231n: Convolutional Neural Networks for Visual Recognition
+            </a>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-2.html">Chapter 2</a></span>
+            Foundational course notes distinguishing whole-image classification from multi-object localization tasks.
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Redmon, J., Divvala, S., Girshick, R., &amp; Farhadi, A. (2016).
+            <a href="https://doi.org/10.1109/CVPR.2016.91" target="_blank" rel="noopener noreferrer">
+              You Only Look Once: Unified, Real-Time Object Detection
+            </a>. <em>IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 779–788.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-2.html">Chapter 2</a></span>
+            Introduces single-stage real-time object detection predicting bounding box coordinates (x, y, w, h) and confidence scores.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="chapter-card" id="ref-ch3">
+      <div class="chapter-header">
+        <h3>Chapter 3｜Image Segmentation and Visual Understanding</h3>
+        <a class="chapter-link-badge" href="section-3.html">Go to Chapter 3 →</a>
+      </div>
+      <ul class="ref-list">
+        <li class="ref-item">
+          <div class="ref-title">
+            Ronneberger, O., Fischer, P., &amp; Brox, T. (2015).
+            <a href="https://arxiv.org/abs/1505.04597" target="_blank" rel="noopener noreferrer">
+              U-Net: Convolutional Networks for Biomedical Image Segmentation
+            </a>. <em>MICCAI 2015</em>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-3.html">Chapter 3</a></span>
+            Encoder–decoder segmentation network capable of accurate pixel-level segmentation from limited labeled training images, widely used in medical imaging.
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., ... &amp; Girshick, R. (2023).
+            <a href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener noreferrer">
+              Segment Anything (SAM)
+            </a>. <em>IEEE/CVF International Conference on Computer Vision (ICCV)</em>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-3.html">Chapter 3</a></span>
+            Promptable foundation model for image segmentation supporting zero-shot object mask generation from a single point click or bounding box.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="chapter-card" id="ref-ch4">
+      <div class="chapter-header">
+        <h3>Chapter 4｜Speech and Audio Intelligence</h3>
+        <a class="chapter-link-badge" href="section-4.html">Go to Chapter 4 →</a>
+      </div>
+      <ul class="ref-list">
+        <li class="ref-item">
+          <div class="ref-title">
+            Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., &amp; Sutskever, I. (2022).
+            <a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer">
+              Robust Speech Recognition via Large-Scale Weak Supervision (OpenAI Whisper)
+            </a>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-4.html">Chapter 4</a></span>
+            Multilingual speech-to-text recognition architecture operating on log-Mel spectrograms, evaluated in Chapter 4 against loudness changes and background music.
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Google Research / TensorFlow Hub.
+            <a href="https://tfhub.dev/google/yamnet/1" target="_blank" rel="noopener noreferrer">
+              YAMNet: Yet Another Mobile Network for Environmental Sound Classification
+            </a> (trained on AudioSet).
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-4.html">Chapter 4</a></span>
+            Pretrained MobileNetV1-based audio event classifier predicting 521 AudioSet sound classes from Mel-spectrogram frames.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="chapter-card" id="ref-ch5">
+      <div class="chapter-header">
+        <h3>Chapter 5｜Generative AI for Multimedia</h3>
+        <a class="chapter-link-badge" href="section-5.html">Go to Chapter 5 →</a>
+      </div>
+      <ul class="ref-list">
+        <li class="ref-item">
+          <div class="ref-title">
+            Ho, J., Jain, A., &amp; Abbeel, P. (2020).
+            <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+              Denoising Diffusion Probabilistic Models (DDPM)
+            </a>. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 33, 6840–6851.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-5.html">Chapter 5</a></span>
+            Establishes forward Gaussian noise addition, U-Net reverse noise prediction (&epsilon;-prediction), links to Denoising Score Matching &amp; Langevin Dynamics, and benchmark results on CIFAR-10 (FID 3.17), CelebA-HQ, and LSUN.
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022).
+            <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener noreferrer">
+              Video Diffusion Models
+            </a>. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-5.html">Chapter 5</a></span>
+            Extends 2D image diffusion to video generation using a factorized 3D U-Net with interleaved spatial and temporal attention layers.
+          </div>
+        </li>
+
+        <li class="ref-item">
+          <div class="ref-title">
+            Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., ... &amp; Sutskever, I. (2021).
+            <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">
+              Learning Transferable Visual Models From Natural Language Supervision (CLIP)
+            </a>. <em>ICML 2021</em>.
+          </div>
+          <div class="ref-meta">
+            <span class="ref-tag">Appears in: <a href="section-5.html">Chapter 5</a></span>
+            Aligns image and text embeddings via contrastive pretraining, enabling natural-language prompt guidance and CLIPScore evaluation in text-to-image generation.
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Introduction to Multimedia Communications｜Group 4 Final Project
+    </div>
+  </footer>
+</body>
+</html>
