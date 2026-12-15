@@ -1,1 +1,783 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>期末專題要求｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>期末專題要求</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section><p>本頁整理老師的說明；如與老師後續公告不同，以老師公告為準。</p><h2>基本規則</h2><ul><li>5–6 人一組；每人負責一個技術頁。五人組可合併第 5、6 章或明確分配第 6 章內容。</li><li>製作公開的教育網站；不要求寫程式、訓練或實驗。須使用自己的解釋、標明來源並準備個人問答。</li><li>題目：多媒體壓縮、去噪與修復、轉換與處理，或多媒體人工智慧；依老師的主題及六章分工要求撰寫。</li></ul></section><section><h2>每人網頁檢查表</h2><ul><li>姓名、學號與負責章節；約 400–600 字，包括約 100–150 字學習反思（建議，非嚴格限制）。反思包括心得、一項限制或誤解及一項已查證的主張。</li><li>至少 5 項可信資源，每項附標題、作者／組織、類型及年份（如有）、可用 DOI／網址、支持概念與閱讀理由。至少一項為論文、標準或同等權威技術資料。</li><li>至少 1 張自製概念圖／流程圖／註解圖，並註明使用素材的來源；至少 1 個有來源的比較表或結構化摘要。</li><li>至少 2 個有引用的實際應用案例；至少 2 個附概念關聯說明、連至組員網頁的內部連結（選單不算）。</li><li>附 AI and Source Use 聲明：寫明使用哪些工具、用途；查證所有技術主張。</li></ul></section><section><h2>小組與繳交</h2><p>首頁要有主題、學習目標、六章節地圖、成員及導覽；另有資源庫與貢獻紀錄。用無痕視窗測試公開網址。每組由代表在課程平台繳交一個網址，以及組別、專題名稱、成員姓名／學號和平台。無須另交 PDF 或 repository。</p><p>截止日期與報告日期：<strong>待老師確認</strong>。文件寫總期程 5 週，但僅列第 1–4 週里程碑。</p></section><section><h2>四個主題的章節分工</h2><p>各章具體技術及建議證據請參照老師原始說明。</p><h3>多媒體壓縮</h3><ol><li>壓縮基礎</li><li>影像壓縮</li><li>影片壓縮</li><li>音訊壓縮</li><li>壓縮技術比較</li><li>應用與新發展</li></ol><h3>多媒體去噪與修復</h3><ol><li>雜訊與退化</li><li>傳統影像去噪</li><li>AI 影像修復</li><li>音訊降噪</li><li>影片去噪與修復</li><li>修復品質與應用</li></ol><h3>多媒體轉換與處理</h3><ol><li>數位多媒體表示</li><li>影像縮放與內插</li><li>幾何影像轉換</li><li>頻域轉換</li><li>色彩空間轉換</li><li>高效率多媒體處理</li></ol><h3>多媒體人工智慧</h3><ol><li>多媒體 AI 基礎</li><li>影像分類與物件偵測</li><li>影像分割與視覺理解</li><li>語音與音訊智慧</li><li>生成式多媒體 AI</li><li>應用、評估與限制</li></ol></section><section><h2>評分</h2><p>資源品質 25%；技術理解與正確性 20%；綜合比較與內部連結 20%；自製圖 10%；個人報告與問答 15%；網站一致性 10%。</p><p>AI 可協助釐清概念、語言、架構及圖表構想，但 AI 不是權威來源；不得捏造資料、未註明來源複製圖表或未查證引用。自動 AI 偵測分數不能單獨作為違規證據。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>期末專題要求｜多媒體學習站</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 頂部進度看板 */
+    .progress-dashboard {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      background: #ffffff;
+      border: 2px solid #5D688A;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(93, 104, 138, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-info {
+      flex: 1;
+      min-width: 240px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5D688A, #0284c7);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .reset-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    /* 可勾選清單樣式 */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      margin-bottom: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.6;
+    }
+    .check-item:hover {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: #5D688A;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
+    /* 折疊式四大主題卡片 */
+    details.topic-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    details.topic-box[open] {
+      border-color: #5D688A;
+      box-shadow: 0 2px 8px rgba(93, 104, 138, 0.08);
+    }
+    details.topic-box summary {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #1e3a5f;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.topic-box summary::-webkit-details-marker {
+      display: none;
+    }
+    details.topic-box summary::after {
+      content: "展開檢視 ▾";
+      font-size: 0.85rem;
+      color: #5D688A;
+      font-weight: 600;
+    }
+    details.topic-box[open] summary::after {
+      content: "收合 ▴";
+    }
+    .topic-desc {
+      margin: 10px 0 12px 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* 評分標準表格 */
+    .grading-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .grading-table th, .grading-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .grading-table th {
+      background: #f1f5f9;
+      color: #1e3a5f;
+    }
+    .weight-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1 style="color: #bae6fd;">期末專題要求｜互動檢核清單</h1>
+    <nav>
+      <a href="index.html">首頁</a>
+      <a href="requirements.html">作業要求</a>
+      <a href="github-guide.html">GitHub 教學</a>
+      <a href="resources.html">資源庫</a>
+      <a href="contributions.html">分工紀錄</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 頂部即時進度條（自動儲存於瀏覽器） -->
+    <div class="progress-dashboard">
+      <div class="progress-info">
+        <div class="progress-header">
+          <span>📋 專題規範達成進度（自動儲存於本機瀏覽器）</span>
+          <span id="progress-text">已完成 0 / 0 項 (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <button type="button" class="reset-btn" id="reset-checks">清除所有勾選</button>
+    </div>
+
+    <section class="notice">
+      <p>本頁完整彙整期末專題規範、網站架構、個人網頁 8 大標準、四大主題章節要求、評分標準與繳交前檢查表。點擊任一項目即可打勾標記，進度會自動保留在你的瀏覽器中。</p>
+    </section>
+
+    <!-- 一、基本專題規格與一般規則 -->
+    <h2>一、基本專題規格與一般規則（General Rules）</h2>
+    <section>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="gen-1">
+            <span class="check-text"><strong>基本資訊與時程：</strong>為期 5 週、每組 5–6 位學生，以公開的教育性質網站（<strong>Google Sites</strong> 或 <strong>GitHub Pages</strong>）呈現。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="gen-2">
+            <span class="check-text"><strong>工作性質：</strong>著重於資源策展（resource curation）、技術說明與文件整理；<strong>不需要</strong>撰寫程式、訓練模型或進行實驗（鼓勵將實作示範、真實系統與案例研究作為外部參考連結）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="gen-3">
+            <span class="check-text"><strong>分工與頁面所有權：</strong>一人負責一頁技術網頁並明確標示章節所有權（若為 5 人小組，可將第 6 節與第 5 節合併，或明確分配第 6 節給組員）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="gen-4">
+            <span class="check-text"><strong>引導式學習路徑原則：</strong>用<strong>自己的話</strong>撰寫說明、標明非原創素材來源、確認連結有效並準備口頭 Q&amp;A；嚴禁堆砌未經查證的 AI 文本、直接複製圖表或放置未解釋的網址。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="gen-5">
+            <span class="check-text"><strong>小組共同責任：</strong>全組共同確保全站術語一致性、導覽設計、交叉連結（cross-links）與正確來源歸屬。</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 二、網站整體架構與繳交規定 -->
+    <h2>二、網站整體架構與繳交規定（Website Organization &amp; Submission）</h2>
+    <section>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="org-1">
+            <span class="check-text"><strong>首頁（Homepage）：</strong>清楚介紹小組主題、學習目標、六大章節學習地圖（six-section learning map）、組員姓名與網站導覽。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="org-2">
+            <span class="check-text"><strong>個人技術網頁（Individual pages）：</strong>符合個人網頁 8 大規格，運用標題、短段落、連結、表格與圖表排版，確保讀者在<strong>無簡報輔助</strong>下也能獨立看懂。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="org-3">
+            <span class="check-text"><strong>資源庫（Resource library）：</strong>提供全組引用論文、標準、教學與實作資源的系統化索引（個人頁面仍須保有各自的資源註釋）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="org-4">
+            <span class="check-text"><strong>團隊貢獻紀錄（Team contributions）：</strong>明確列出每位組員負責的章節、圖表製作、資源挑選、比較整理、編輯與同儕審查（peer review）項目。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="org-5">
+            <span class="check-text"><strong>公開發布與無痕測試：</strong>確認授課教師不需特殊權限或登入即可瀏覽（務必使用瀏覽器<strong>無痕／私密視窗</strong>測試公開網址）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="org-6">
+            <span class="check-text"><strong>課程平台繳交方式：</strong>由<strong>一位小組代表</strong>透過課程平台提交 <strong>1 個網站網址（URL）</strong>，並附上<strong>組別編號、專題標題、所有組員姓名／學號與架站平台</strong>（不需額外繳交 PDF 或 GitHub 儲存庫）。</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 三、個人網頁必備 8 大規格 -->
+    <h2>三、個人網頁必備 8 大規格（Webpage Specification）</h2>
+    <section>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-1">
+            <span class="check-text"><strong>1. 精簡原創說明（Concise original explanation）：</strong>總字數約 <strong>400–600 字</strong>（含約 <strong>100–150 字學習反思</strong>；字數為參考指引而非嚴格限制）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-2">
+            <span class="check-text"><strong>2. 精選外部資源（Curated external resources）：</strong>至少 <strong>5 項</strong>可信外部資源並附描述性註釋，適當搭配論文、技術標準、技術文件、教學資源、軟體與實際應用。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-3">
+            <span class="check-text"><strong>3. 權威一手資料（Authoritative primary material）：</strong>至少包含 <strong>1 篇科學論文、技術標準或同等權威技術參考資料</strong>；適用時附上 <strong>DOI</strong>，否則提供穩定官方網址。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-4">
+            <span class="check-text"><strong>4. 技術圖解（Technical illustration）：</strong>至少包含 <strong>1 張由學生自行繪製</strong>的概念圖、流程圖或標註圖解（使用外部素材須標明出處）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-5">
+            <span class="check-text"><strong>5. 結構化綜合比較（Structured synthesis）：</strong>至少包含 <strong>1 張附有可靠來源的比較表（comparison table）或結構化技術摘要</strong>。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-6">
+            <span class="check-text"><strong>6. 實際應用案例（Applications）：</strong>至少提供 <strong>2 個</strong>具體的真實世界應用或案例，並附上引用來源支持。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-7">
+            <span class="check-text"><strong>7. 內部連結（Internal links）：</strong>至少包含 <strong>2 個</strong>連往其他組員網頁的<strong>脈絡性連結（contextual links）</strong>並說明概念關聯（<strong>導覽列／選單連結不計入</strong>）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="spec-8">
+            <span class="check-text"><strong>8. 作者資訊與學習反思（Authorship and reflection）：</strong>顯示姓名／學號與負責章節；反思須包含<strong>關鍵學習重點</strong>、<strong>一項技術限制或常見迷思</strong>，以及<strong>一項經過查證的技術宣稱</strong>。</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 四、外部資源整理與註釋規範 -->
+    <h2>四、外部資源整理與註釋規範（How to Curate Resources）</h2>
+    <section>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="res-1">
+            <span class="check-text"><strong>註釋要素 (a) &amp; (b)：</strong>每項資源註釋皆包含 <strong>(a) 完整標題與作者／機構名稱</strong>，以及 <strong>(b) 資源類型與年份</strong>（若可取得）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="res-2">
+            <span class="check-text"><strong>註釋要素 (c) &amp; (d) &amp; (e)：</strong>每項註釋皆包含 <strong>(c) 可正常運作的 DOI 或 URL</strong>、<strong>(d) 該資源支持的具體技術概念</strong>，以及 <strong>(e) 學習者為什麼應該點開閱讀</strong>（不可僅附純書目連結）。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="res-3">
+            <span class="check-text"><strong>選材與誠信原則：</strong>優先選用官方規格書、學術論文與權威儲存庫；<strong>嚴禁</strong>捏造引用文獻、DOI、比較結果或存取連結，且不可將同一來源重複拆分成多項。</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 五、AI 使用規範與學術誠信 -->
+    <h2>五、AI 使用規範與學術誠信（AI Usage &amp; Academic Integrity）</h2>
+    <section>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ai-1">
+            <span class="check-text"><strong>查證義務：</strong>AI 輸出不能作為權威來源，所有技術宣稱皆已透過可信參考文獻查證，且無未經查證的 AI 生成文本或捏造文獻。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ai-2">
+            <span class="check-text"><strong>必附「AI and Source Use」聲明：</strong>每位學生皆已在網頁上附上簡短聲明，說明使用了哪些 AI 工具以及用於何種目的。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ai-3">
+            <span class="check-text"><strong>口頭報告來源抽查準備：</strong>能針對網頁上引用的任一論文或技術文件，當場向老師說明該來源如何支持特定論點。</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 六、四大主題與各章節內容要求 -->
+    <h2>六、四大主題與各章節內容要求（Topic Assignments）</h2>
+    <section>
+      <p>各頁面負責人應綜合整理知識並避免重複相鄰章節內容（<strong>本組主題為 Topic #4，預設展開供核對</strong>）：</p>
+
+      <!-- 主題 4（預設展開） -->
+      <details class="topic-box" open>
+        <summary>主題 4：多媒體人工智慧（Topic #4 — Artificial Intelligence for Multimedia）</summary>
+        <p class="topic-desc">探討 AI 如何分析、解讀與生成影像、音訊及視訊。</p>
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t4-1">
+              <span class="check-text"><strong>1. Fundamentals of Multimedia AI（多媒體 AI 基礎）：</strong>涵蓋 ML/DL、資料集、監督式學習任務、訓練 vs. 推論、預訓練模型；附概念模型管線圖、傳統 vs. 學習式比較、入門權威資源；連結至 Image Recognition、Generative AI。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t4-2">
+              <span class="check-text"><strong>2. Image Classification and Object Detection（影像分類與物件偵測）：</strong>涵蓋分類 vs. 偵測、邊界框（bounding boxes）、CNN 與 Vision Transformers、代表性模型；附分類－偵測示意圖、模型比較、官方實作資源；連結至 AI Fundamentals、Segmentation。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t4-3">
+              <span class="check-text"><strong>3. Image Segmentation and Visual Understanding（影像分割與視覺理解）：</strong>涵蓋語意分割 vs. 實例分割、像素級預測、預訓練分割模型；附分割輸出示意圖、方法比較、學術／模型資源；連結至 Image Detection、Evaluation。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t4-4">
+              <span class="check-text"><strong>4. Speech and Audio Intelligence（語音與音訊智慧）：</strong>涵蓋語音辨識、聲音分類、語者辨識、頻譜圖與預訓練音訊模型；附音訊 AI 處理管線、語音 vs. 聲音任務比較、示範資源；連結至 AI Fundamentals、Evaluation。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t4-5">
+              <span class="check-text"><strong>5. Generative AI for Multimedia（多媒體生成式 AI）：</strong>涵蓋影像／視訊生成、擴散模型（diffusion）概念、文字條件控制生成、生成 vs. 辨識；附生成工作流程、任務比較、技術論文與示範；連結至 AI Fundamentals、Applications and Limitations。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t4-6">
+              <span class="check-text"><strong>6. Applications, Evaluation, and Limitations（應用、評估與限制）：</strong>涵蓋任務專屬評估指標、穩健性、偏見、隱私、版權、實際部署與模型失敗案例；附任務－指標對照表、有文獻佐證的限制、兩個應用案例；連結至 Recognition、Segmentation、Audio AI 與 Generation。</span>
+            </label>
+          </li>
+        </ul>
+      </details>
+
+      <!-- 主題 1 -->
+      <details class="topic-box">
+        <summary>主題 1：多媒體壓縮（Topic #1 — Multimedia Compression）</summary>
+        <p class="topic-desc">探討如何有效率地編碼多媒體資訊以利儲存與傳輸。</p>
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t1-1">
+              <span class="check-text"><strong>1. Compression Fundamentals：</strong>冗餘、無損 vs. 有損壓縮、變動長度與熵編碼、壓縮率與失真（建議連結：Image、Audio Compression）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t1-2">
+              <span class="check-text"><strong>2. Image Compression Technologies：</strong>JPEG、PNG、WebP、AVIF；轉換／量化原理、預測方法與格式特性（建議連結：Compression Fundamentals、Comparisons）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t1-3">
+              <span class="check-text"><strong>3. Video Compression Technologies：</strong>H.264/AVC、H.265/HEVC、AV1；畫格間預測、動態估測／補償、畫格類型、位元率（建議連結：Fundamentals、Applications）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t1-4">
+              <span class="check-text"><strong>4. Audio Compression Technologies：</strong>MP3、AAC、Opus、FLAC；取樣基礎、感知編碼、音訊位元率與無損壓縮（建議連結：Fundamentals、Comparisons）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t1-5">
+              <span class="check-text"><strong>5. Comparison of Compression Technologies：</strong>檔案大小與品質權衡、運算需求、互通性；須附<strong>至少兩張有來源的比較表</strong>（建議連結：Image、Video、Audio Compression）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t1-6">
+              <span class="check-text"><strong>6. Applications and Emerging Developments：</strong>網頁傳遞、串流、行動裝置、即時通訊、自適應位元率串流、新一代編解碼器與兩個案例研究。</span>
+            </label>
+          </li>
+        </ul>
+      </details>
+
+      <!-- 主題 2 -->
+      <details class="topic-box">
+        <summary>主題 2：多媒體去噪與復原（Topic #2 — Multimedia Denoising and Restoration）</summary>
+        <p class="topic-desc">探討如何在保留有用資訊的同時降低影像、音訊與視訊的品質劣化。</p>
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t2-1">
+              <span class="check-text"><strong>1. Multimedia Noise and Degradation：</strong>高斯、脈衝、感測器與音訊雜訊；模糊與壓縮偽影；擷取與傳輸成因。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t2-2">
+              <span class="check-text"><strong>2. Traditional Image Denoising：</strong>均值、高斯、中值、雙邊濾波與非局部均值；平滑化與細節保留權衡（附四種方法比較）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t2-3">
+              <span class="check-text"><strong>3. AI-Based Image Restoration：</strong>CNN 與預訓練去噪器；去噪與去模糊、超解析度差異；學習先驗（傳統 vs. AI 比較）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t2-4">
+              <span class="check-text"><strong>4. Audio Noise Reduction：</strong>頻譜減法、維納濾波、雜訊閘、語音增強、時域／頻域表示法。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t2-5">
+              <span class="check-text"><strong>5. Video Denoising and Restoration：</strong>時間相關性、空間－時間處理、動態對齊、閃爍與時間一致性。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t2-6">
+              <span class="check-text"><strong>6. Restoration Quality and Applications：</strong>MSE、PSNR、SSIM、感知品質與音訊指標；附任務－指標對照表、兩個案例研究與指標限制。</span>
+            </label>
+          </li>
+        </ul>
+      </details>
+
+      <!-- 主題 3 -->
+      <details class="topic-box">
+        <summary>主題 3：多媒體轉換與處理（Topic #3 — Multimedia Transformation and Processing）</summary>
+        <p class="topic-desc">探討數位多媒體如何被表示、轉換並有效率地處理。</p>
+        <ul class="checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t3-1">
+              <span class="check-text"><strong>1. Digital Multimedia Representation：</strong>取樣、量化、解析度、位元深度；數位影像與訊號表示法。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t3-2">
+              <span class="check-text"><strong>2. Image Resizing and Interpolation：</strong>最近鄰、雙線性、雙立方、Lanczos；升／降取樣、混疊與品質－速度權衡（附四種方法比較表）。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t3-3">
+              <span class="check-text"><strong>3. Geometric Image Transformations：</strong>平移、旋轉、縮放、仿射與透視轉換；座標映射、重取樣與影像對位／文件校正範例。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t3-4">
+              <span class="check-text"><strong>4. Frequency-Domain Transformations：</strong>DFT、DCT、DWT；空間域 vs. 頻域表示法與壓縮／分析應用。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t3-5">
+              <span class="check-text"><strong>5. Color-Space Transformations：</strong>RGB、灰階、HSV、YCbCr；色彩轉換、色度抽樣與色彩空間比較表。</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" data-check-id="t3-6">
+              <span class="check-text"><strong>6. Efficient Multimedia Processing：</strong>演算法選擇、解析度、記憶體存取、CPU/GPU 與端到端處理管線與運算權衡比較表。</span>
+            </label>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 七、每週進度里程碑與評分標準 -->
+    <h2>七、每週進度里程碑與評分標準（Milestones &amp; Grading）</h2>
+    <section>
+      <h3>每週進度里程碑（Weekly Milestones）</h3>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ms-1">
+            <span class="check-text"><strong>第 1 週：</strong>個人確認負責頁面並篩選至少 5 個候選資源；小組發布首頁、網站地圖與組員分工。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ms-2">
+            <span class="check-text"><strong>第 2 週：</strong>個人完成精簡技術說明初稿、資源註釋與初始圖表；小組完成全部 6 個頁面的初稿。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ms-3">
+            <span class="check-text"><strong>第 3 週：</strong>個人完成比較表、兩個應用案例、內部連結與學習反思，並同儕審查另一章節；小組消除重複內容並檢查一致性、引用與連結。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="ms-4">
+            <span class="check-text"><strong>第 4 週：</strong>個人查證每一項宣稱與連結，定稿圖表與口頭說明；小組發布最終網站並完成課堂簡報。</span>
+          </label>
+        </li>
+      </ul>
+
+      <h3 style="margin-top: 1.5rem;">評分標準（Assessment and Grading）</h3>
+      <table class="grading-table">
+        <thead>
+          <tr>
+            <th>評分向度</th>
+            <th>比重</th>
+            <th>核心審查重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>資源品質與策展</strong><br><small>Resource quality and curation</small></td>
+            <td><span class="weight-badge">25%</span></td>
+            <td>來源具相關性、可靠性與多樣性；連結完整；註釋具體且實用（含 5 大要素）。</td>
+          </tr>
+          <tr>
+            <td><strong>技術理解與準確性</strong><br><small>Technical understanding and accuracy</small></td>
+            <td><span class="weight-badge">20%</span></td>
+            <td>核心原理、定義、技術區分與解釋正確無誤。</td>
+          </tr>
+          <tr>
+            <td><strong>綜合整理與內部關聯</strong><br><small>Synthesis and internal connections</small></td>
+            <td><span class="weight-badge">20%</span></td>
+            <td>提供實用的比較表，且概念與頁面之間的脈絡連結清楚明確。</td>
+          </tr>
+          <tr>
+            <td><strong>個人報告與口頭問答</strong><br><small>Individual presentation and questions</small></td>
+            <td><span class="weight-badge">15%</span></td>
+            <td>口頭解釋清晰，並能以引用來源佐證網頁上的論點。</td>
+          </tr>
+          <tr>
+            <td><strong>學生自製圖表</strong><br><small>Student-created diagrams</small></td>
+            <td><span class="weight-badge">10%</span></td>
+            <td>準確、易讀且具備教學效果的視覺化圖表。</td>
+          </tr>
+          <tr>
+            <td><strong>小組網站一致性</strong><br><small>Group website consistency</small></td>
+            <td><span class="weight-badge">10%</span></td>
+            <td>導覽、格式、資源索引與貢獻紀錄連貫一致。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 八、繳交前最終檢查表 -->
+    <h2>八、繳交前最終檢查表（Final Submission Checklist）</h2>
+    <section style="border: 2px solid #5D688A;">
+      <p style="font-weight: 700; color: #1e3a5f; margin-bottom: 12px;">在正式上傳網址前，請逐項打勾確認以下 9 項最終要求：</p>
+      <ul class="checklist">
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-1">
+            <span class="check-text"><strong>1. 公開權限：</strong>網站公開網址在無痕／私密視窗中可正常開啟，無需登入或特殊權限。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-2">
+            <span class="check-text"><strong>2. 首頁完整：</strong>清楚標示專題主題、學習目標、組別與組員資訊，以及六大章節導覽。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-3">
+            <span class="check-text"><strong>3. 個人頁面達標：</strong>全部 5–6 個個人網頁皆符合內容（約 400–600 字含反思、至少 1 張自製圖表、1 張比較表、2 個應用案例、1 個權威一手資料）與連結規範。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-4">
+            <span class="check-text"><strong>4. 資源註釋與連結：</strong>每個外部資源（至少 5 項）皆附有包含 5 大要素的實用註釋，且所有連結與 DOI 皆可正常運作。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-5">
+            <span class="check-text"><strong>5. 圖表歸屬標示：</strong>所有學生自製圖表與外部引用的媒體素材，皆有適當的來源出處標示。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-6">
+            <span class="check-text"><strong>6. 脈絡性內部連結：</strong>每位學生的網頁上至少都有 2 個連往其他組員頁面的脈絡性內部連結（不含導覽列選單連結）並附關聯說明。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-7">
+            <span class="check-text"><strong>7. 索引與聲明齊全：</strong>網站包含全組資源庫（Resource library）、個人作者／貢獻紀錄，以及每位學生的「AI and Source Use」使用聲明。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-8">
+            <span class="check-text"><strong>8. 口頭問答準備：</strong>每位組員都能親自解釋自己的網頁內容，並能使用網頁上引用的來源佐證其技術宣稱。</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="final-9">
+            <span class="check-text"><strong>9. 代表繳交：</strong>由一位小組代表透過課程平台提交網站網址，並附上組別編號、專題標題、所有組員姓名／學號與架站平台。</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const STORAGE_KEY = "multimedia_group4_requirements_checks_v1";
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-check-id]');
+      const progressText = document.getElementById("progress-text");
+      const progressFill = document.getElementById("progress-fill");
+      const resetBtn = document.getElementById("reset-checks");
+
+      // 讀取先前儲存的勾選狀態
+      let savedState = {};
+      try {
+        savedState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        savedState = {};
+      }
+
+      function updateUI() {
+        const total = checkboxes.length;
+        let checkedCount = 0;
+
+        checkboxes.forEach((cb) => {
+          const label = cb.closest(".check-item");
+          if (cb.checked) {
+            checkedCount++;
+            if (label) label.classList.add("checked");
+          } else {
+            if (label) label.classList.remove("checked");
+          }
+        });
+
+        const percent = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+        progressText.textContent = `已完成 ${checkedCount} / ${total} 項 (${percent}%)`;
+        progressFill.style.width = `${percent}%`;
+      }
+
+      // 初始化每個勾選框狀態並綁定變更事件
+      checkboxes.forEach((cb) => {
+        const id = cb.getAttribute("data-check-id");
+        if (savedState[id]) {
+          cb.checked = true;
+        }
+
+        cb.addEventListener("change", () => {
+          savedState[id] = cb.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+          } catch (e) {}
+          updateUI();
+        });
+      });
+
+      // 重置所有勾選
+      resetBtn.addEventListener("click", () => {
+        if (!confirm("確定要清除所有已勾選的檢查項目嗎？")) return;
+        savedState = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        updateUI();
+      });
+
+      updateUI();
+    });
+  </script>
+</body>
+</html>
