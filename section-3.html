@@ -273,21 +273,21 @@
       <p>
         I uploaded the same dessert photo from Figure 1 to the
         <a href="https://segment-anything.com" target="_blank" rel="noopener noreferrer">Segment Anything demo</a>
-        and typed "dessert" as a text prompt (I even misspelled it as "dessdert", and it still worked).
+        and clicked once on each dessert to tell SAM which objects I wanted.
       </p>
       <figure style="margin: 1.5rem 0;">
         <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: flex-start;">
           <div style="flex: 1 1 240px; max-width: 320px; text-align: center;">
-            <img src="sam-before.jpg" alt="SAM first result: the bun is fully segmented in pink, but only the chocolate centre of the second dessert is segmented in green" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
-            <p style="margin: 6px 0 0; font-size: 0.9rem; font-weight: 700; color: #b91c1c;">Before: text prompt only</p>
+            <img src="sam-before.jpg" alt="After one click on each dessert: the bun is fully segmented in pink, but only the chocolate centre of the second dessert is segmented in green" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <p style="margin: 6px 0 0; font-size: 0.9rem; font-weight: 700; color: #b91c1c;">Before: one click on each dessert</p>
           </div>
           <div style="flex: 1 1 240px; max-width: 320px; text-align: center;">
-            <img src="sam-after.jpg" alt="SAM result after two clicks: both desserts are fully segmented" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
-            <p style="margin: 6px 0 0; font-size: 0.9rem; font-weight: 700; color: #15803d;">After: + two clicks</p>
+            <img src="sam-after.jpg" alt="After one more click: both desserts are fully segmented" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <p style="margin: 6px 0 0; font-size: 0.9rem; font-weight: 700; color: #15803d;">After: + one more click</p>
           </div>
         </div>
         <figcaption style="margin-top: 0.8rem; font-size: 0.9rem; color: #52627b; text-align: left;">
-          <strong>Figure 3:</strong> My own test with the Segment Anything demo. <b>Before:</b> SAM found the whole bun (pink), but only the chocolate centre of the second dessert (green). <b>After:</b> I selected the second object and clicked on the cream and the pastry base, and SAM expanded the mask to the whole dessert. This shows that SAM is promptable: a few clicks can correct its result, but a person still needs to check it.
+          <strong>Figure 3:</strong> My own test with the Segment Anything demo. <b>Before:</b> I clicked once on each dessert. SAM segmented the whole bun (pink) from a single click, but for the second dessert it only segmented the chocolate centre (green). <b>After:</b> I added one more click on the second dessert, and SAM expanded the mask to the whole dessert with a clean outline. This shows that SAM is promptable: one extra click can correct its result, but a person still needs to check it.
         </figcaption>
       </figure>
       <hr>
@@ -340,7 +340,7 @@
       <h3>Chapter 3 Core Concepts in Simple Terms</h3>
       <ul class="notebook-lines">
         <li><strong>3.1 U-Net:</strong> Shrink the image to understand it, enlarge it to locate it, and copy details across.</li>
-        <li><strong>3.2 SAM:</strong> Trained once on 1.1 billion masks, then segments new objects with a word or a click. My test: two extra clicks fixed its mistake.</li>
+        <li><strong>3.2 SAM:</strong> Trained once on 1.1 billion masks, then segments new objects with a word or a click. My test: one extra click fixed its mistake.</li>
         <li><strong>3.3 Comparison:</strong> U-Net is a specialist you train; SAM is a generalist you prompt.</li>
       </ul>
     </section>
