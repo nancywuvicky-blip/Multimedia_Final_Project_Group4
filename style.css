@@ -97,7 +97,7 @@ section.notebook-note {
   background-size: 14px 48px, 100% 100%, 100% 32px;
   background-repeat: repeat-y, no-repeat, repeat;
   background-position: 14px 12px, 0 0, 0 6px;
-  border: 1px solid #cbd5e1;
+  border: 2px solid #F7A5A5;
   border-radius: 12px;
   padding: 28px 28px 28px 64px;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
