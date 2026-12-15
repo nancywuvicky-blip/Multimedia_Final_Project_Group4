@@ -131,9 +131,25 @@ section.notebook-note::after {
   bottom: 14px;
   left: 14px;
   width: 14px;
-  background-image: radial-gradient(circle, #f4f6fb 5.5px, #cbd5e1 6px, transparent 6.5px);
-  background-size: 14px 48px;
-  background-repeat: repeat-y;
+  background-image:
+    radial-gradient(circle, #f4f6fb 5.5px, #cbd5e1 6px, transparent 6.5px),
+    linear-gradient(90deg, transparent 44px, #f87171 44px, #f87171 46px, transparent 46px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      #bae6fd 24px
+    );
+  background-size: 14px 48px, 100% 100%, 100% 24px;
+  background-repeat: repeat-y, no-repeat, repeat;
+}
+
+/* 標題加上黃色螢光筆 */
+section.notebook-note h3 {
+  display: inline-block;
+  background: linear-gradient(transparent 45%, #fef08a 45%);
+  padding: 0 6px;
+  margin-top: 0;
 }
 
 section.notebook-note .notebook-lines {
@@ -143,10 +159,14 @@ section.notebook-note .notebook-lines {
   color: #1e293b;
 }
 
+/* 筆記本內所有段落與列點改粗體、上下行距拉大 */
+section.notebook-note p,
 section.notebook-note .notebook-lines li {
-  line-height: 36px;
+  font-weight: 700;
+  line-height: 2.0;
   font-size: 1rem;
-  margin-bottom: 0;
+  color: #1e293b;
+  margin-bottom: 8px;
 }
 
 /* 螢光筆與標記樣式 */
