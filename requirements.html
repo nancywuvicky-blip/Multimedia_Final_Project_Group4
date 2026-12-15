@@ -352,6 +352,25 @@
             </ul>
           </div>
         </div>
+        <!-- Chapter 1 個人文章記錄留言板 -->
+        <div class="check-group" style="margin-top: 16px; border-top: 1px dashed #cbd5e1; padding-top: 16px;">
+          <div class="check-group-title">📝 個人文章與筆記記錄板（本機自動儲存）</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+            <input type="text" id="ch1-note-title" placeholder="文章標題或參考來源（選填）"
+                   style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem;">
+            <textarea id="ch1-note-content" rows="3" placeholder="在此記錄文章摘要、學習筆記或待補充段落..."
+                      style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; resize: vertical;"></textarea>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <button type="button" id="ch1-note-add-btn"
+                      style="padding: 6px 14px; background: #0284c7; color: #fff; border: none; border-radius: 6px; font-size: 0.88rem; cursor: pointer;">
+                新增記錄
+              </button>
+            </div>
+          </div>
+  
+          <!-- 留言列表顯示區 -->
+          <div id="ch1-note-list" style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
       </details>
     
       <!-- Chapter 2｜宮若瑀 -->
@@ -805,6 +824,89 @@
   </main>
 
   <script>
+    (function () {
+        const STORAGE_KEY = 'multimedia_ch1_notes';
+        const titleInput = document.getElementById('ch1-note-title');
+        const contentInput = document.getElementById('ch1-note-content');
+        const addBtn = document.getElementById('ch1-note-add-btn');
+        const listContainer = document.getElementById('ch1-note-list');
+    
+        if (!addBtn || !listContainer) return;
+    
+        function loadNotes() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+          } catch {
+            return [];
+          }
+        }
+    
+        function saveNotes(notes) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        }
+    
+        function escapeHtml(str) {
+          return str.replace(/[&<>"']/g, (m) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+          }[m]));
+        }
+    
+        function renderNotes() {
+          const notes = loadNotes();
+          if (notes.length === 0) {
+            listContainer.innerHTML = '<p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">目前尚無記錄，歡迎在上方新增第一則文章筆記。</p>';
+            return;
+          }
+    
+          listContainer.innerHTML = notes.map((note, idx) => `
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="color: #0f172a; font-size: 0.92rem;">${escapeHtml(note.title || '無標題筆記')}</strong>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="color: #64748b; font-size: 0.78rem;">${escapeHtml(note.time)}</span>
+                  <button type="button" data-del-idx="${idx}"
+                          style="background: none; border: none; color: #ef4444; font-size: 0.8rem; cursor: pointer; padding: 0;">
+                    刪除
+                  </button>
+                </div>
+              </div>
+              <p style="margin: 0; color: #334155; font-size: 0.88rem; white-space: pre-wrap; line-height: 1.5;">${escapeHtml(note.content)}</p>
+            </div>
+          `).join('');
+        }
+    
+        addBtn.addEventListener('click', () => {
+          const title = titleInput.value.trim();
+          const content = contentInput.value.trim();
+          if (!content) {
+            alert('請輸入要記錄的文章內容或筆記！');
+            return;
+          }
+    
+          const now = new Date();
+          const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    
+          const notes = loadNotes();
+          notes.unshift({ title, content, time: timeStr });
+          saveNotes(notes);
+    
+          titleInput.value = '';
+          contentInput.value = '';
+          renderNotes();
+        });
+    
+        listContainer.addEventListener('click', (e) => {
+          const delIdx = e.target.getAttribute('data-del-idx');
+          if (delIdx !== null) {
+            const notes = loadNotes();
+            notes.splice(Number(delIdx), 1);
+            saveNotes(notes);
+            renderNotes();
+          }
+        });
+    
+        renderNotes();
+      })();
     document.addEventListener("DOMContentLoaded", () => {
       const STORAGE_KEY = "multimedia_group4_requirements_checks_v2";
       const checkboxes = document.querySelectorAll('input[type="checkbox"][data-check-id]');
