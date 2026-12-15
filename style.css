@@ -113,14 +113,23 @@ section.notebook-note h3 {
   color: #1e293b;
 }
 
-/* 筆記本內文字粗體，行高固定 32px 與格線 1:1 同步 */
+/* 消除 <ul class="notebook-lines"> 的預設上下外距，讓第一行與段落完全對齊 */
+section.notebook-note .notebook-lines {
+  list-style: disc;
+  margin: 0 !important;
+  padding: 0 0 0 18px !important;
+  color: #1e293b;
+}
+
+/* 讓筆記本內的段落 <p> 與列點 <li> 全部粗體、精準對齊 32px 藍線 */
 section.notebook-note p,
 section.notebook-note .notebook-lines li {
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 32px;
-  color: #1e293b;
-  margin: 0;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  line-height: 32px !important;
+  color: #1e293b !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* 螢光筆與標記樣式 */
