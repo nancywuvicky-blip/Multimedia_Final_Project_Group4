@@ -181,3 +181,12 @@ ul.sub-list {
 ul.sub-list li {
   margin-bottom: 8px;
 }
+
+.chapter-ref-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chapter-ref-link:hover {
+  text-decoration: underline;
+}
