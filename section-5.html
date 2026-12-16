@@ -1,305 +1,907 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Chapter 5｜Generative AI for Multimedia｜Multimedia Learning Hub</title>
+  <title>Chapter 5｜Generative AI for Multimedia｜多媒體學習站</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .lang-section {
-      margin-bottom: 3rem;
-    }
-    .block-card {
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    .diagram-box img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 1rem 0 0.5rem;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-    }
-    .diagram-caption {
-      font-size: 0.9rem;
-      color: #4b5563;
-      margin-bottom: 0.5rem;
-    }
-    .note-box {
-      background: #f9fafb;
-      border-left: 4px solid #6b7280;
-      padding: 0.75rem 1rem;
-      margin: 0.75rem 0 1.25rem;
-    }
-  </style>
 </head>
 <body>
   <header>
     <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-    <h1>Chapter 5｜Generative AI for Multimedia</h1>
+    <h1 style="color: #bae6fd;">Chapter 5｜Generative AI for Multimedia</h1>
     <nav>
       <a href="index.html">Home</a>
       <a href="requirements.html">Requirements</a>
-      <a href="github-guide.html">GitHub Guide</a>
+      <a href="section-1.html">Chapter 1</a>
+      <a href="section-2.html">Chapter 2</a>
+      <a href="section-3.html">Chapter 3</a>
+      <a href="section-4.html">Chapter 4</a>
+      <a href="section-5.html" class="active">Chapter 5</a>
       <a href="resources.html">Resources</a>
       <a href="contributions.html">Contributions</a>
     </nav>
   </header>
 
   <main>
-    <div id="en-version" class="lang-section">
-      <section>
-        <h2>Chapter Topic and Contributor</h2>
-        <div class="block-card">
-          <p>Chapter Title: Generative AI for Multimedia | Name: 張錦傳 (Chang, Chin-Chuan) | Student ID: 1140321</p>
-        </div>
+    <h2>A. Topic and Producer</h2>
+    <section class="notice">
+      <p>&lt;Chapter 5&gt; Generative AI for Multimedia</p>
+      <p>Student ID: 1140321</p>
+      <p>Student Name: 張錦傳 (Chang, Chin-Chuan)</p>
+    </section>
 
-        <h2>Overview and Keywords</h2>
-        <div class="block-card diagram-box">
-          <p>This chapter focuses on Generative AI for Multimedia, starting from how diffusion models reconstruct images from noise and extend to video generation, then explaining how CLIP enables natural language to guide visual generation, clarifying the differences between generation and recognition tasks, introducing evaluation methods such as FID and CLIPScore, and finally examining practical risks including copyright memorization, deepfakes, and hallucination.</p>
-          <img src="section-5 總覽.jpeg" alt="Chapter 5 Generative AI for Multimedia Overview Mind Map">
-          <p class="diagram-caption"><strong>Chapter Overview Mind Map:</strong> Visualizes the six core pillars of Generative AI for Multimedia—(1) Diffusion Models, (2) Image &amp; Video Generation, (3) CLIP Text Prompts, (4) Recognition vs. Generation Paradigms, (5) Evaluating Output Quality (FID &amp; CLIPScore), and (6) Hidden Risks.</p>
-        </div>
+    <h2 style="margin-top: 2.5rem;">B. Overview &amp; Keywords</h2>
+    <section>
+      <p>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Diffusion Models</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Video Diffusion (3D U-Net)</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># CLIP &amp; Contrastive Learning</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Generation vs. Recognition</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># FID &amp; CLIPScore</span>
+        <span style="display: inline-block; padding: 4px 12px; margin-right: 8px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc;"># Memorization &amp; Deepfakes</span>
+      </p>
+      <p>
+        This chapter focuses on <strong>Generative AI for Multimedia</strong>, starting from how diffusion models reconstruct images from Gaussian noise and extend into coherent video generation via factorized 3D U-Nets, then explaining how CLIP enables natural language prompts to guide visual synthesis. It further clarifies the paradigm shift between recognition and generation tasks, introduces quantitative evaluation metrics such as FID and CLIPScore, and finally examines real-world deployment risks including training-data copyright memorization, deepfakes, and cross-modal hallucination.
+      </p>
 
-        <h2>Core Concepts</h2>
-        <div class="block-card">
-          <p>We can explore this section through six core concepts:</p>
-        </div>
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="section-5 總覽.jpeg" 
+             alt="Chapter 5 Generative AI for Multimedia Overview Mind Map" 
+             style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;" />
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">
+          <strong>Figure 1 (Chapter Overview Mind Map):</strong> Visualizes the six core pillars of Generative AI for Multimedia—(1) Diffusion Models, (2) Image &amp; Video Generation, (3) CLIP Text Prompts, (4) Recognition vs. Generation Paradigms, (5) Evaluating Output Quality (FID &amp; CLIPScore), and (6) Hidden Risks.
+        </figcaption>
+      </figure>
+    </section>
 
-        <div class="block-card diagram-box">
-          <h3>1. Core Principle of Diffusion Models: Reconstructing Images from Noise</h3>
-          <p>The core idea of a Diffusion Model is to first gradually add Gaussian noise to an originally clean image during the Forward Process according to a predefined noise schedule β<sub>t</sub> (which controls the amount of noise added at each step), until the entire image becomes pure noise with no recognizable contours. Next, during the Reverse Process, a neural network—commonly a U-Net architecture (which downsamples and then upsamples representations while incorporating self-attention mechanisms)—predicts the noise added at each step and subtracts it. That is, the model identifies which noise ϵ was mixed in at a given step and removes it, rather than guessing the entire clean image all at once; this approach is called noise prediction (ϵ-prediction), which helps stabilize training and progressively restore a clear image. Jonathan Ho et al. demonstrated mathematically that this training and sampling mechanism aligns with Denoising Score Matching (a mathematical method that learns the gradient of the data distribution—the direction pointing toward higher-probability regions—to guide noisy samples back toward the true data distribution) and Langevin Dynamics (a sampling method that combines moving toward high-probability directions with adding random perturbations so samples step from noise toward the true data distribution), ultimately achieving an FID of 3.17 (where lower scores indicate a distribution closer to real images) on the widely used 32×32 color image benchmark CIFAR-10 (Jonathan Ho, Ajay Jain, &amp; Pieter Abbeel, 2020).</p>
-          <img src="section-5擴散模型.jpeg" alt="Diffusion Process Overview Diagram">
-          <p class="diagram-caption"><strong>Diffusion Process Overview:</strong> Shows the Forward Process (adding Gaussian Noise via Noise Schedule β<sub>t</sub> from Original Image (1) → (⋯) → (t) → (t+1)) and Reverse Process (via Noise Prediction ϵ-prediction U-Net block, linked to (1) Denoising Score Matching and (2) Langevin Dynamics).</p>
-        </div>
+    <h2 class="section-heading">C. Definition of Generative Multimedia AI</h2>
+    <section>
+      <p>
+        <strong>Generative AI for Multimedia</strong> synthesizes brand-new visual, temporal, and cross-modal artifacts from random noise and natural-language conditioning—extending the discriminative foundations covered in <mark class="hl-topic"><a href="section-1.html" target="_blank" rel="noopener noreferrer" class="chapter-ref-link">(&rarr; Chapter 1)</a></mark> into three core technical pillars:
+      </p>
 
-        <div class="block-card diagram-box">
-          <h3>2. Image and Video Generation in Practice: From Static to Dynamic</h3>
-          <p>In static image generation, diffusion models first capture global structure and contours, then progressively fill in and sharpen details, producing highly realistic images on both the high-resolution portrait dataset CelebA-HQ (a dataset focused on high-quality celebrity face images) and the large-scale scene dataset LSUN (a large dataset covering bedrooms, living rooms, kitchens, and various indoor/outdoor scenes) (Ho, J., Jain, A., &amp; Abbeel, P., 2020). When extending this technology to video generation, Video Diffusion Models upgrade a 2D U-Net—which processes only single planar images—into a 3D U-Net that handles both spatial planes and the time axis simultaneously, interleaving spatial attention (an attention mechanism focusing on relationships and details within a single frame) and temporal attention (an attention mechanism focusing on motion continuity across frames) to substantially reduce computational cost. This design not only allows joint training on static images and dynamic videos for smoother training and faster convergence, but also incorporates reconstruction guidance (a technique during extended or autoregressive video generation that guides the model using its reconstruction of conditioning/prior frames to maintain temporal coherence) so motion flows smoothly across frames without abrupt jumps (Ho, J., 2022).</p>
-          <img src="section-5 U-NET.jpeg" alt="2D U-Net vs. 3D U-Net Diagram">
-          <p class="diagram-caption"><strong>2D U-Net vs. 3D U-Net:</strong> Contrasts a 2D U-Net (Single Planar Image) with a 3D U-Net featuring Temporal Attention and Spatial Attention executed in an Interleaved Execution manner.</p>
-        </div>
+      <ul>
+        <!-- 1. Progressive Denoising Synthesis -->
+        <li>
+          <strong>
+            <mark class="hl-topic">
+              1. Progressive Denoising Synthesis (Diffusion Probabilistic Models)
+            </mark>
+          </strong>
+          <p>
+            <b>Iterative Noise-to-Data Reconstruction:</b>
+            <mark class="hl-quote">
+              Rather than predicting an entire image in a single pass, diffusion models gradually corrupt clean media with Gaussian noise in a forward Markov process and train a neural network (typically a U-Net) to reverse this trajectory step by step—connecting Denoising Score Matching and Langevin Dynamics to synthesize high-fidelity images and coherent video sequences from pure noise
+            </mark>
+            <mark class="hl-source">
+              <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+                (Source: Ho, Jain, &amp; Abbeel, <i>Denoising Diffusion Probabilistic Models</i>, 2020)
+              </a>
+            </mark>.
+          </p>
+        </li>
 
-        <div class="block-card">
-          <h3>3. Why Can Text Input Generate Visuals? Cross-Modal Breakthroughs from CLIP</h3>
-          <p>Traditional computer vision models could only recognize fixed categories labeled in advance by humans—for example, a model taught only on cats and dogs only knows those categories, requiring new data collection and manual labeling whenever a new concept is added. To overcome this bottleneck, CLIP uses natural language supervision (using accompanying text descriptions from the web directly as a learning signal rather than relying on manually created fixed class labels) across 400 million image–text pairs scraped from the internet. Instead of forcing the model to predict a caption word by word, CLIP uses a contrastive objective (a training objective that learns representations by pulling matched pairs closer together and pushing unmatched pairs apart in embedding space) to predict which text goes with which image, achieving 4× the learning efficiency of prior baselines (Radford et al., 2021). By measuring similarity between images and text in a feature space (an abstract vector space where data is mapped into numerical representations for comparison)—commonly via cosine similarity (a similarity measure based on the angle between vectors)—everyday natural language can directly specify visual concepts. Modern text-to-image and text-to-video diffusion models rely on encoders like CLIP to translate user prompts (text instructions given to the model) into feature vectors that precisely steer what the generated visuals look like (Ho et al., 2022; Carlini et al., 2023).</p>
-        </div>
+        <!-- 2. Cross-Modal Language-to-Visual Alignment -->
+        <li>
+          <strong>
+            <mark class="hl-topic">
+              2. Cross-Modal Conditioning (Natural Language Supervision &amp; CLIP)
+            </mark>
+          </strong>
+          <p>
+            <b>Shared Vision–Language Feature Space:</b>
+            <mark class="hl-quote">
+              By training dual image and text encoders with a contrastive learning objective across 400 million web image–text pairs, models align visual concepts and natural language prompts in a unified embedding space—eliminating rigid fixed-label bottlenecks and allowing everyday text instructions to steer visual synthesis and zero-shot retrieval
+            </mark>
+            <mark class="hl-source">
+              <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">
+                (Source: Radford et al., <i>Learning Transferable Visual Models From Natural Language Supervision</i>, 2021)
+              </a>
+            </mark>.
+          </p>
+        </li>
 
-        <div class="block-card">
-          <h3>4. Two Major Multimedia Task Paradigms: Recognition vs. Generation</h3>
-          <p><strong>Recognition:</strong> Takes an existing image and candidate text descriptions, compares their representations in feature space (computing cosine similarity and converting it into probabilities), and determines what is depicted. For example, when gathering materials for a report or project, using Google Lens to search by image or searching your phone gallery for keywords like "end-of-term dinner, ramen" to retrieve matching photos relies on this image-to-label recognition logic (Radford et al., 2021).<br>
-          <strong>Generation:</strong> Takes pure random Gaussian noise (z<sub>T</sub> ~ N(0, I), a random noise vector following a standard normal distribution) together with a text prompt—such as "a weary cat rushing a final report"—and progressively denoises and refines details according to the text condition to synthesize a brand-new image or video from scratch. Just as a university student generates a custom illustration for slides or designs a club poster visual by typing a prompt into ChatGPT or Canva, this exemplifies generative tasks (Ho et al., 2020; Carlini et al., 2023).</p>
+        <!-- 3. Discriminative Recognition vs. Generative Synthesis -->
+        <li>
+          <strong>
+            <mark class="hl-topic">
+              3. Paradigm Shift: From Discriminative Recognition to Generative Creation
+            </mark>
+          </strong>
+          <p>
+            <b>Complementary Multimedia Capabilities:</b>
+          </p>
+          <ul class="sub-list">
+            <li>
+              <b>Recognition (Discriminative Mapping):</b>
+              <mark class="hl-quote">
+                Compares existing visual inputs against candidate text descriptions in feature space via cosine similarity to classify or retrieve content—building upon the representation learning and supervised vision pipelines introduced in <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-1.html" target="_blank" rel="noopener noreferrer" class="chapter-ref-link">(&rarr; Chapter 1)</a></mark> and <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-2.html" target="_blank" rel="noopener noreferrer" class="chapter-ref-link">(&rarr; Chapter 2)</a></mark>
+              </mark>.
+            </li>
+            <li>
+              <b>Generation (Conditional Synthesis):</b>
+              <mark class="hl-quote">
+                Starts from standard normal Gaussian noise (<i>z<sub>T</sub></i> ~ &Nopf;(0, <i>I</i>)) conditioned on text embeddings, progressively refining spatial and temporal structure to create novel images and videos from scratch
+              </mark>
+              <mark class="hl-source">
+                <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener noreferrer">
+                  (Source: Ho et al., <i>Video Diffusion Models</i>, 2022)
+                </a>
+              </mark>.
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </section>
 
-          <h4>Table 1: Comparison of Multimedia Generative Tasks (Generation) vs. Recognition Tasks (Recognition)</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Comparison Dimension</th>
-                <th>Generative Tasks (e.g., Diffusion Models)</th>
-                <th>Recognition Tasks (e.g., CLIP Zero-Shot Classification)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>What It Does</strong></td>
-                <td>Progressively denoises from noise to synthesize new images or coherent videos</td>
-                <td>Compares image–text similarity for zero-shot classification or retrieval</td>
-              </tr>
-              <tr>
-                <td><strong>Input → Output</strong></td>
-                <td>Gaussian noise (+ text condition) → New image or video frames</td>
-                <td>Image + candidate texts → Probability distribution over classes</td>
-              </tr>
-              <tr>
-                <td><strong>Core Approach</strong></td>
-                <td>U-Net with ϵ-prediction denoising; video adds 3D space-time attention and reconstruction guidance</td>
-                <td>Dual encoders with contrastive learning on 400M image–text pairs (4× efficiency over bag-of-words baseline)</td>
-              </tr>
-              <tr>
-                <td><strong>Evaluation Metrics</strong></td>
-                <td>FID (lower is more realistic, e.g., 3.17 on CIFAR-10), FVD, CLIPScore</td>
-                <td>Top-1 / Top-5 accuracy (76.2% / 95% zero-shot on ImageNet)</td>
-              </tr>
-              <tr>
-                <td><strong>Main Risks</strong></td>
-                <td>Memorizing training data (copyright, privacy, deepfakes), high multi-step denoising cost</td>
-                <td>Weaker on out-of-distribution specialized domains (e.g., ~88% on MNIST), susceptible to web biases</td>
-              </tr>
-            </tbody>
-          </table>
-          <p>Table Sources: Ho et al. (2020), Radford et al. (2021), Heusel et al. (2017), Hessel et al. (2021), and Carlini et al. (2023).</p>
-        </div>
+    <section style="margin-top: 2.5rem;" class="notebook-note">
+      <h3>In Simple Terms: What is Generative Multimedia AI?</h3>
+      <p>Think of Generative Multimedia AI like a sculptor starting with a block of static TV snow (pure random noise) and chipping away the clutter step by step until a clear picture or video emerges. Paired with CLIP—which acts as a bilingual translator between human words and visual features—you can simply type a sentence like "a weary cat rushing a final report," and the AI sculpts a brand-new image or video clip to match your description.</p>
+    </section>
 
-        <div class="block-card diagram-box">
-          <h3>5. Quantitative Standards for Evaluating Generation Quality: FID and CLIPScore</h3>
-          <p>Because images generated by generative AI do not have a single fixed ground-truth answer like a multiple-choice question, researchers use dedicated metrics to score them. <strong>FID (Fréchet Inception Distance)</strong> measures visual realism and fidelity: it extracts visual features from real photos and AI-generated images using a pre-trained Inception-v3 network (a convolutional neural network commonly used for visual feature extraction) and computes the statistical distance—the Fréchet distance (a distance metric between two multidimensional probability distributions)—between their feature distributions. Lower values mean closer alignment with real-world images, and blur or noise immediately worsens the score, aligning better with human visual perception than earlier metrics (Heusel et al., 2017). <strong>CLIPScore</strong> evaluates image–text alignment—whether the visual matches the prompt rather than going off-topic—as a reference-free metric (requiring no human-written reference captions). Using a pre-trained CLIP model, it maps both the generated image and the text prompt into vectors, computes their similarity, and multiplies by a scaling factor (such as w = 2.5, a multiplier that rescales the score range). Higher scores indicate stronger adherence to the prompt, much like how a mismatch between ambitious ad copy and an unrelated product yields a low alignment score (Hessel et al., 2021).</p>
-          <img src="section-5 生成式.jpeg" alt="End-to-End Cross-Modal Generation and Evaluation Pipeline Diagram">
-          <p class="diagram-caption"><strong>End-to-End Cross-Modal Generation &amp; Evaluation Pipeline:</strong> Shows Text Description and Image entering Contrastive Learning, passing through U-Net with Attention Mechanisms: Subtracting Noise across progressive denoising steps, and being evaluated via Image Distribution Distance (FID) and Image–Text Alignment (CLIP Score).</p>
-        </div>
+    <h2 style="margin-top: 2.5rem;">D. Key Terms</h2>
+    <section>
+      <p style="color: #0284c7; font-weight: bold;">* Core terminology connecting Chapter 5 to earlier chapters.</p>
+      <ul>
+        <li>
+          <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Diffusion Model (DDPM &amp; Video Diffusion)</mark></strong>
+          <p>
+            A generative framework that learns to reverse a gradual Gaussian noising schedule (&beta;<sub><i>t</i></sub>) via U-Net noise prediction (&epsilon;-prediction) to synthesize high-resolution images and temporally coherent videos.
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-1.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Builds on Chapter 1 Generative vs. Discriminative Models)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-3.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Extends Chapter 3 U-Net Encoder–Decoder Architecture)</a></mark>
+          </p>
+        </li>
+        <li style="margin-top: 10px;">
+          <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Contrastive Learning &amp; CLIP</mark></strong>
+          <p>
+            A multimodal pretraining technique that pulls matched image–text pairs together and pushes mismatched pairs apart in a shared feature space, enabling zero-shot classification and text-guided generation.
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-1.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 1 Multimodal AI &amp; Shared Embedding Space)</a></mark>
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px; margin-left: 4px;"><a href="section-2.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 2 Zero-Shot Visual Recognition)</a></mark>
+          </p>
+        </li>
+        <li style="margin-top: 10px;">
+          <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">FID &amp; CLIPScore</mark></strong>
+          <p>
+            Standard quantitative evaluation metrics for generative media: Fréchet Inception Distance (FID) measures visual distribution realism against real images, while CLIPScore evaluates reference-free semantic alignment between prompts and generated visuals.
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-1.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 1 Performance Measures &amp; Evaluation)</a></mark>
+          </p>
+        </li>
+        <li style="margin-top: 10px;">
+          <strong><mark style="background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;">Training Data Memorization &amp; Hallucination</mark></strong>
+          <p>
+            Key deployment risks where generative models verbatim reproduce copyrighted/private training images (memorization) or fabricate nonexistent objects and social stereotypes in cross-modal outputs (hallucination &amp; bias).
+            <mark style="background-color: color-mix(in srgb, #bae6fd 40%, transparent); padding: 1px 5px; border-radius: 3px;"><a href="section-1.html" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">(Chapter 1 Section 1.5.4 Systemic AI Risks)</a></mark>
+          </p>
+        </li>
+      </ul>
+    </section>
 
-        <div class="block-card">
-          <h3>6. Practical Applications and Potential Risks: Copyright, Deepfakes, and Hallucination</h3>
-          <p>While text-to-image and cross-modal tools bring major convenience to everyday life and industry, they carry two major categories of risk.<br>
-          <strong>Training Data Memorization, Copyright, and Digital Forgery:</strong> (Deepfake / Digital Forgery, creating highly realistic fake images, face-swapped videos, or fabricated media via generative techniques). Using two-stage data extraction attacks (methods that attempt to recover or extract original training examples from a trained model) on Stable Diffusion and Imagen, Carlini et al. extracted over a hundred generated images nearly identical to public web training images—including recognizable human faces, corporate logos, and even CC BY-SA licensed images (Creative Commons Attribution-ShareAlike, which permits reproduction and adaptation provided proper attribution is given and derivatives use the same license) reproduced without license attribution—and demonstrated that diffusion models leak/memorize more than twice as much training data as traditional GANs (Generative Adversarial Networks, another major class of generative models). In practice, this can mean an AI inadvertently outputs a near-copy of an illustrator's commercial artwork and exposes a poster publisher to plagiarism or copyright disputes, while face-swapped deepfakes or fake celebrity endorsements represent common everyday harms of high-fidelity generation (Carlini et al., 2023).<br>
-          <strong>Hallucination and Data Bias:</strong> Hallucination (when a model generates or describes objects or details that are not actually present in the input image) and data bias (skewed outputs favoring certain groups due to imbalanced training data or embedded stereotypes). Analyzing CLIPScore, Hessel et al. note that cross-modal models can exhibit hallucinations—confidently describing things absent from the scene—and inherit social biases and stereotypes present in unfiltered internet training data. For instance, if an AI tool generates or captions a presentation image showing a woman standing in a laboratory, training stereotypes can trigger a hallucinated assumption that labels her a nurse rather than an engineer (Hessel et al., 2021).</p>
-        </div>
+    <section style="margin-top: 2.5rem;" class="notebook-note">
+      <h3>What You Will Learn in Chapter 5</h3>
+      <ul class="notebook-lines">
+        <li>5.1 How do diffusion models sculpt images from noise? (Forward &amp; Reverse Processes)</li>
+        <li>5.2 How does generation scale from static photos to dynamic video? (2D vs. 3D U-Net)</li>
+        <li>5.3 Why can text prompts control visual generation? (CLIP &amp; Contrastive Learning)</li>
+        <li>5.4 How do Recognition and Generation tasks differ? (Paradigm Comparison)</li>
+        <li>5.5 How do we measure generative quality without a single right answer? (FID &amp; CLIPScore)</li>
+        <li>5.6 What hidden risks emerge in real-world use? (Copyright Memorization, Deepfakes &amp; Hallucination)</li>
+      </ul>
+    </section>
 
-        <h2>Comparison and Structured Summary</h2>
-        <div class="block-card">
-          <h3>Table 2: Summary of Core Generative Multimedia Technologies and Evaluation Metrics (From Static to Dynamic)</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Representative Method / Metric</th>
-                <th>Core Approach</th>
-                <th>Problem Solved</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Static Image Generation</strong></td>
-                <td>DDPM</td>
-                <td>Adds noise via β<sub>t</sub> and denoises with U-Net using ϵ-prediction (connecting score matching and Langevin dynamics)</td>
-                <td>Generates high-quality static images stably, matching or surpassing GANs</td>
-              </tr>
-              <tr>
-                <td><strong>Dynamic Video Generation</strong></td>
-                <td>Video Diffusion Models</td>
-                <td>Jointly trains images and videos with a factorized 3D U-Net and extends sequences via reconstruction-guided sampling</td>
-                <td>Reduces video compute overhead while keeping motion coherent across frames</td>
-              </tr>
-              <tr>
-                <td><strong>Text Understanding</strong></td>
-                <td>CLIP</td>
-                <td>Uses contrastive learning on 400M image–text pairs to align text and images in a shared feature space</td>
-                <td>Removes fixed-label limits, enabling natural language visual control (4× efficiency over bag-of-words baseline)</td>
-              </tr>
-              <tr>
-                <td><strong>Quality Evaluation</strong></td>
-                <td>FID / CLIPScore</td>
-                <td>FID computes distribution distance between real and generated features; CLIPScore measures image–text vector similarity</td>
-                <td>FID better matches human visual judgment; CLIPScore requires no human-written reference captions</td>
-              </tr>
-            </tbody>
-          </table>
-          <p>Table Sources: Synthesized from Ho, Jain, &amp; Abbeel (2020), Ho et al. (2022), Radford et al. (2021), Heusel et al. (2017), Hessel et al. (2021), and Carlini et al. (2023).</p>
-        </div>
+    <h2 style="margin-top: 2.5rem;">E. Core Concepts</h2>
+    <section>
+      <h3>5.1 Core Principle of Diffusion Models: Reconstructing Images from Noise</h3>
+      <h4>5.1.1 Forward Noising Process &amp; Reverse Denoising (&epsilon;-Prediction)</h4>
+      <p>
+        The core idea of a Diffusion Model is to progressively corrupt a clean image into pure noise and then train a neural network to invert that corruption step by step:
+        <mark class="hl-source">
+          <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+            Ho, Jain, &amp; Abbeel, <i>Denoising Diffusion Probabilistic Models</i> (2020)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Forward Process (Diffusion):</strong> Gradually adds Gaussian noise to an originally clean image according to a predefined noise schedule <strong>&beta;<sub><i>t</i></sub></strong> (which controls the variance of noise injected at each step), until the entire image becomes pure isotropic noise with no recognizable contours.
+        </li>
+        <li>
+          <strong>Reverse Process (Denoising via &epsilon;-Prediction):</strong> A neural network—commonly a <strong>U-Net architecture</strong> (which downsamples and then upsamples spatial representations while incorporating self-attention mechanisms)—predicts the exact noise <strong>&epsilon;</strong> mixed in at step <i>t</i> and subtracts it. Rather than guessing the entire clean image all at once, predicting the noise stabilizes optimization and progressively restores fine visual structure.
+        </li>
+        <li>
+          <strong>Theoretical Equivalence &amp; Benchmark Performance:</strong> Jonathan Ho et al. demonstrated mathematically that this training and sampling mechanism aligns with <strong>Denoising Score Matching</strong> (learning the gradient of the data distribution pointing toward higher-probability regions) and <strong>Langevin Dynamics</strong> (iteratively stepping toward high-probability directions with controlled random perturbations), ultimately achieving an <strong>FID of 3.17</strong> (where lower scores indicate a distribution closer to real images) on the 32&times;32 color image benchmark <strong>CIFAR-10</strong>.
+        </li>
+      </ul>
 
-        <h2>Practical Applications</h2>
-        <div class="block-card">
-          <h3>1. Memorization and Copyright Risks in Text-to-Image Generation (Stable Diffusion, Imagen)</h3>
-          <p><strong>Applications and Misconceptions:</strong> Diffusion Models (AI models that generate images by progressively clearing out noisy blur) generate realistic images from text and are widely used for design and Synthetic Data (artificially generated data used in place of real data); people often assume outputs are wholly novel creations, and some have proposed generating synthetic images to protect privacy.<br>
-          <strong>Key Empirical Findings:</strong> Carlini et al. tested training-data memorization using a two-stage "generate-and-filter" attack. Across 175 million candidate images from Stable Diffusion, they extracted 109 near-identical copies of training images (achieving 0 false positives on the top 50; for example, prompting "Ann Graham Lotz" produced an image with an l<sub>2</sub> distance—a measure of pixel-level difference where values closer to 0 indicate higher similarity—of roughly 0.031).<br>
-          <strong>Risk Breakdown and Limitations:</strong><br>
-          ・Among extracted memorized images, 58% were photographs of recognizable people, 17% were e-commerce product images, and 14% were logos or posters.<br>
-          ・35% carried explicit non-permissive copyright notices and 61% fell under general website copyright protection, including CC BY-SA images (Creative Commons Attribution-ShareAlike, requiring credit to the original creator and matching license terms) reproduced without attribution.<br>
-          ・In controlled CIFAR-10 (a standard small-scale image recognition benchmark) experiments, diffusion models leaked more than 2× as much training data as GANs (Generative Adversarial Networks, an earlier generative architecture trained via adversarial competition between a generator and discriminator), and Deduplication (removing duplicate or near-duplicate images from training sets) alone does not completely eliminate memorization.<br>
-          <strong>Everyday Risks and Uses:</strong><br>
-          ・<em>Risk:</em> When a brand designer uses AI to generate product visuals or logos, memorizing existing trademarks or third-party photos can trigger infringement issues, and sensitive medical or personal photos in training data risk exposure.<br>
-          ・<em>Use:</em> Organizations adopting AI image tools audit source assets for sensitive personal data or copyright constraints and pair generation with copyright review and data-cleaning workflows.<br>
-          <strong>Core Claim:</strong> Larger models and higher data duplication make verbatim or near-verbatim reproduction of training examples more likely, so synthetic generation should not be treated as an automatic guarantee of privacy or copyright safety.<br>
-          <strong>Reference:</strong> Carlini, N. et al. (2023), <em>Extracting Training Data from Diffusion Models</em> (32nd USENIX Security Symposium).</p>
-        </div>
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="section-5擴散模型.jpeg" 
+             alt="Diffusion Process Overview Diagram showing Forward Process and Reverse Process" 
+             style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;" />
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">
+          <strong>Figure 2 (Diffusion Process Overview):</strong> Illustrates the Forward Process (adding Gaussian Noise via Noise Schedule &beta;<sub><i>t</i></sub> from Original Image (1) &rarr; (&hellip;) &rarr; (<i>t</i>) &rarr; (<i>t</i>+1)) and Reverse Process (via Noise Prediction &epsilon;-prediction U-Net block, linked to (1) Denoising Score Matching and (2) Langevin Dynamics).
+        </figcaption>
+      </figure>
 
-        <div class="block-card">
-          <h3>2. Text-to-Video Generation, Super-Resolution, and Motion Prediction (Video Diffusion Models)</h3>
-          <p><strong>Application Context:</strong> Extends 2D image diffusion into a 3D U-Net (a volumetric convolutional network capable of modeling spatial dimensions and time) with Factorized Space-Time (separating spatial and temporal processing to save computation), trained on 10 million captioned videos using BERT-large Embeddings (numerical vector representations of text) for text-to-video generation, long-video extension, and motion prediction.<br>
-          <strong>Key Empirical Findings:</strong><br>
-          ・<em>Joint Image–Video Training:</em> Appending 8 independent static Frames (individual still images in a video sequence) to 16-frame clips with masked temporal attention reduces gradient variance and improves quality (for 16×64×64 text-to-video, FVD—Fréchet Video Distance, a metric measuring how closely generated videos match real video distributions in appearance and motion, where lower is better—improves from 202.28/205.42 to 57.84/60.72, and FID-avg—average single-frame visual quality, lower is better—drops from 37.52/37.40 to 15.57/15.44).<br>
-          ・<em>Reconstruction Guidance:</em> Cascading a low-resolution (16×64×64) model with a higher-resolution/extending (9×128×128) model produces 64×128×128 videos; extending 16 to 64 frames achieves an FVD of 136.22/134.55, far outperforming standard replacement sampling (451.45/436.16) with smoother segment transitions.<br>
-          ・<em>Motion Prediction:</em> Given starting frames, the model reaches an FVD of 66.92 on BAIR Robot Pushing (a robotic arm object-pushing benchmark, beating NUWA at 86.9 and DVD-GAN at 109.8) and 16.2 ± 0.34 on Kinetics-600 (a human action video benchmark spanning 600 action classes).<br>
-          <strong>Everyday Risks and Uses:</strong><br>
-          ・<em>Use:</em> Short-form video creators can draft storyboards from text, upscale/interpolate lower-quality footage, or help robots and smart systems anticipate upcoming actions.<br>
-          ・<em>Risk:</em> Realistic motion synthesis can be misused for fake news, impersonation, or Deepfakes (fabricated/manipulated media), causing fraud or reputational harm—which is why the authors chose not to release model weights.<br>
-          <strong>Core Claim:</strong> Factorized 3D diffusion architectures and reconstruction guidance enable coherent motion, resolution/temporal scaling, and action prediction, while requiring safeguards against deepfake misuse.<br>
-          <strong>Reference:</strong> Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022), <em>Video Diffusion Models</em>.</p>
-        </div>
+      <hr>
 
-        <div class="block-card">
-          <h3>3. Cross-Domain Zero-Shot Visual Understanding (CLIP)</h3>
-          <p><strong>Application Context:</strong> Uses Contrastive Learning (bringing matching image–text pairs closer and pushing non-matching pairs apart in vector space) on 400 million web image–text pairs so natural language class descriptions enable Zero-Shot recognition (classifying new categories/tasks without task-specific training examples or retraining).<br>
-          <strong>Key Empirical Findings:</strong><br>
-          ・<em>Generalization and Efficiency:</em> Contrastive pre-training is 4× more efficient than bag-of-words prediction; without seeing any of the 1.28 million training images in ImageNet (a large-scale image classification benchmark), zero-shot CLIP achieves 76.2% Top-1 accuracy (proportion of times the single top guess is correct; 95% Top-5 within the top five guesses), matching a fully supervised ResNet-50 (a classic convolutional neural network baseline).<br>
-          ・<em>Strong Domains:</em> Substantially outperforms ResNet-50 Linear Probe evaluations (training a simple linear classifier on frozen model features) on StanfordCars (car model classification, +28.9%), Country211 (country geolocation, +23.2%), Food101 (food classification, +22.5%), and Kinetics-700 (video action recognition, +14.5%), while prefixing "a photo of" in image–text retrieval gains another 1–2 percentage points.<br>
-          ・<em>Out-of-Distribution (OOD) Blind Spots:</em> Underperforms on specialized or abstract domains underrepresented in pre-training data—such as EuroSAT (satellite land-use classification, -37.1%), KITTI Distance (autonomous driving distance estimation, -34.0%), PatchCamelyon (lymph node pathology tissue classification, -19.5%), and handwritten digits on MNIST (~88%).<br>
-          <strong>Everyday Risks and Uses:</strong><br>
-          ・<em>Use:</em> Photo libraries and shopping search bars can locate images from natural phrases like "a person in a shirt teaching at a podium" without building a separate classifier for every keyword.<br>
-          ・<em>Risk:</em> Relying on it directly for high-stakes specialized tasks like medical pathology, satellite analysis, or autonomous distance estimation is error-prone and unsuitable as a sole clinical or safety decision tool.<br>
-          <strong>Core Claim:</strong> Large-scale natural language supervision provides strong cross-domain zero-shot transfer, yet remains limited in specialized or out-of-distribution settings.<br>
-          <strong>Reference:</strong> Radford, A. et al. (2021), <em>Learning Transferable Visual Models From Natural Language Supervision</em> (ICML 2021).</p>
-        </div>
+      <h3>5.2 Image and Video Generation in Practice: From Static to Dynamic</h3>
+      <h4>5.2.1 High-Resolution Static Synthesis &amp; Factorized 3D U-Net for Video</h4>
+      <p>
+        Scaling diffusion from single still images to multi-frame video requires modeling both spatial detail and temporal continuity efficiently:
+        <mark class="hl-source">
+          <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+            Ho, Jain, &amp; Abbeel (2020)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener noreferrer">
+            Ho et al., <i>Video Diffusion Models</i> (2022)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Coarse-to-Fine Static Image Synthesis:</strong> In static image generation, diffusion models first establish global structure and contours in early denoising steps, then progressively fill in and sharpen high-frequency textures—producing highly realistic images on both the high-resolution portrait dataset <strong>CelebA-HQ</strong> and the large-scale scene dataset <strong>LSUN</strong> (bedrooms, living rooms, kitchens, and indoor/outdoor scenes).
+        </li>
+        <li>
+          <strong>3D U-Net with Interleaved Space–Time Attention:</strong> When extending diffusion to video generation, <strong>Video Diffusion Models</strong> upgrade a 2D U-Net (which processes only single planar images) into a <strong>3D U-Net</strong> that handles both spatial planes and the time axis simultaneously. By interleaving <strong>spatial attention</strong> (relationships within a single frame) and <strong>temporal attention</strong> (motion continuity across frames), the architecture substantially reduces computational cost.
+        </li>
+        <li>
+          <strong>Joint Training &amp; Reconstruction Guidance:</strong> This factorized design allows joint training on static images and dynamic videos (reducing gradient variance and speeding convergence) and incorporates <strong>reconstruction guidance</strong>—guiding extended or autoregressive video generation using the reconstruction of conditioning/prior frames so motion flows smoothly across frames without abrupt jumps.
+        </li>
+      </ul>
 
-        <div class="block-card">
-          <h3>4. Reference-Free Alt-Text and Hallucination Evaluation (CLIPScore)</h3>
-          <p><strong>Application Context:</strong> Generating Alt-Text (alternative text descriptions read aloud by screen readers for blind or low-vision users) for social media and accessibility often relies on costly human reference captions under traditional metrics like BLEU-4 and CIDEr (metrics that mainly measure word/n-gram overlap against human reference sentences); CLIPScore (CLIP-S) scores image–caption alignment directly using rescaled cosine similarity (measuring alignment between feature vectors) in CLIP's embedding space without reference texts.<br>
-          <strong>Key Empirical Findings:</strong><br>
-          ・<em>High Correlation and Diverse Settings:</em> On literal captioning benchmarks (Flickr8K, Composite, Pascal-50S), reference-free CLIP-S correlates strongly with human judgments and extends to social media Alt-Text (48.4 τ<sub>c</sub>, where Kendall's τ<sub>c</sub> measures rank correlation) and clip-art/illustrations (Abstract-50S reaches 73 pairwise accuracy vs. a 53 baseline).<br>
-          ・<em>Hallucination Sensitivity:</em> In FOIL tests (where a noun phrase in a caption is swapped to create a plausible but false description), it effectively flags Hallucinations (mentions of objects not actually in the image), reaching 87.2% accuracy with 1 reference and 91.0% with RefCLIP-S (which incorporates reference captions).<br>
-          ・<em>Limitations and Bias:</em> Struggles when accurate captions depend on off-screen background context (such as knowing a room photo comes from a specific organization's tour event) and inherits social biases from CLIP's pre-training data, requiring fairness checks before deployment.<br>
-          <strong>Everyday Risks and Uses:</strong><br>
-          ・<em>Use:</em> Social platforms and websites can rapidly generate and screen Alt-Text for large volumes of uploaded photos, improving accessibility without writing gold-standard captions for every image.<br>
-          ・<em>Risk:</em> When an image requires external event or news context beyond visible pixels, visual matching alone can miss key meaning or reinforce biased assumptions.<br>
-          <strong>Core Claim:</strong> CLIPScore evaluates image–text alignment and object hallucinations effectively without reference captions for Alt-Text workflows, but remains constrained by missing external context and model bias.<br>
-          <strong>Reference:</strong> Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., &amp; Choi, Y. (2021), <em>CLIPScore: A Reference-free Evaluation Metric for Image Captioning</em> (EMNLP 2021).</p>
-        </div>
-      </section>
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="section-5 U-NET.jpeg" 
+             alt="2D U-Net vs. 3D U-Net Architecture Comparison Diagram" 
+             style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;" />
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">
+          <strong>Figure 3 (2D U-Net vs. 3D U-Net):</strong> Contrasts a 2D U-Net (Single Planar Image) with a factorized 3D U-Net featuring Temporal Attention and Spatial Attention executed in an Interleaved Execution manner.
+        </figcaption>
+      </figure>
 
-      <section>
-        <h2>Further Reading: At Least Five Annotated Resources</h2>
-        <div class="block-card">
-          <p><strong>Denoising Diffusion Probabilistic Models</strong> | Jonathan Ho, Ajay Jain, Pieter Abbeel (UC Berkeley) | Academic Paper | 2020 | <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">https://arxiv.org/abs/2006.11239</a><br>
-          <em>Supported Concepts:</em> Forward noising and reverse denoising principles in diffusion models, progressive image generation, and compression.<br>
-          <em>Rationale:</em> Establishes the theoretical foundation of diffusion models and achieves a strong FID of 3.17 on CIFAR-10, making it foundational for understanding modern multimedia generative AI.</p>
+      <hr>
 
-          <p><strong>Learning Transferable Visual Models From Natural Language Supervision</strong> | Alec Radford, Jong Wook Kim, Chris Hallacy et al. (OpenAI) | Academic Paper | 2021 | <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">https://arxiv.org/abs/2103.00020</a><br>
-          <em>Supported Concepts:</em> Natural language supervision, image–text contrastive learning, and zero-shot transfer.<br>
-          <em>Rationale:</em> Demonstrates training across 400 million web image–text pairs to link language and visual concepts, explaining how models interpret text prompts and anchor text-conditioned generation and evaluation.</p>
+      <h3>5.3 Why Can Text Input Generate Visuals? Cross-Modal Breakthroughs from CLIP</h3>
+      <h4>5.3.1 Natural Language Supervision &amp; Contrastive Feature Alignment</h4>
+      <p>
+        Connecting human language prompts to pixel synthesis requires bridging text and vision in a shared mathematical space:
+        <mark class="hl-source">
+          <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">
+            Radford et al., <i>CLIP</i> (2021)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener noreferrer">
+            Ho et al. (2022)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener noreferrer">
+            Carlini et al. (2023)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Overcoming Fixed-Label Bottlenecks:</strong> Traditional computer vision models could only recognize fixed categories labeled in advance by humans (e.g., cats vs. dogs), requiring fresh data collection and manual annotation whenever a new concept was added. CLIP replaces fixed labels with <strong>natural language supervision</strong> across <strong>400 million image–text pairs</strong> scraped from the web.
+        </li>
+        <li>
+          <strong>Contrastive Learning Objective (4&times; Efficiency):</strong> Instead of predicting a caption word by word, CLIP trains dual image and text encoders with a <strong>contrastive objective</strong>—pulling matched image–text pairs closer together and pushing unmatched pairs apart in embedding space—achieving <strong>4&times; the learning efficiency</strong> of prior bag-of-words baselines.
+        </li>
+        <li>
+          <strong>Steering Text-to-Image &amp; Text-to-Video Diffusion:</strong> By measuring image–text alignment via <strong>cosine similarity</strong> in a shared feature space, everyday natural language directly specifies visual concepts. Modern text-to-image and text-to-video diffusion models rely on encoders like CLIP to translate user prompts into conditioning feature vectors that precisely steer visual synthesis.
+        </li>
+      </ul>
 
-          <p><strong>GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</strong> | Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, Sepp Hochreiter (LIT AI Lab, Johannes Kepler University Linz) | Academic Paper | 2017 | <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener">https://arxiv.org/abs/1706.08500</a><br>
-          <em>Supported Concepts:</em> The Fréchet Inception Distance (FID) generative evaluation metric and convergence stability under two time-scale updates.<br>
-          <em>Rationale:</em> Introduces FID as a metric more aligned with human visual judgment and noise perturbations than Inception Score, providing a standard quantitative benchmark for generated image quality.</p>
+      <hr>
 
-          <p><strong>CLIPScore: A Reference-Free Evaluation Metric for Image Captioning</strong> | Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras, Yejin Choi (Allen Institute for AI, University of Washington) | Academic Paper | 2021 | <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener">https://arxiv.org/abs/2104.08718</a><br>
-          <em>Supported Concepts:</em> Reference-free CLIPScore evaluation, cross-modal image–text semantic alignment, and pre-training bias risks.<br>
-          <em>Rationale:</em> Shows how a pre-trained CLIP model evaluates image–caption compatibility without human reference captions while highlighting risks from pre-training social biases.</p>
+      <h3>5.4 Two Major Multimedia Task Paradigms: Recognition vs. Generation</h3>
+      <h4>5.4.1 Operational Workflows &amp; Side-by-Side Comparison</h4>
+      <p>
+        Multimedia AI tasks divide into two complementary operational paradigms depending on whether the system interprets existing media or synthesizes new media from scratch:
+        <mark class="hl-source">
+          <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">
+            Radford et al. (2021)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+            Ho et al. (2020)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener noreferrer">
+            Carlini et al. (2023)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Recognition (Image &rarr; Label / Retrieval):</strong> Takes an existing image and candidate text descriptions, computes their cosine similarity in feature space, and converts scores into class probabilities. Everyday examples include using Google Lens to search by image or searching a phone photo gallery for keywords like <em>"end-of-term dinner, ramen"</em> to retrieve matching snapshots.
+        </li>
+        <li>
+          <strong>Generation (Noise + Prompt &rarr; New Media):</strong> Starts from pure random Gaussian noise (<strong><i>z<sub>T</sub></i> ~ &Nopf;(0, <i>I</i>)</strong>) together with a text prompt—such as <em>"a weary cat rushing a final report"</em>—and progressively denoises and refines details according to the text condition to synthesize a brand-new illustration, slide graphic, or video clip from scratch.
+        </li>
+      </ul>
 
-          <p><strong>Extracting Training Data from Diffusion Models</strong> | Nicholas Carlini, Jamie Hayes, Milad Nasr et al. (Google, DeepMind, ETHZ, Princeton, UC Berkeley) | Academic Paper | 2023 | <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener">https://arxiv.org/abs/2301.13188</a><br>
-          <em>Supported Concepts:</em> Training data memorization in diffusion models, privacy leakage, and copyright/trademark reproduction risks.<br>
-          <em>Rationale:</em> Provides empirical evidence that diffusion models memorize and regenerate faces, logos, and licensed images more than comparable GANs, making it key to analyzing privacy and copyright limits.</p>
+      <div style="overflow-x: auto; margin: 1.5rem 0;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+          <thead>
+            <tr style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Comparison Dimension</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Generative Tasks (e.g., Diffusion Models)</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Recognition Tasks (e.g., CLIP Zero-Shot Classification)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>What It Does</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Progressively denoises from noise to synthesize new images or coherent videos.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Compares image–text similarity for zero-shot classification or retrieval.</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Input &rarr; Output</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Gaussian noise (+ text condition) &rarr; New image or video frames.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Image + candidate texts &rarr; Probability distribution over classes.</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Core Approach</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">U-Net with &epsilon;-prediction denoising; video adds 3D space-time attention and reconstruction guidance.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Dual encoders with contrastive learning on 400M image–text pairs (4&times; efficiency over bag-of-words baseline).</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Evaluation Metrics</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">FID (lower is more realistic, e.g., 3.17 on CIFAR-10), FVD, CLIPScore.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Top-1 / Top-5 accuracy (76.2% / 95% zero-shot on ImageNet).</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Main Risks</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Memorizing training data (copyright, privacy, deepfakes), high multi-step denoising cost.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Weaker on out-of-distribution specialized domains (e.g., ~88% on MNIST), susceptible to web biases.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 0.5rem; font-size: 0.88rem; color: #52627b;">
+          <strong>Table 1:</strong> Comparison of Multimedia Generative Tasks (Generation) vs. Recognition Tasks (Recognition).
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+              Sources: Ho et al. (2020), Radford et al. (2021), Heusel et al. (2017), Hessel et al. (2021), and Carlini et al. (2023)
+            </a>
+          </mark>
+        </p>
+      </div>
 
-          <p><strong>Video Diffusion Models</strong> | Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi, David J. Fleet (Google) | Academic Paper | 2022 | <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener">https://arxiv.org/abs/2204.03458</a><br>
-          <em>Supported Concepts:</em> Diffusion-based video generation, factorized 3D U-Net architecture, joint image–video training, text-conditioned video generation, and reconstruction-guided sampling.<br>
-          <em>Rationale:</em> Extends Gaussian image diffusion to video using a 3D U-Net, joint image–video training, and reconstruction-guided sampling for temporally coherent longer and text-conditioned videos, directly supporting the video generation foundation of this chapter.</p>
-        </div>
-      </section>
+      <hr>
 
-      <section>
-        <h2>Relationships with Other Chapters</h2>
+      <h3>5.5 Quantitative Standards for Evaluating Generation Quality: FID and CLIPScore</h3>
+      <h4>5.5.1 Measuring Visual Fidelity vs. Cross-Modal Prompt Adherence</h4>
+      <p>
+        Because generative outputs do not have a single fixed ground-truth answer like a multiple-choice exam, researchers evaluate quality along two orthogonal dimensions—visual realism and prompt alignment:
+        <mark class="hl-source">
+          <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener noreferrer">
+            Heusel et al., <i>FID</i> (2017)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener noreferrer">
+            Hessel et al., <i>CLIPScore</i> (2021)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>FID (Fréchet Inception Distance — Visual Realism):</strong> Extracts visual features from real photographs and AI-generated images using a pre-trained <strong>Inception-v3</strong> network and computes the statistical <strong>Fréchet distance</strong> between their multidimensional feature distributions. Lower FID scores indicate closer alignment with real-world visual statistics, and blur or artifacts immediately degrade the score—matching human visual perception far better than earlier metrics.
+        </li>
+        <li>
+          <strong>CLIPScore (Reference-Free Image–Text Alignment):</strong> Evaluates whether the generated visual actually matches the user prompt rather than going off-topic, without requiring human-written reference captions. Using a pre-trained CLIP model, it maps both the generated image and the text prompt into vectors, computes their cosine similarity, and multiplies by a scaling factor (e.g., <i>w</i> = 2.5). Higher scores indicate stronger adherence to the prompt.
+        </li>
+      </ul>
+
+      <figure style="margin: 1.5rem 0; text-align: center;">
+        <img src="section-5 生成式.jpeg" 
+             alt="End-to-End Cross-Modal Generation and Evaluation Pipeline Diagram" 
+             style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1;" />
+        <figcaption style="margin-top: 0.6rem; font-size: 0.9rem; color: #52627b; text-align: left;">
+          <strong>Figure 4 (End-to-End Cross-Modal Generation &amp; Evaluation Pipeline):</strong> Shows Text Description and Image entering Contrastive Learning, passing through U-Net with Attention Mechanisms: Subtracting Noise across progressive denoising steps, and being evaluated via Image Distribution Distance (FID) and Image–Text Alignment (CLIP Score).
+        </figcaption>
+      </figure>
+
+      <hr>
+
+      <h3>5.6 Hidden Risks &amp; Structural Summary: Copyright, Deepfakes, and Hallucination</h3>
+      <h4>5.6.1 Empirical Security &amp; Fairness Vulnerabilities</h4>
+      <p>
+        While text-to-image and cross-modal tools accelerate creative workflows, empirical audits reveal two major categories of deployment risk:
+        <mark class="hl-source">
+          <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener noreferrer">
+            Carlini et al., <i>Extracting Training Data from Diffusion Models</i> (2023)
+          </a>
+        </mark>
+        <mark class="hl-source" style="margin-left: 6px;">
+          <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener noreferrer">
+            Hessel et al. (2021)
+          </a>
+        </mark>
+      </p>
+      <ul>
+        <li>
+          <strong>Training Data Memorization, Copyright, and Deepfakes:</strong> Using two-stage data extraction attacks on Stable Diffusion and Imagen, Carlini et al. extracted over a hundred generated images nearly identical to public web training images—including recognizable human faces, corporate logos, and <strong>CC BY-SA</strong> licensed images reproduced without attribution—demonstrating that diffusion models memorize more than twice as much training data as traditional GANs. In practice, this exposes designers to copyright infringement and enables realistic face-swapped deepfakes or fake endorsements.
+        </li>
+        <li>
+          <strong>Cross-Modal Hallucination and Social Bias:</strong> Analyzing CLIPScore, Hessel et al. note that cross-modal models can exhibit <strong>hallucinations</strong>—confidently describing objects or attributes absent from the scene—and inherit social stereotypes from unfiltered internet corpora (for example, mislabeling a woman standing in a laboratory as a nurse rather than an engineer due to training-set bias).
+        </li>
+      </ul>
+
+      <div style="overflow-x: auto; margin: 1.5rem 0;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left;">
+          <thead>
+            <tr style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Category</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Representative Method / Metric</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Core Approach</th>
+              <th style="padding: 0.75rem; border: 1px solid #cbd5e1;">Problem Solved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Static Image Generation</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">DDPM</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Adds noise via &beta;<sub><i>t</i></sub> and denoises with U-Net using &epsilon;-prediction (connecting score matching and Langevin dynamics).</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Generates high-quality static images stably, matching or surpassing GANs.</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Dynamic Video Generation</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Video Diffusion Models</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Jointly trains images and videos with a factorized 3D U-Net and extends sequences via reconstruction-guided sampling.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Reduces video compute overhead while keeping motion coherent across frames.</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Text Understanding</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">CLIP</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Uses contrastive learning on 400M image–text pairs to align text and images in a shared feature space.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">Removes fixed-label limits, enabling natural language visual control (4&times; efficiency over bag-of-words baseline).</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;"><strong>Quality Evaluation</strong></td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">FID / CLIPScore</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">FID computes distribution distance between real and generated features; CLIPScore measures image–text vector similarity.</td>
+              <td style="padding: 0.75rem; border: 1px solid #cbd5e1;">FID better matches human visual judgment; CLIPScore requires no human-written reference captions.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 0.5rem; font-size: 0.88rem; color: #52627b;">
+          <strong>Table 2:</strong> Summary of Core Generative Multimedia Technologies and Evaluation Metrics (From Static to Dynamic).
+          <mark class="hl-source" style="margin-left: 6px;">
+            <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">
+              Sources: Synthesized from Ho et al. (2020), Ho et al. (2022), Radford et al. (2021), Heusel et al. (2017), Hessel et al. (2021), and Carlini et al. (2023)
+            </a>
+          </mark>
+        </p>
+      </div>
+    </section>
+
+    <section style="margin-top: 2.5rem;" class="notebook-note">
+      <h3>Chapter 5 Core Concepts in Simple Terms</h3>
+      <ul class="notebook-lines">
+        <li><strong>5.1 Diffusion Models:</strong> Instead of painting an image all at once, AI learns to subtract Gaussian noise step by step until a crisp picture appears.</li>
+        <li><strong>5.2 Image to Video:</strong> Upgrading a 2D U-Net to a factorized 3D U-Net lets AI handle both space and time so video frames flow smoothly without flickering.</li>
+        <li><strong>5.3 CLIP Conditioning:</strong> Trained on 400M image–text pairs, CLIP maps words and images into the same vector space so text prompts can guide visual creation.</li>
+        <li><strong>5.4 Recognition vs. Generation:</strong> Recognition matches an existing photo to text labels; Generation starts from random noise and builds brand-new visuals from a prompt.</li>
+        <li><strong>5.5 FID &amp; CLIPScore:</strong> FID checks if generated images look as realistic as real photos, while CLIPScore checks if the image actually matches what you asked for.</li>
+        <li><strong>5.6 Hidden Risks:</strong> Generative models can accidentally memorize copyrighted photos/faces or hallucinate biased details, requiring careful human verification.</li>
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">F. Practical Applications</h2>
+    <section>
+      <p>
+        In real-world systems, Generative Multimedia AI powers creative design, video synthesis, cross-modal search, and accessibility workflows—while requiring rigorous empirical auditing for privacy, domain generalization, and fairness:
+      </p>
+
+      <h3>1. Memorization &amp; Copyright Auditing in Text-to-Image Design (Stable Diffusion, Imagen)</h3>
+      <p>
+        <strong>Application &amp; Misconception:</strong> Text-to-image diffusion models are widely used for commercial illustration and synthetic data generation, yet outputs are not guaranteed to be completely novel or privacy-safe
+        <mark class="hl-topic">&rarr; Connects to Chapter 1: Dataset Duplication &amp; Systemic AI Risks</mark>.
+      </p>
+      <ul>
+        <li>
+          <strong>Empirical Findings (Carlini et al., 2023):</strong> Across 175 million generated candidates from Stable Diffusion, a two-stage "generate-and-filter" extraction attack recovered <strong>109 near-identical copies</strong> of training images (0 false positives on the top 50; e.g., prompting <em>"Ann Graham Lotz"</em> yielded an pixel-level <i>l</i><sub>2</sub> distance of ~0.031).
+        </li>
+        <li>
+          <strong>Risk Breakdown:</strong> 58% of extracted images were recognizable human faces, 17% e-commerce products, and 14% logos/posters; 35% carried explicit non-permissive copyright notices and 61% fell under general website copyright (including CC BY-SA works reproduced without attribution). Controlled CIFAR-10 tests confirmed diffusion models leak <strong>more than 2&times; as much training data as GANs</strong>, and dataset deduplication alone does not eliminate memorization.
+        </li>
+        <li>
+          <strong>Practical Safeguard:</strong> Brand designers and organizations must pair AI asset generation with copyright screening and training-data auditing rather than assuming synthetic images are automatically infringement-free.
+        </li>
+      </ul>
+
+      <div class="notebook-card">
+        <h3>2. Text-to-Video Storyboarding, Super-Resolution &amp; Motion Prediction (Video Diffusion Models)</h3>
+        <p>
+          <strong>Application Context:</strong> Factorized 3D U-Net diffusion trained on 10 million captioned videos with BERT-large embeddings enables text-to-video creation, temporal extension, and robotic/action forecasting
+          <mark class="hl-topic">&rarr; Connects to Chapter 2 &amp; Chapter 3: Spatiotemporal Vision &amp; U-Net Encoders</mark>.
+        </p>
         <ul>
-          <li><a href="section-1.html">Chapter 1</a>: To be filled: specific conceptual relationship between the two chapters.</li>
-          <li><a href="section-2.html">Chapter 2</a>: To be filled: specific conceptual relationship between the two chapters.</li>
+          <li>
+            <strong>Joint Image–Video Training &amp; Reconstruction Guidance (Ho et al., 2022):</strong> Appending 8 independent static frames to 16-frame clips improves 16&times;64&times;64 text-to-video FVD from 202.28/205.42 to <strong>57.84/60.72</strong> (and drops FID-avg from 37.52/37.40 to <strong>15.57/15.44</strong>). Cascading low-res (16&times;64&times;64) and high-res (9&times;128&times;128) models with reconstruction guidance extends videos to 64 frames at <strong>136.22/134.55 FVD</strong> (far beating replacement sampling at 451.45/436.16), while achieving <strong>66.92 FVD</strong> on BAIR Robot Pushing and <strong>16.2 &plusmn; 0.34</strong> on Kinetics-600.
+          </li>
+          <li>
+            <strong>Everyday Use vs. Deepfake Risk:</strong> Creators can draft video storyboards and upscale low-resolution footage, while robotics systems can anticipate upcoming motion—yet realistic video synthesis also poses deepfake impersonation risks, prompting the authors to withhold public model weights.
+          </li>
         </ul>
+      </div>
 
-        <h2>Learning Reflection</h2>
-        <div class="note-box">
-          <p>Working on multimedia generative AI feels closely connected to everyday life—whether generating images for a report, searching photos, or watching videos, AI can produce diverse outputs from text prompts with great convenience, while helping me better understand the underlying denoising generation and image–text matching process. However, in an era of widespread AI adoption, a slight oversight can expose us to bias or copyright risks, such as outputs carrying stereotypes or reproducing copyrighted images. As Carlini et al. (2023) demonstrate empirically, diffusion models can memorize and reproduce faces, logos, and licensed images from their training data, reminding us to exercise careful judgment as we enjoy the convenience.</p>
-        </div>
+      <h3>3. Cross-Domain Zero-Shot Search &amp; Reference-Free Alt-Text Accessibility (CLIP &amp; CLIPScore)</h3>
+      <p>
+        <strong>Application Context:</strong> Natural-language visual embeddings allow photo libraries, e-commerce search bars, and screen-reader accessibility tools to retrieve and verify images without custom task-specific classifiers
+        <mark class="hl-topic">&rarr; Connects to Chapter 1 &amp; Chapter 2: Multimodal Retrieval &amp; Classification</mark>.
+      </p>
+      <ul>
+        <li>
+          <strong>Zero-Shot Transfer &amp; OOD Blind Spots (Radford et al., 2021):</strong> Without seeing any of ImageNet's 1.28M training images, zero-shot CLIP reaches <strong>76.2% Top-1 / 95% Top-5 accuracy</strong> (matching a supervised ResNet-50) and outperforms ResNet-50 linear probes on StanfordCars (+28.9%), Country211 (+23.2%), Food101 (+22.5%), and Kinetics-700 (+14.5%). However, it drops sharply on out-of-distribution specialized domains like EuroSAT (-37.1%), KITTI Distance (-34.0%), and PatchCamelyon pathology (-19.5%), making it unsuitable as a standalone clinical or safety tool.
+        </li>
+        <li>
+          <strong>Reference-Free Alt-Text &amp; Hallucination Detection (Hessel et al., 2021):</strong> CLIPScore correlates strongly with human judgments on social media Alt-Text (<strong>48.4 &tau;<sub><i>c</i></sub></strong>) and abstract illustrations (73 pairwise accuracy), and detects noun-swapped hallucinations on FOIL benchmarks at <strong>87.2% accuracy</strong> (91.0% with RefCLIP-S), though it remains limited when captions require off-screen event context or inherit pre-training social biases.
+        </li>
+      </ul>
+    </section>
 
-        <h2>AI and Source Use Statement</h2>
-        <div class="note-box">
-          <p><strong>Use of AI Tools and Content Organization:</strong> Gemini Notebook was used as a study and drafting aid to clarify technical concepts such as diffusion models (DDPM, Video Diffusion), CLIP contrastive learning, and FID/CLIPScore evaluation metrics, and to structure the six-step outline, comparison tables, and conceptual workflow diagrams in accordance with course guidelines.<br>
-          <strong>Fact-Checking and Content Verification:</strong> All technical claims, quantitative figures, and real-world examples were verified directly against the six primary English research papers (Ho et al., 2020; Ho et al., 2022; Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021; Carlini et al., 2023) and official arXiv sources, then synthesized in the author's own words after confirming accuracy.<br>
-          <strong>Translation and Visual Localization:</strong> Gemini was used to translate the author's original Chinese text and self-made Chinese concept diagrams into English; after translation, both the text and the visual labels in the four diagrams (overview mind map, diffusion process, 2D vs. 3D U-Net, and cross-modal evaluation pipeline) were verified against the original English papers to ensure terminological accuracy and fidelity to the sources.</p>
-        </div>
-      </section>
-    </div>
+    <h2 style="margin-top: 2.5rem;">G. Cited Source &amp; References</h2>
+    <section>
+      <p>
+        All theoretical formulations, empirical benchmarks, comparison tables, and risk analyses presented in Chapter 5 are grounded in the following six primary peer-reviewed research papers:
+      </p>
+      <ol style="line-height: 1.8;">
+        <li>
+          <strong>Ho, J., Jain, A., &amp; Abbeel, P. (2020).</strong> 
+          Denoising Diffusion Probabilistic Models. 
+          <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 33, 6840–6851. 
+          <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2006.11239</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Cited Sections:</em> Sections 5.1, 5.2, 5.4, and Tables 1–2 — Used for forward Gaussian noise schedule (&beta;<sub><i>t</i></sub>), reverse &epsilon;-prediction U-Net denoising, Denoising Score Matching / Langevin Dynamics equivalence, CIFAR-10 FID (3.17), and CelebA-HQ / LSUN image generation.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022).</strong> 
+          Video Diffusion Models. 
+          <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 8633–8646. 
+          <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2204.03458</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Cited Sections:</em> Sections 5.2, 5.3, 5.6 (Table 2), and Practical Applications — Used for factorized 3D U-Net interleaved spatial/temporal attention, joint image–video training (FVD 57.84/60.72), reconstruction-guided sampling (64-frame extension FVD 136.22/134.55), and BAIR / Kinetics-600 motion prediction.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., &amp; Sutskever, I. (2021).</strong> 
+          Learning Transferable Visual Models From Natural Language Supervision. 
+          <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, PMLR 139, 8748–8763. 
+          <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2103.00020</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Cited Sections:</em> Sections 5.3, 5.4, Table 1, and Practical Applications — Used for 400M image–text contrastive pretraining (4&times; efficiency), ImageNet zero-shot accuracy (76.2% Top-1 / 95% Top-5), cross-domain gains (StanfordCars, Country211, Food101, Kinetics-700), and OOD blind spots (EuroSAT, KITTI, PatchCamelyon).
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., &amp; Hochreiter, S. (2017).</strong> 
+          GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium. 
+          <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 30, 6626–6637. 
+          <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1706.08500</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Cited Sections:</em> Section 5.5 and Tables 1–2 — Used for defining Fréchet Inception Distance (FID) via Inception-v3 feature distributions and establishing its sensitivity to visual noise and human perceptual alignment.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., &amp; Choi, Y. (2021).</strong> 
+          CLIPScore: A Reference-free Evaluation Metric for Image Captioning. 
+          <em>Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, 7514–7528. 
+          <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2104.08718</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Cited Sections:</em> Sections 5.5, 5.6, Tables 1–2, and Practical Applications — Used for reference-free rescaled cosine similarity evaluation (<i>w</i> = 2.5), social media Alt-Text correlation (48.4 &tau;<sub><i>c</i></sub>), FOIL hallucination detection (87.2% / 91.0%), and pre-training social bias analysis.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Carlini, N., Hayes, J., Nasr, M., Jagielski, M., Sehwag, V., Tramèr, F., Balle, B., Ippolito, D., &amp; Wallace, E. (2023).</strong> 
+          Extracting Training Data from Diffusion Models. 
+          <em>32nd USENIX Security Symposium (USENIX Security 23)</em>, 5253–5270. 
+          <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2301.13188</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Cited Sections:</em> Sections 5.3, 5.4, 5.6, Table 1, and Practical Applications — Used for two-stage data extraction attacks on Stable Diffusion and Imagen (109 memorized images extracted out of 175M), copyright/CC BY-SA leakage breakdown, and &gt;2&times; memorization comparison against GANs.
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">H. Annotated Further Reading</h2>
+    <section>
+      <p>
+        For readers who wish to explore the foundational papers behind diffusion synthesis, cross-modal alignment, generative evaluation, and privacy/copyright auditing in greater depth, the following six annotated resources provide direct entry points:
+      </p>
+      <ul style="line-height: 1.8;">
+        <li>
+          <strong>Ho, J., Jain, A., &amp; Abbeel, P. (2020).</strong> 
+          Denoising Diffusion Probabilistic Models. <em>NeurIPS</em>, 33. 
+          <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2006.11239</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Annotation:</em> Establishes the theoretical foundation of forward Gaussian noising and reverse &epsilon;-prediction U-Net denoising, achieving a landmark FID of 3.17 on CIFAR-10 and anchoring modern multimedia generative AI <mark class="hl-topic">&rarr; Connects to Section 5.1</mark>.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022).</strong> 
+          Video Diffusion Models. <em>NeurIPS</em>, 35. 
+          <a href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2204.03458</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Annotation:</em> Extends Gaussian image diffusion to dynamic video using a factorized 3D U-Net, joint image–video training, and reconstruction-guided sampling for temporally coherent longer and text-conditioned videos <mark class="hl-topic">&rarr; Connects to Section 5.2</mark>.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Radford, A., Kim, J. W., Hallacy, C., et al. (2021).</strong> 
+          Learning Transferable Visual Models From Natural Language Supervision. <em>ICML</em>. 
+          <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2103.00020</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Annotation:</em> Demonstrates contrastive pretraining across 400 million web image–text pairs to unify language and visual representations, explaining how models interpret text prompts and enable zero-shot transfer <mark class="hl-topic">&rarr; Connects to Sections 5.3 &amp; 5.4</mark>.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., &amp; Hochreiter, S. (2017).</strong> 
+          GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium. <em>NeurIPS</em>, 30. 
+          <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1706.08500</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Annotation:</em> Introduces the Fréchet Inception Distance (FID) as a quantitative metric more sensitive to noise perturbations and aligned with human visual judgment than Inception Score <mark class="hl-topic">&rarr; Connects to Section 5.5</mark>.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., &amp; Choi, Y. (2021).</strong> 
+          CLIPScore: A Reference-free Evaluation Metric for Image Captioning. <em>EMNLP</em>. 
+          <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2104.08718</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Annotation:</em> Shows how a pre-trained CLIP model evaluates image–caption compatibility without human reference captions while highlighting risks from pre-training social biases and object hallucinations <mark class="hl-topic">&rarr; Connects to Sections 5.5 &amp; 5.6</mark>.
+          </span>
+        </li>
+
+        <li style="margin-top: 0.75rem;">
+          <strong>Carlini, N., Hayes, J., Nasr, M., et al. (2023).</strong> 
+          Extracting Training Data from Diffusion Models. <em>USENIX Security</em>. 
+          <a href="https://arxiv.org/abs/2301.13188" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2301.13188</a>
+          <br />
+          <span style="font-size: 0.9rem; color: #52627b;">
+            &bull; <em>Annotation:</em> Provides empirical evidence that diffusion models memorize and regenerate faces, logos, and licensed images more than comparable GANs, making it essential for analyzing privacy and copyright limits <mark class="hl-topic">&rarr; Connects to Section 5.6</mark>.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">I. 學習反思 (Learning Reflection)</h2>
+    <section class="notebook-note">
+      <p>
+        Working on multimedia generative AI feels closely connected to everyday life—whether generating images for a report, searching photos, or watching videos, AI can produce diverse outputs from text prompts with great convenience, while helping me better understand the underlying denoising generation and image–text matching process. However, in an era of widespread AI adoption, a slight oversight can expose us to bias or copyright risks, such as outputs carrying stereotypes or reproducing copyrighted images. As Carlini et al. (2023) demonstrate empirically, diffusion models can memorize and reproduce faces, logos, and licensed images from their training data, reminding us to exercise careful judgment as we enjoy the convenience.
+      </p>
+    </section>
+
+    <h2 style="margin-top: 2.5rem;">J. AI and Source Use</h2>
+    <section>
+      <p>
+        To ensure academic rigor, accurate attribution, and alignment across all chapters of this learning site, <strong>Google Gemini</strong> and <strong>NotebookLM</strong> were used strictly as research, synthesis, and editorial assistants under human verification:
+      </p>
+      <ol>
+        <li>
+          <strong>Use of AI Tools &amp; Content Organization (Gemini &amp; NotebookLM):</strong> Used Gemini Notebook as a study and drafting aid to clarify technical concepts such as diffusion models (DDPM, Video Diffusion), CLIP contrastive learning, and FID/CLIPScore evaluation metrics, and to structure the six-step outline, comparison tables, and conceptual workflow diagrams in accordance with course guidelines.
+        </li>
+        <li>
+          <strong>Fact-Checking &amp; Content Verification (Author):</strong> Verified all technical claims, quantitative figures, and real-world examples directly against the six primary English research papers (Ho et al., 2020; Ho et al., 2022; Radford et al., 2021; Heusel et al., 2017; Hessel et al., 2021; Carlini et al., 2023) and official arXiv sources, then synthesized the explanations in the author's own words after confirming accuracy.
+        </li>
+        <li>
+          <strong>Translation &amp; Visual Localization (Gemini + Author):</strong> Used Gemini to translate the author's original Chinese draft and self-made Chinese concept diagrams into English; after translation, both the body text and all visual labels across the four custom diagrams (overview mind map, diffusion process, 2D vs. 3D U-Net, and cross-modal evaluation pipeline) were manually verified against the original English papers to ensure terminological fidelity.
+        </li>
+      </ol>
+    </section>
   </main>
 
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px;">
+    <a href="section-4.html" style="display: inline-block; background: #1e3a5f; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px;">
+      ← Chapter 4｜Speech &amp; Audio Intelligence
+    </a>
+    <a href="index.html" style="display: inline-block; background: #5d688a; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px;">
+      回首頁（Home）
+    </a>
+  </div>
+
   <footer>
-    Chapter 5｜Generative AI for Multimedia · Multimedia Final Project
+    Multimedia Learning Hub · Group 4 · Introduction to Multimedia Communications
   </footer>
 </body>
+
+<!-- 自動生成左側固定大綱 + 頂部捲動固定標題列（不影響其他組員頁面） -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.querySelector("main");
+  const header = document.querySelector("header");
+  if (!main) return;
+
+  // 1. 動態插入專屬 CSS 樣式
+  const style = document.createElement("style");
+  style.textContent = `
+    html { scroll-behavior: smooth; }
+
+    /* 捲動後出現的輕薄頂部固定列 */
+    .sticky-chapter-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #5D688A;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transform: translateY(-100%);
+      transition: transform 0.25s ease;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .sticky-chapter-bar.visible {
+      transform: translateY(0);
+    }
+    .sticky-chapter-bar a {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+    .sticky-chapter-bar a:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 桌面版雙欄排版：左側目錄 + 右側主內容 */
+    .auto-toc-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .auto-toc-sidebar {
+      position: sticky;
+      top: 56px;
+      width: 250px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 76px);
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.86rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .auto-toc-sidebar h4 {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      border-bottom: 2px solid #bae6fd;
+      padding-bottom: 6px;
+    }
+    .auto-toc-sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .auto-toc-sidebar li { margin-bottom: 5px; }
+    .auto-toc-sidebar li.toc-h3 {
+      padding-left: 14px;
+      border-left: 2px solid #e2e8f0;
+      margin-left: 4px;
+      font-size: 0.82rem;
+    }
+    .auto-toc-sidebar a {
+      display: block;
+      color: #475569;
+      text-decoration: none;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .auto-toc-sidebar a:hover { background: #e0f2fe; color: #0369a1; }
+    .auto-toc-sidebar a.active { background: #bae6fd; color: #0c4a6e; font-weight: 700; }
+    .auto-toc-wrapper main { flex: 1; min-width: 0; margin: 0; }
+    @media (max-width: 960px) {
+      .auto-toc-wrapper { display: block; padding: 0 12px; }
+      .auto-toc-sidebar { display: none; }
+      .sticky-chapter-bar { padding: 8px 16px; font-size: 0.88rem; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 2. 建立頂部輕薄固定標題列
+  const pageTitle = header && header.querySelector("h1")
+    ? header.querySelector("h1").textContent.trim()
+    : "Chapter 5｜Generative AI for Multimedia";
+
+  const stickyBar = document.createElement("div");
+  stickyBar.className = "sticky-chapter-bar";
+  stickyBar.innerHTML = `
+    <span>${pageTitle}</span>
+    <a href="#" title="回到頂部導覽列">Top ↑</a>
+  `;
+  document.body.prepend(stickyBar);
+
+  // 3. 自動用容器包住現有的 <main>，並在左側建立目錄欄
+  const wrapper = document.createElement("div");
+  wrapper.className = "auto-toc-wrapper";
+  main.parentNode.insertBefore(wrapper, main);
+
+  const aside = document.createElement("aside");
+  aside.className = "auto-toc-sidebar";
+  aside.innerHTML = "<h4>Page Outline</h4><ul></ul>";
+  const ul = aside.querySelector("ul");
+
+  wrapper.appendChild(aside);
+  wrapper.appendChild(main);
+
+  // 4. 自動抓取 <main> 裡的所有 h2 與 h3（排除卡片內的小標題與 Practical Applications 底下的 h3）
+  const headings = main.querySelectorAll("h2, h3");
+  const links = [];
+  let skipH3 = false;
+
+  headings.forEach((h, index) => {
+    if (h.closest(".notebook-note") || h.closest(".notebook-card")) return;
+
+    const titleText = h.textContent.trim();
+    if (h.tagName === "H2") {
+      skipH3 = titleText.includes("Practical Applications");
+    }
+    if (h.tagName === "H3" && skipH3) return;
+
+    if (!h.id) h.id = "toc-sec-" + index;
+
+    const li = document.createElement("li");
+    if (h.tagName === "H3") li.className = "toc-h3";
+
+    const a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = titleText;
+    li.appendChild(a);
+    ul.appendChild(li);
+    links.push({ id: h.id, el: h, link: a });
+  });
+
+  // 5. 捲動偵測：控制頂部標題列顯示時機 + 左側大綱高亮
+  window.addEventListener("scroll", () => {
+    if (header) {
+      const headerBottom = header.offsetTop + header.offsetHeight;
+      stickyBar.classList.toggle("visible", window.scrollY > headerBottom);
+    }
+
+    let current = "";
+    links.forEach(({ id, el }) => {
+      if (window.scrollY >= el.offsetTop - 130) current = id;
+    });
+    links.forEach(({ id, link }) => {
+      link.classList.toggle("active", id === current);
+    });
+  });
+});
+</script>
 </html>
