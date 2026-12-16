@@ -263,16 +263,16 @@
         </figure>
 
         <p style="margin-bottom: 0.5rem;"><strong>Reproducible Python Code (Google Colab):</strong></p>
-        <pre style="background: #1e293b; color: #f8fafc; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5;"><code># 1. Install the Ultralytics YOLO package
+        <pre style="background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; font-family: Consolas, Monaco, 'Courier New', monospace;"><span style="color: #64748b;"># 1. Install the Ultralytics YOLO package</span>
 !pip install ultralytics -q
 
-from ultralytics import YOLO
+<span style="color: #0284c7; font-weight: bold;">from</span> ultralytics <span style="color: #0284c7; font-weight: bold;">import</span> YOLO
 
-# 2. Load a lightweight pre-trained YOLOv8 model (COCO weights)
-model = YOLO("yolov8n.pt")
+<span style="color: #64748b;"># 2. Load a lightweight pre-trained YOLOv8 model (COCO weights)</span>
+model = YOLO(<span style="color: #059669;">"yolov8n.pt"</span>)
 
-# 3. Run single-pass inference with a 0.25 confidence threshold
-results = model.predict(source="street_view.jpg", conf=0.25, save=True)</code></pre>
+<span style="color: #64748b;"># 3. Run single-pass inference with a 0.25 confidence threshold</span>
+results = model.predict(source=<span style="color: #059669;">"street_view.jpg"</span>, conf=<span style="color: #d97706;">0.25</span>, save=<span style="color: #0284c7;">True</span>)</pre>
         <p style="font-size: 0.88rem; color: #52627b; margin-top: 0.5rem; margin-bottom: 0;">
           <strong>Code Explanation:</strong> The script loads pre-trained COCO weights (<code>yolov8n.pt</code>) and calls <code>model.predict()</code> to perform forward-pass inference without retraining, filtering out detections with confidence below <code>0.25</code> and automatically rendering bounding boxes onto the output image.
         </p>
