@@ -1251,7 +1251,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const titleText = h.textContent.trim();
     if (h.tagName === "H2") {
-      skipH3 = (titleText === "Practical Applications");
+      skipH3 = titleText.includes("Practical Applications");
     }
     if (h.tagName === "H3" && skipH3) return;
 
